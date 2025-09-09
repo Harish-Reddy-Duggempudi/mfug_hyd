@@ -575,13 +575,31 @@
                 justify-content: flex-start;
             }
         }
+        .logo .mobile-logo-text {
+    display: none; /* Hide the mobile text by default */
+}
+
+@media (max-width: 768px) {
+    .logo .full-logo-text {
+        display: none; /* Hide the full text on mobile */
+    }
+
+    .logo .mobile-logo-text {
+        display: inline-block; /* Show the mobile text on mobile */
+    }
+}
+
     </style>
 </head>
 <body>
 
-    <header class="header">
-        <div class="logo">Microsoft Fabric UG Hyderabad</div>
-    </header>
+<header class="header">
+    <div class="logo">
+        <span class="full-logo-text">Microsoft Fabric UG Hyderabad</span>
+        <span class="mobile-logo-text">Microsoft Fabric UG HYD</span>
+    </div>
+    ...
+</header>
 
     <main>
         <section class="hero-section">
@@ -675,6 +693,14 @@
                         <p>Lead Data Engineer, Chubb</p>
                         <a href="https://www.linkedin.com/in/manish-k-91026833/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                 </div>
+
+                <div class="speaker-card">
+                        <img src="speakers/founder-3.jpg" alt="Manish K.">
+                        <h3>HARISH REDDY DUGGEMPUDI</h3>
+                        <p>Founder, Student Nexus</p>
+                        <a href="https://www.linkedin.com/in/harish-reddy-duggempudi/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+                </div>
+
             </section>
 
             <section class="section-card">
@@ -740,6 +766,13 @@
                         <h4>🚀 Launch: Microsoft Fabric User Group – Hyderabad</h4>
                         <p>Unveiling the official UG website and sharing the vision for the local Fabric community.</p>
                         <p>Speaker: HARISH REDDY DUGGEMPUDI</p>
+                        <div class="schedule-speaker-info">
+                            <img src="speakers/founder-3.jpg" alt="Manish K.">
+                            <div class="text-content">
+                                <h4>HARISH REDDY DUGGEMPUDI</h4>
+                        <p>Founder, Student Nexus</p>
+                        <a href="https://www.linkedin.com/in/harish-reddy-duggempudi/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+                        </div>
                     </li>
                     <li class="schedule-item">
                         <h4>12:45 PM - 1:00 PM</h4>
