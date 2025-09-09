@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabrix Inside</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #1b686d; /* Dark teal from logo */
+            --secondary-color: #248f8f; /* Lighter teal from logo */
+            --accent-color: #0078d4; /* Original accent for links/borders */
+            --background-color: #f5f5f5;
+            --card-background: #ffffff;
+            --border-color: #e0e0e0;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--primary-color);
+        }
+
+        /* Add margin to the main content to push it down from the fixed header */
+        main {
+            margin-top: 5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Header --- */
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; /* Makes the header stick */
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header .registration-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            line-height: 1.5; /* This ensures the text is not cut off */
+        }
+        
+        .header .registration-btn:hover {
+            background-color: #1b686d;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: url('https://imaginet.com/wp/wp-content/uploads/2025/06/Fabric-Blog-scaled-1.jpeg') no-repeat center center/cover;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1;
+            min-height: 400px; 
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+        
+        .hero-content-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0 0;
+            color: var(--primary-color);
+        }
+
+        .hero-section .date {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+        }
+
+        .hero-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            gap: 2rem;
+        }
+
+        .hero-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-detail-item .icon {
+            width: 45px;
+            height: 45px;
+            background-color: #f1f1f1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .hero-detail-item .text h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        
+        .hero-detail-item .text p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* --- Main Content Layout --- */
+        .main-content {
+            display: flex;
+            gap: 2rem;
+            padding-top: 2rem;
+        }
+        
+        .main-content .left-column {
+            flex-basis: 70%;
+        }
+        
+        .main-content .right-column {
+            flex-basis: 30%;
+        }
+
+        .section-card {
+            background-color: var(--card-background);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .section-card h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 0 0 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .section-card h2 i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        /* --- Right Sidebar Card (Fabrix Inside) --- */
+        .sidebar-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-card h3 {
+            margin: 0 0 1.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .sidebar-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .sidebar-card li {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-card li i {
+            width: 20px;
+            margin-right: 0.5rem;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+        .sidebar-card .sidebar-button {
+            display: block;
+            width: 92%;
+            text-align: center;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-card .sidebar-button:hover {
+            background-color: var(--primary-color);
+        }
+        /* --- Full Width Sections Container --- */
+        .full-width-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 0;
+        }
+
+        /* --- Benefits & Schedule --- */
+        .benefits-list {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .benefits-list li {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+        }
+
+        .benefits-list li i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .schedule-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .schedule-item {
+            border-left: 3px solid var(--secondary-color);
+            padding: 0 0 1rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .schedule-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 0.25rem;
+            color: var(--primary-color);
+        }
+
+        .schedule-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--primary-color);
+        }
+        
+        /* New style for schedule speaker info */
+        .schedule-speaker-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .schedule-speaker-info img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: grayscale(100%);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .schedule-speaker-info .text-content h4 {
+            margin: 0 0 0.2rem;
+            color: var(--primary-color);
+        }
+
+        .schedule-speaker-info .text-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Speakers --- */
+        .speaker-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .speaker-card {
+            text-align: center;
+        }
+
+        .speaker-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+        }
+        
+        .speaker-card h3 {
+            margin: 0.75rem 0 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .speaker-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+        
+        .speaker-card .social-link {
+            color: var(--secondary-color);
+            margin-top: 0.5rem;
+            display: inline-block;
+            font-size: 1.2rem;
+        }
+        
+        /* --- Partners --- */
+        .partners-section {
+            text-align: center;
+        }
+        
+        .partners-section h2 {
+            border-bottom: none;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .partners-grid img {
+            max-height: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s, opacity 0.3s;
+        }
+        
+        .partners-grid img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 769px) {
+            .benefits-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .main-content .left-column,
+            .main-content .right-column {
+                flex-basis: 100%;
+            }
+            
+            .sidebar-card {
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .hero-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+        }
+        /* --- Footer Styles --- */
+        .mt-10 {
+            margin-top: 2.5rem; /* 40px */
+        }
+        .border-t {
+            border-top-width: 1px;
+        }
+        .pt-8 {
+            padding-top: 2rem; /* 32px */
+        }
+        .pb-8 {
+            padding-bottom: 2rem; /* 32px */
+        }
+        .bg-gray-900 {
+            background-color: #111827;
+        }
+        .max-w-6xl {
+            max-width: 72rem; /* 1152px */
+        }
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .px-4 {
+            padding-left: 1rem; /* 16px */
+            padding-right: 1rem; /* 16px */
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-col {
+            flex-direction: column;
+        }
+        .md\:flex-row {
+            flex-direction: row;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .gap-4 {
+            gap: 1rem; /* 16px */
+        }
+        .gap-3 {
+            gap: 0.75rem; /* 12px */
+        }
+        .gap-2 {
+            gap: 0.5rem; /* 8px */
+        }
+        .w-12 {
+            width: 3rem; /* 48px */
+        }
+        .h-12 {
+            height: 3rem; /* 48px */
+        }
+        .md\:w-15 {
+            width: 3.75rem; /* 60px */
+        }
+        .md\:h-12 {
+            height: 3rem; /* 48px */
+        }
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        .overflow-hidden {
+            overflow: hidden;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .h-full {
+            height: 100%;
+        }
+        .object-contain {
+            object-fit: contain;
+        }
+        .text-white {
+            color: #ffffff;
+        }
+        .font-semibold {
+            font-weight: 600;
+        }
+        .text-xs {
+            font-size: 0.75rem; /* 12px */
+            line-height: 1rem; /* 16px */
+        }
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+        .hover\:text-white:hover {
+            color: #ffffff;
+        }
+        .social-link {
+            transition: color 0.3s ease;
+        }
+        .text-lg {
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.75rem; /* 28px */
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .justify-center {
+            justify-content: center;
+        }
+        .md\:justify-start {
+            justify-content: flex-start;
+        }
+        .text-sm {
+            font-size: 0.875rem; /* 14px */
+            line-height: 1.25rem; /* 20px */
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-gray-500 {
+            color: #6b7280;
+        }
+        .text-gray-300 {
+            color: #d1d5db;
+        }
+        .underline {
+            text-decoration-line: underline;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (min-width: 768px) {
+            .md\:flex-row {
+                flex-direction: row;
+            }
+
+            .md\:justify-start {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Microsoft Fabric UG Hyderabad</div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content-inner">
+                <p class="date">23 August 2025</p>
+                <h1>Fabrix Inside</h1>
+                <div class="hero-details">
+                    <div class="hero-detail-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="text">
+                            <h3>Location</h3>
+                            <p>Offline</p>
+                            <p>Microsoft Office, Hyderabad</p>
+                        </div>
+                    </div>
+                    <div class="hero-detail-item">
+                        <div class="icon"><i class="fas fa-microphone"></i></div>
+                        <div class="text">
+                            <h3>Speaker</h3>
+                            <p>4 Professional</p>
+                            <p>Speakers</p>
+                        </div>
+                    </div>
+                    <div class="hero-detail-item">
+                        <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="text">
+                            <h3>Days:</h3>
+                            <p>1 Day</p>
+                            <p>23 August 2025</p> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content container">
+            <div class="left-column">
+                <section class="section-card">
+                    <h2><i class="fas fa-bars"></i> About</h2>
+                    <p>Microsoft Fabric for Developers: From Data to Insights” is a developer-centric event designed to showcase how Microsoft Fabric empowers you to work with data seamlessly across ingestion, transformation, storage, and analytics. Across three deep-dive sessions led by industry experts, you’ll explore Fabric’s unified platform, learn to automate data pipelines, and discover how to create stunning analytics dashboards powered by modern data architectures. Whether you’re into backend engineering, data science, or full-stack development, this event will give you hands-on knowledge and real-world examples to supercharge your data projects.</p>
+                </section>
+
+                <section class="section-card">
+                    <h2><i class="fas fa-bars"></i> Benefits</h2>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check"></i> Understand Microsoft Fabric’s end-to-end data architecture and capabilities.</li>
+                        <li><i class="fas fa-check"></i> See live demos that take data from ingestion to visual storytelling.</li>
+                        <li><i class="fas fa-check"></i> Explore performance optimization and cost-saving strategies for data projects.</li>
+                        <li><i class="fas fa-check"></i> Learn to build and automate ETL/ELT pipelines with minimal overhead.</li>
+                        <li><i class="fas fa-check"></i> Discover how to connect and transform multiple data sources efficiently.</li>
+                        <li><i class="fas fa-check"></i> Get hands-on tips for integrating Fabric with Power BI for instant insights.</li>
+                    </ul>
+                </section>
+            </div>
+            
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Fabrix Inside</h3>
+                    <ul>
+                        <li><i class="fas fa-calendar-alt"></i> Date: 23 August</li>
+                        <li><i class="fas fa-clock"></i> Timing: 8:30 AM - 1:00 PM</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Location: Offline</li>
+                        <li><i class="fas fa-building"></i> Microsoft Office, Hyderabad</li>
+                        <li><i class="fas fa-microphone"></i> Speaker: 4 Professional Speakers</li>
+                        <li><i class="fas fa-calendar-alt"></i> Days: 1 Day</li>
+                    </ul>
+                    <a href="#" class="sidebar-button">Registration Closed</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="full-width-container">
+            <section class="section-card">
+                <h2><i class="fas fa-bars"></i> Speakers</h2>
+                <div class="speaker-cards">
+                    <div class="speaker-card">
+                        <img src="events/fabrixinside/satya.jpeg"alt="Satya Addala">
+                        <h3>Satya Addala</h3>
+                        <p>Senior Consultant Dataplat (Data & AI), Microsoft</p>
+                        <a href="https://www.linkedin.com/in/satyaaddala/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <div class="speaker-card">
+                        <img src="images/team/abhi.jpg" alt="Purushotham Chanda(PC)">
+                        <h3>Purushotham Chanda(PC)</h3>
+                        <p>Sr Staff Data Architect, Warner Bros. Discovery</p>
+                        <a href="https://www.linkedin.com/in/purushotham-chanda-pc/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <div class="speaker-card">
+                        <img src="https://i.ibb.co/q5kY2yY/manish-k.jpg" alt="Manish K.">
+                        <h3>Manish K.</h3>
+                        <p>Lead Data Engineer, Chubb</p>
+                        <a href="https://www.linkedin.com/in/manish-k-/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+             <div class="speaker-card">
+                        <img src="https://i.ibb.co/SdnL17t/harish-reddy-duggempudi.jpg" alt="HARISH REDDY DUGGEMPUDI">
+                        <h3>HARISH REDDY DUGGEMPUDI</h3>
+                        <p>Founder, Student Nexus</p>
+                        <a href="https://www.linkedin.com/in/harish-reddy-duggempudi/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2><i class="fas fa-bars"></i> Schedule</h2>
+                <ul class="schedule-list">
+                    <li class="schedule-item">
+                        <h4>8:30 AM - 9:30 AM</h4>
+                        <h4>📥 Registrations & Welcome Networking</h4>
+                        <p>Meet fellow attendees, grab coffee, and get settled in.</p>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>9:30 AM - 10:15 AM</h4>
+                        <h4>Microsoft Fabric – A Unified Data Platform</h4>
+                        <p>Introduction to Fabric’s architecture, integration strategies, and governance features. Overview of Fabric as a unified data platform, covering lake-centric architecture, data integration, and governance.</p>
+                        <p>Speaker: Purushotham Chanda(PC)</p>
+                        <div class="schedule-speaker-info">
+                            <img src="https://i.ibb.co/h7g2zXy/purushotham-chanda.jpg" alt="Purushotham Chanda(PC)">
+                            <div class="text-content">
+                                <h4>Purushotham Chanda(PC)</h4>
+                                <p>Sr Staff Data Architect, Warner Bros. Discovery</p>
+                                <a href="https://www.linkedin.com/in/purushotham-chanda-pc/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>10:15 AM - 11:00 AM</h4>
+                        <h4>AI in Fabric with Intelligent Agents</h4>
+                        <p>Using Copilot, custom models, and agents to drive intelligent automation in Fabric.</p>
+                        <p>Speaker: Satya Addala</p>
+                        <div class="schedule-speaker-info">
+                            <img src="https://i.ibb.co/6P01x6t/satya-addala.jpg" alt="Satya Addala">
+                            <div class="text-content">
+                                <h4>Satya Addala</h4>
+                                <p>Senior Consultant Dataplat (Data & AI), Microsoft</p>
+                                <a href="https://www.linkedin.com/in/satyaaddala/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>11:00 AM - 11:15 AM</h4>
+                        <h4>Break & Informal Networking</h4>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>11:15 AM - 12:00 PM</h4>
+                        <h4>Scalable Data Processing in Fabric</h4>
+                        <p>Building real-time and batch data pipelines with Microsoft Fabric.</p>
+                        <p>Speaker: Manish K.</p>
+                        <div class="schedule-speaker-info">
+                            <img src="https://i.ibb.co/q5kY2yY/manish-k.jpg" alt="Manish K.">
+                            <div class="text-content">
+                                <h4>Manish K.</h4>
+                                <p>Lead Data Engineer, Chubb</p>
+                                <a href="https://www.linkedin.com/in/manish-k-/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>12:00 PM - 12:20 PM</h4>
+                        <h4>Quiz and Swags for active participants</h4>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>12:20 PM - 12:45 PM</h4>
+                        <h4>🚀 Launch: Microsoft Fabric User Group – Hyderabad</h4>
+                        <p>Unveiling the official UG website and sharing the vision for the local Fabric community.</p>
+                        <p>Speaker: HARISH REDDY DUGGEMPUDI</p>
+                    </li>
+                    <li class="schedule-item">
+                        <h4>12:45 PM - 1:00 PM</h4>
+                        <h4>📸 Group Photo Session, Community Networking and Closing remarks</h4>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section-card partners-section">
+                <h2><i class="fas fa-bars"></i> Partners</h2>
+                <div class="partners-grid">
+                    <img src="https://i.ibb.co/L5rKk5r/reskilll-logo.png" alt="Reskilll Logo">
+                    <img src="https://i.ibb.co/71yY7vW/microsoft-logo.png" alt="Microsoft Logo">
+                    <img src="https://i.ibb.co/P4433jL/github-logo.png" alt="Github Logo">
+                    <img src="https://i.ibb.co/JmXk8gK/azure-logo.png" alt="Azure Logo">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="mt-10 border-t border-white/5 pt-8 pb-8 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 md:w-15 md:h-12 rounded-full overflow-hidden flex items-center justify-center">
+                    <img src="https://i.ibb.co/D8c886L/mfugh-logo.png" alt="MFUGH Logo" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                    <div class="text-white font-semibold">Microsoft Fabric User Group - Hyderabad</div>
+                    <div class="text-xs text-gray-400">Microsoft Fabric User Group - Hyderabad</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm flex-wrap justify-center md:justify-start">
+                <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/" target="_blank" rel="noopener" class="flex items-center gap-2 text-gray-400 social-link linkedin hover:text-white">
+                    <i class="fab fa-linkedin text-lg"></i> LinkedIn
+                </a>
+                <a href="https://www.instagram.com/msftfabricughyd/" target="_blank" rel="noopener" class="flex items-center gap-2 text-gray-400 social-link instagram hover:text-white">
+                    <i class="fab fa-instagram text-lg"></i> Instagram
+                </a>
+                <a href="https://www.youtube.com/@msftfabricughyd" target="_blank" rel="noopener" class="flex items-center gap-2 text-gray-400 social-link youtube hover:text-white">
+                    <i class="fab fa-youtube text-lg"></i> YouTube
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center text-xs text-gray-500">
+            © <span id="year"></span> MFUGH — Managed by
+            <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" rel="noopener" class="text-gray-300 hover:text-white underline">
+                Student Nexus 🚀
+            </a>
+              |  Developed by
+            <a href="https://www.linkedin.com/in/harish-reddy-duggempudi" target="_blank" rel="noopener" class="text-gray-300 hover:text-white underline">
+                Harish Reddy Duggempudi 🧑‍💻
+            </a>
+        </div>
+
+        <script>
+            document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
+    </footer>
+
+</body>
+</html>
