@@ -588,7 +588,48 @@
         display: inline-block; /* Show the mobile text on mobile */
     }
 }
+/* This CSS is already included in the full HTML you provided,
+   but is repeated here for clarity on how the components are styled. */
 
+.section-card {
+    background-color: #ffffff;
+    padding: 2rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.section-card h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+    color: #1b686d;
+}
+
+.section-card h2 i {
+    color: #248f8f;
+    margin-right: 0.5rem;
+}
+
+.sidebar-button {
+    display: block;
+    width: 92%;
+    text-align: center;
+    background-color: #248f8f;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s;
+}
+
+.sidebar-button:hover {
+    background-color: #1b686d;
+}
     </style>
 </head>
 <body>
@@ -780,6 +821,13 @@
                     </li>
                 </ul>
             </section>
+
+            <section class="section-card">
+    <h2><i class="fas fa-bars"></i> Registration</h2>
+    <p>Registration for this event is now closed. We look forward to seeing you at our next event!</p>
+    <a href="#" class="sidebar-button">Registration Closed</a>
+</section>
+
 
             <section class="section-card partners-section">
                 <h2><i class="fas fa-bars"></i> Partners</h2>
