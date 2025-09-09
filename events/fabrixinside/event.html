@@ -575,32 +575,6 @@
                 justify-content: flex-start;
             }
         }
-        @media (max-width: 768px) {
-    .mobile-fixed-button {
-        position: fixed; /* Fixes the button's position relative to the viewport */
-        bottom: 20px; /* Positions it 20px from the bottom of the screen */
-        left: 50%; /* Centers the button horizontally */
-        transform: translateX(-50%); /* Precisely centers the button */
-        width: 90%; /* Makes the button a responsive width */
-        max-width: 300px; /* Prevents it from becoming too wide on slightly larger screens */
-        background-color: var(--secondary-color);
-        color: white;
-        text-align: center;
-        padding: 1rem;
-        border-radius: var(--border-radius);
-        text-decoration: none;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        z-index: 999; /* Ensures the button is on top of other content */
-    }
-}
-
-/* Hide the fixed button on larger screens */
-@media (min-width: 769px) {
-    .mobile-fixed-button {
-        display: none;
-    }
-}
     </style>
 </head>
 <body>
@@ -610,8 +584,6 @@
     </header>
 
     <main>
-        <a href="#" class="mobile-fixed-button">Register Now</a>
-
         <section class="hero-section">
             <div class="hero-content-inner">
                 <p class="date">23 August 2025</p>
