@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fabrix Inside</title>
+    <title>Fabrix Inside | MFUGH</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
@@ -311,7 +318,6 @@
             height: 60px;
             object-fit: cover;
             border-radius: 50%;
-            filter: grayscale(100%);
             border: 2px solid var(--secondary-color);
         }
 
@@ -366,36 +372,31 @@
             font-size: 1.2rem;
         }
         
-        /* --- Partners --- */
-        .partners-section {
-            text-align: center;
-        }
-        
-        .partners-section h2 {
-            border-bottom: none;
-            margin-bottom: 2rem;
-            color: var(--primary-color);
-        }
+/* --- Partners --- */
+.partners-section {
+    text-align: center;
+}
 
-        .partners-grid {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .partners-grid img {
-            max-height: 50px;
-            filter: grayscale(100%);
-            opacity: 0.7;
-            transition: filter 0.3s, opacity 0.3s;
-        }
-        
-        .partners-grid img:hover {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
+.partners-section h2 {
+    border-bottom: none;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.partners-grid img {
+    max-height: 100px; /* Increased image size */
+    opacity: 1; /* Full visibility */
+    filter: none; /* No grayscale */
+    transition: none; /* Remove hover animation */
+}
 
         /* --- Footer --- */
         .footer {
@@ -657,23 +658,22 @@
                 <h2><i class="fas fa-bars"></i> Speakers</h2>
                 <div class="speaker-cards">
                     <div class="speaker-card">
-                        <img src="events/fabrixinside/speakers/satya.jpeg"alt="Satya Addala">
+                        <img src="speakers/satya.jpeg"alt="Satya Addala">
                         <h3>Satya Addala</h3>
                         <p>Senior Consultant Dataplat (Data & AI), Microsoft</p>
-                        <a href="https://www.linkedin.com/in/satyaaddala/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com/in/satya-addala/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                     </div>
                     <div class="speaker-card">
-                        <img src="events/fabrixinside/speakers/1696360839312.jpeg" alt="Purushotham Chanda(PC)">
+                        <img src="speakers/1696360839312.jpeg" alt="Purushotham Chanda(PC)">
                         <h3>Purushotham Chanda(PC)</h3>
                         <p>Sr Staff Data Architect, Warner Bros. Discovery</p>
-                        <a href="https://www.linkedin.com/in/purushotham-chanda-pc/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com/in/purushothamchanda/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                     </div>
                     <div class="speaker-card">
-                        <img src="events/fabrixinside/speakers/manish.jpg" alt="Manish K.">
+                        <img src="speakers/manish.jpg" alt="Manish K.">
                         <h3>Manish K.</h3>
                         <p>Lead Data Engineer, Chubb</p>
-                        <a href="https://www.linkedin.com/in/manish-k-/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                    </div>
+                        <a href="https://www.linkedin.com/in/manish-k-91026833/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                 </div>
             </section>
 
@@ -691,11 +691,11 @@
                         <p>Introduction to Fabric’s architecture, integration strategies, and governance features. Overview of Fabric as a unified data platform, covering lake-centric architecture, data integration, and governance.</p>
                         <p>Speaker: Purushotham Chanda(PC)</p>
                         <div class="schedule-speaker-info">
-                            <img src="events/fabrixinside/speakers/1696360839312.jpeg" alt="Purushotham Chanda(PC)">
+                            <img src="speakers/1696360839312.jpeg" alt="Purushotham Chanda(PC)">
                             <div class="text-content">
                                 <h4>Purushotham Chanda(PC)</h4>
                                 <p>Sr Staff Data Architect, Warner Bros. Discovery</p>
-                                <a href="https://www.linkedin.com/in/purushotham-chanda-pc/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://www.linkedin.com/in/purushothamchanda/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                             </div>
                         </div>
                     </li>
@@ -705,11 +705,11 @@
                         <p>Using Copilot, custom models, and agents to drive intelligent automation in Fabric.</p>
                         <p>Speaker: Satya Addala</p>
                         <div class="schedule-speaker-info">
-                            <img src="events/fabrixinside/speakers/satya.jpeg" alt="Satya Addala">
+                            <img src="speakers/satya.jpeg" alt="Satya Addala">
                             <div class="text-content">
                                 <h4>Satya Addala</h4>
                                 <p>Senior Consultant Dataplat (Data & AI), Microsoft</p>
-                                <a href="https://www.linkedin.com/in/satyaaddala/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://www.linkedin.com/in/satya-addala/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                             </div>
                         </div>
                     </li>
@@ -723,11 +723,11 @@
                         <p>Building real-time and batch data pipelines with Microsoft Fabric.</p>
                         <p>Speaker: Manish K.</p>
                         <div class="schedule-speaker-info">
-                            <img src="events/fabrixinside/speakers/manish.jpg" alt="Manish K.">
+                            <img src="speakers/manish.jpg" alt="Manish K.">
                             <div class="text-content">
                                 <h4>Manish K.</h4>
                                 <p>Lead Data Engineer, Chubb</p>
-                                <a href="https://www.linkedin.com/in/manish-k-/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="https://www.linkedin.com/in/manish-k-91026833/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                             </div>
                         </div>
                     </li>
@@ -751,11 +751,18 @@
             <section class="section-card partners-section">
                 <h2><i class="fas fa-bars"></i> Partners</h2>
                 <div class="partners-grid">
-                    <img src="https://i.ibb.co/L5rKk5r/reskilll-logo.png" alt="Reskilll Logo">
-                    <img src="https://i.ibb.co/71yY7vW/microsoft-logo.png" alt="Microsoft Logo">
-                    <img src="https://i.ibb.co/P4433jL/github-logo.png" alt="Github Logo">
-                    <img src="https://i.ibb.co/JmXk8gK/azure-logo.png" alt="Azure Logo">
-                </div>
+
+                    <a href="https://www.linkedin.com/company/brainovision/" target="_blank">
+  <img src="partners/brain-o-vision logo.jpg" alt="brain-o-vision">
+</a>
+
+<a href="https://www.instagram.com/inshoot.co/" target="_blank">
+  <img src="partners/inshoot.jpg" alt="inshoot">
+</a>
+
+<a href="https://www.linkedin.com/company/sdcindia01/" target="_blank">
+  <img src="partners/sdc-Couqu3pt.png" alt="SDC">
+</a>
             </section>
         </div>
     </main>
@@ -763,9 +770,10 @@
     <footer class="mt-10 border-t border-white/5 pt-8 pb-8 bg-gray-900">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 md:w-15 md:h-12 rounded-full overflow-hidden flex items-center justify-center">
-                    <img src="images/mfugh-logo.png" alt="MFUGH Logo" class="w-full h-full object-contain" />
-                </div>
+               <div class="w-15 h-15 md:w-15 md:h-15 rounded-full overflow-hidden flex items-center justify-center">
+    <img src="mfugh-logo.png" alt="MFUGH Logo" class="w-full h-full object-cover" />
+</div>
+
                 <div>
                     <div class="text-white font-semibold">Microsoft Fabric User Group - Hyderabad</div>
                     <div class="text-xs text-gray-400">Microsoft Fabric User Group - Hyderabad</div>
