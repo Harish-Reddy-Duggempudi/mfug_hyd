@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Getting Started with Microsoft Fabric",
+    "image": "images/blogs/fabric.jpg",
+    "link": "https://www.linkedin.com/newsletters/xxxx",
+    "featured": true
+  },
+  {
+    "title": "AI in Data Engineering",
+    "image": "images/blogs/ai.jpg",
+    "link": "https://www.linkedin.com/newsletters/yyyy",
+    "featured": false
+  }
+]

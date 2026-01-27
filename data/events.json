@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Fabrix Inside 3.0 – Advanced Hands-on Workshop",
+    "date": "2026-03-15T10:00:00+05:30",
+    "displayDate": "15 Mar 2026",
+    "location": "Microsoft Office - Hyderabad",
+    "image": "images/events/fabrix-inside-3.png",
+    "year": "2026",
+    "register": "#",
+    "knowMore": "#",
+    "photos": "",
+    "recording": ""
+  },
+  {
+    "title": "Getting Started with Fabric Data Agents – Hands-on Workshop",
+    "date": "2026-01-20T10:00:00+05:30",
+    "displayDate": "20 Jan 2026",
+    "location": "Malla Reddy College of Engineering, Hyderabad",
+    "image": "images/events/fabric-data-agents.png",
+    "year": "2026",
+    "register": "#",
+    "knowMore": "#",
+    "photos": "",
+    "recording": ""
+  },
+  {
+    "title": "Fabrix Inside 2.0",
+    "date": "2025-10-25T09:30:00+05:30",
+    "displayDate": "25 Oct 2025",
+    "location": "Microsoft Office - Hyderabad",
+    "image": "images/events/Fabrix Inside 2.0.png",
+    "year": "2025",
+    "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/fabrix-inside-2-0",
+    "photos": "https://drive.google.com/drive/folders/1WGS93VtaaExT3Xi4Rz7eYKuHHPjINo6K",
+    "recording": ""
+  },
+  {
+    "title": "Microsoft Fabric: Replacement or Revolution?",
+    "date": "2025-09-13T16:00:00+05:30",
+    "displayDate": "13 Sep 2025",
+    "location": "Online Webinar",
+    "image": "images/events/Microsoft Fabric Replacement or Revolution.png",
+    "year": "2025",
+    "knowMore": "events/fabrixlive/event.html",
+    "photos": "",
+    "recording": "https://youtu.be/3MUYrdqWTzc"
+  },
+  {
+    "title": "Fabrix Inside",
+    "date": "2025-08-23T10:00:00+05:30",
+    "displayDate": "23 Aug 2025",
+    "location": "Microsoft Office - Hyderabad",
+    "image": "images/events/White Meta Gradient Minimalist Social Media Tips Carousel Instagram Post (1).png",
+    "year": "2025",
+    "knowMore": "events/fabrixinside/event.html",
+    "photos": "https://drive.google.com/drive/folders/1cHjrnbhBabvrWesxY7K-kGW5kSssV9uZ",
+    "recording": ""
+  }
+]

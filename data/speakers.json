@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Harish Reddy Duggempudi",
+    "role": "Lead Organizer & Mentor",
+    "image": "images/team/founder-3.jpg",
+    "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi",
+    "type": "mentor",
+    "featured": true
+  },
+  {
+    "name": "Anusha Gonda",
+    "role": "Community Mentor",
+    "image": "images/team/abhi.jpg",
+    "linkedin": "https://www.linkedin.com/in/anusha-gonda",
+    "type": "mentor",
+    "featured": true
+  },
+  {
+    "name": "Satya Kumar",
+    "role": "Microsoft Fabric Speaker",
+    "image": "images/speakers/satya.jpg",
+    "linkedin": "https://www.linkedin.com/",
+    "type": "speaker",
+    "featured": false
+  }
+]

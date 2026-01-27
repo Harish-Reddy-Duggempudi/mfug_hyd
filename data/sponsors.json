@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Microsoft",
+    "image": "images/Sponsers/microsoft.png",
+    "link": "https://www.microsoft.com"
+  },
+  {
+    "name": "Microsoft Fabric Community",
+    "image": "images/Sponsers/images.jpg",
+    "link": "https://community.fabric.microsoft.com/"
+  },
+  {
+    "name": "Brain O Vision",
+    "image": "images/Sponsers/brain-o-vision logo.jpg",
+    "link": "https://www.linkedin.com/company/brainovision/"
+  },
+  {
+    "name": "SDC India",
+    "image": "images/Sponsers/sdc-Couqu3pt.png",
+    "link": "https://www.linkedin.com/company/sdcindia01/"
+  },
+  {
+    "name": "Inshoot",
+    "image": "images/Sponsers/inshoot.jpg",
+    "link": "https://www.instagram.com/inshoot.co"
+  },
+  {
+    "name": "Commudle",
+    "image": "images/Sponsers/Commudle.webp",
+    "link": "https://www.commudle.com/"
+  },
+  {
+    "name": "Chitralai",
+    "image": "images/Sponsers/chitralai.webp",
+    "link": "https://chitralai.in/"
+  },
+  {
+    "name": "Canam Consultants",
+    "image": "images/Sponsers/canam.jpg",
+    "link": "https://www.instagram.com/canam.consultants"
+  },
+  {
+    "name": "MM Creative Space",
+    "image": "images/Sponsers/MM Creative Space LOGO.png",
+    "link": "https://www.instagram.com/creativespace.mm"
+  },
+  {
+    "name": "Risk Guard",
+    "image": "images/Sponsers/riskguard.jpg",
+    "link": "https://www.linkedin.com/company/rgesindia/"
+  },
+  {
+    "name": "Kodryx AI",
+    "image": "images/Sponsers/kodryxai.jpg",
+    "link": "https://www.linkedin.com/company/kodryx-ai/"
+  }
+]
