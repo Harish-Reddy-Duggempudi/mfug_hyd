@@ -1,14 +1,14 @@
 [
   {
-    "title": "Getting Started with Microsoft Fabric",
-    "image": "images/blogs/fabric.jpg",
-    "link": "https://www.linkedin.com/newsletters/xxxx",
+    "title": "Fabrix Inside: Highlights from Our Inaugural Event",
+    "image": "images/blogs/blog1.png",
+    "link": "https://www.linkedin.com/pulse/fabrix-inside-highlights-from-our-inaugural-fxl4c",
     "featured": true
   },
   {
-    "title": "AI in Data Engineering",
-    "image": "images/blogs/ai.jpg",
-    "link": "https://www.linkedin.com/newsletters/yyyy",
-    "featured": false
+    "title": "Fabrix Inside 2.0 – Event Recap",
+    "image": "images/blogs/blog2.png",
+    "link": "https://www.linkedin.com/pulse/fabrix-inside-20-microsoft-fabric-user-group-hydera-jim4c",
+    "featured": true
   }
 ]

@@ -333,6 +333,13 @@
         </div>
 
         <div id="past-events-container" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+<div class="text-center mt-8">
+  <button id="view-more-events"
+    class="hidden px-6 py-3 rounded-xl border border-cyan-400/40 
+           text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">
+    View More Events →
+  </button>
+</div>
 
     </section>
 
@@ -957,9 +964,9 @@
        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
   </div>
 
-  <!-- MORE BLOGS LINK -->
+  <!-- MORE BLOGS LINK ->
   <div class="text-center mt-10">
-    <a href="https://www.linkedin.com/newsletters/YOUR_LINK_HERE" 
+    <a href="Subscribe on LinkedIn https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7379930544895090688" 
        target="_blank"
        class="inline-block px-6 py-3 rounded-xl border border-cyan-400/40 
               text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">
@@ -967,7 +974,7 @@
       For more blogs →
 
     </a>
-  </div>
+  </div-->
 
 </section>
 
@@ -1345,12 +1352,38 @@ document.getElementById('year').textContent = new Date().getFullYear();
 /***********************
  * EVENTS JSON
  ***********************/
+let allPastEvents = [];
+let filteredPastEvents = [];
+let visiblePastCount = 6;
+let activeYear = "all";
+
+const viewMoreEventsBtn = document.getElementById("view-more-events");
+   const pastBox = document.getElementById("past-events-container");
+function renderPastEvents(){
+
+  pastBox.innerHTML = "";
+
+  const source = activeYear === "all"
+    ? allPastEvents
+    : filteredPastEvents;
+
+  source
+    .slice(0, visiblePastCount)
+    .forEach(card => pastBox.appendChild(card));
+
+  if(source.length > visiblePastCount){
+    viewMoreEventsBtn.classList.remove("hidden");
+  } else {
+    viewMoreEventsBtn.classList.add("hidden");
+  }
+}
+ 
 fetch('data/events.json')
   .then(res => res.json())
   .then(events => {
 
     const upcomingBox = document.getElementById("upcoming-events");
-    const pastBox = document.getElementById("past-events-container");
+
     const today = new Date();
 
     upcomingBox.innerHTML = "";
@@ -1359,6 +1392,14 @@ fetch('data/events.json')
     events.sort((a,b) => new Date(b.date) - new Date(a.date));
 
     events.forEach((e,i) => {
+      const typeClass = 
+  e.type === "Hands-on" ? "bg-green-500/20 text-green-400 border-green-400/30" :
+  e.type === "Workshop" ? "bg-yellow-500/20 text-yellow-400 border-yellow-400/30" :
+  e.type === "Meetup" ? "bg-blue-500/20 text-blue-400 border-blue-400/30" :
+  e.type === "Webinar" ? "bg-purple-500/20 text-purple-400 border-purple-400/30" :
+  e.type === "Hackathon" ? "bg-red-500/20 text-red-400 border-red-400/30" :
+  "bg-cyan-400/20 text-cyan-300 border-cyan-400/30";
+
 
       const eventDate = new Date(e.date);
       const isUpcoming = eventDate >= today;
@@ -1403,20 +1444,53 @@ if(!isUpcoming){
         `;
       }
 
-      card.innerHTML = `
-        <img src="${e.image}" class="w-full h-44 object-cover rounded-md hover-zoom">
-        <h4 class="mt-3 font-semibold text-white">${e.title}</h4>
-        <p class="text-xs text-gray-400 mt-1">${e.displayDate} • ${e.location}</p>
-        ${actions}
-      `;
+card.innerHTML = `
+  <img src="${e.image}" class="w-full h-44 object-cover rounded-md hover-zoom">
+
+  <!-- EVENT TYPE BADGE -->
+  <span class="inline-block mt-3 mb-1 px-2 py-0.5 text-[11px] rounded-full border ${typeClass}">
+    ${e.type}
+  </span>
+
+  <h4 class="mt-1 font-semibold text-white">${e.title}</h4>
+
+  <p class="text-xs text-gray-400 mt-1">
+    ${e.displayDate} • ${e.location}
+  </p>
+
+  ${actions}
+`;
+
+
+
 
       if (isUpcoming) {
         upcomingBox.appendChild(card);
         startCountdown(`countdown-${i}`, eventDate);
       } else {
-        pastBox.appendChild(card);
-      }
+  allPastEvents.push(card);
+}
+
     });
+    renderPastEvents();
+
+
+viewMoreEventsBtn.addEventListener("click", ()=>{
+
+  visiblePastCount += 3;
+
+  const source = activeYear === "all"
+    ? allPastEvents
+    : filteredPastEvents;
+
+  if(visiblePastCount > source.length){
+    visiblePastCount = source.length;
+  }
+
+  renderPastEvents();
+});
+
+
 
     if (upcomingBox.children.length === 0) {
       upcomingBox.innerHTML = `<p class="text-gray-400 col-span-full">No upcoming events yet. Stay tuned 🚀</p>`;
@@ -1457,9 +1531,13 @@ function startCountdown(id, targetDate) {
  * Past year filter
  ***********************/
 document.querySelectorAll('.filter-btn').forEach(btn => {
+
   btn.addEventListener('click', () => {
 
     const year = btn.dataset.filter;
+    activeYear = year;
+
+    visiblePastCount = 6; // reset when changing year
 
     document.querySelectorAll('.filter-btn').forEach(b=>{
       b.classList.remove('bg-white/10','text-white');
@@ -1469,16 +1547,18 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.add('bg-white/10','text-white');
     btn.classList.remove('bg-white/5','text-gray-200');
 
-    document.querySelectorAll('.past-item').forEach(card => {
-      if(year === "all" || card.dataset.year === year){
-        card.style.display = "";
-      } else {
-        card.style.display = "none";
-      }
-    });
+    if(year === "all"){
+      filteredPastEvents = [];
+    } else {
+      filteredPastEvents = allPastEvents.filter(card => card.dataset.year === year);
+    }
+
+    renderPastEvents();
 
   });
+
 });
+
 
 /***********************
  * HOME PAGE GALLERY (20 images only)
@@ -1572,21 +1652,29 @@ fetch('data/sponsors.json')
       Stay updated with events, workshops & opportunities.
     </p>
 
-    <div class="flex flex-col gap-3 mt-5">
+<div class="flex flex-col gap-3 mt-5">
 
-      <!-- WhatsApp -->
-      <a href="https://wa.me/917386558683" target="_blank"
-         class="bg-green-500 text-black font-medium py-3 rounded-lg hover:opacity-90 transition">
-        Join WhatsApp Group
-      </a>
+  <!-- WhatsApp -->
+  <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T" target="_blank"
+     class="bg-green-500 text-black font-medium py-3 rounded-lg hover:opacity-90 transition">
+    Join WhatsApp Community
+  </a>
 
-      <!-- Discord (optional) -->
-      <a href="https://discord.gg/YOUR_LINK" target="_blank"
-         class="bg-indigo-500 text-white font-medium py-3 rounded-lg hover:opacity-90 transition">
-        Join Discord Server
-      </a>
+  <!-- LinkedIn -->
+  <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/"
+     target="_blank"
+     class="bg-[#0A66C2] text-white font-medium py-3 rounded-lg hover:opacity-90 transition">
+    Follow on LinkedIn
+  </a>
 
-    </div>
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/msftfabricughyd/"
+     target="_blank"
+     class="bg-gradient-to-r from-pink-500 to-purple-500 text-white font-medium py-3 rounded-lg hover:opacity-90 transition">
+    Follow on Instagram
+  </a>
+
+</div>
 
     <button id="close-popup" class="mt-4 text-gray-400 hover:text-white text-sm">
       Maybe later
@@ -1627,39 +1715,71 @@ popup.addEventListener("click", (e) => {
 /***********************
  * COMMUNITY STATS COUNTER
  ***********************/
+/***********************
+ * COMMUNITY STATS AUTO JSON COUNTER
+ ***********************/
 
 const counters = document.querySelectorAll('.counter');
 
-const counterObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
+function startCounters(){
 
-    if(entry.isIntersecting){
+  const observer = new IntersectionObserver(entries => {
 
-      const counter = entry.target;
-      const target = +counter.dataset.target;
-      let count = 0;
+    entries.forEach(entry => {
 
-      const speed = target / 120; // smoothness
+      if(entry.isIntersecting){
 
-      const update = () => {
-        count += speed;
-        if(count < target){
-          counter.textContent = Math.floor(count);
-          requestAnimationFrame(update);
-        } else {
-          counter.textContent = target;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let count = 0;
+        const speed = target / 120;
+
+        function update(){
+          count += speed;
+          if(count < target){
+            el.textContent = Math.floor(count);
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = target + (el.dataset.plus || "");
+          }
         }
-      };
 
-      update();
-      counterObserver.unobserve(counter);
+        update();
+        observer.unobserve(el);
+      }
 
-    }
+    });
 
-  });
-},{ threshold: 0.6 });
+  }, { threshold: 0.6 });
 
-counters.forEach(c => counterObserver.observe(c));
+  counters.forEach(c => observer.observe(c));
+}
+
+
+/* LOAD STATS FROM JSON */
+
+Promise.all([
+  fetch('data/stats.json').then(r=>r.json()),
+  fetch('data/events.json').then(r=>r.json()),
+  fetch('data/speakers.json').then(r=>r.json()),
+  fetch('data/sponsors.json').then(r=>r.json())
+])
+.then(([stats, events, speakers, sponsors]) => {
+
+  counters[0].dataset.target = stats.members;
+
+if(stats.membersPlus){
+  counters[0].setAttribute("data-plus", "+");
+}
+
+  counters[1].dataset.target = events.length;
+  counters[2].dataset.target = speakers.length;
+  counters[3].dataset.target = sponsors.length;
+
+  startCounters();
+
+});
+
 
 
 /***********************
@@ -1680,8 +1800,9 @@ const buttons = document.querySelectorAll(".sp-btn");
 const viewMoreBtn = document.getElementById("view-more-speakers");
 
 function getInitialCount(){
-  return window.innerWidth >= 768 ? 20 : 10; // desktop : mobile
+  return window.innerWidth >= 768 ? 9 : 6;
 }
+
 
 function renderSpeakersLimited(list){
 
@@ -1706,7 +1827,7 @@ function renderSpeakersLimited(list){
     card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom";
 
     card.innerHTML = `
-      <img src="${p.image}" class="w-14 h-14 rounded-full object-cover">
+      <img src="${p.image}" loading="lazy" class="w-14 h-14 rounded-full object-cover">
 
       <div class="flex-1">
 
@@ -1720,7 +1841,45 @@ function renderSpeakersLimited(list){
         ` : ""}
 
         <h3 class="text-sm font-semibold text-white">${p.name}</h3>
-        <p class="text-xs text-gray-400">${p.role}</p>
+
+<p class="text-xs text-gray-300 mt-0.5 font-medium">
+  ${p.role}
+</p>
+
+<p class="text-[11px] text-gray-500">
+  ${p.company}
+</p>
+
+
+<div class="flex flex-wrap gap-1 mt-1">
+
+  ${p.type.map(t => {
+
+    if(t === "speaker"){
+      return `
+        <span class="px-2 py-0.5 text-[10px] rounded-full 
+                     bg-blue-500/20 text-blue-400 border border-blue-400/30">
+          Speaker
+        </span>
+      `;
+    }
+
+    if(t === "mentor"){
+      return `
+        <span class="px-2 py-0.5 text-[10px] rounded-full 
+                     bg-green-500/20 text-green-400 border border-green-400/30">
+          Mentor
+        </span>
+      `;
+    }
+
+    return "";
+
+  }).join("")}
+
+</div>
+
+
       </div>
 
       <a href="${p.linkedin}" target="_blank"
@@ -1781,8 +1940,9 @@ function applyFilters(){
   let result = speakerData;
 
   if(type !== "all"){
-    result = result.filter(p => p.type === type);
-  }
+  result = result.filter(p => p.type.includes(type));
+}
+
 
   if(searchVal){
     result = result.filter(p =>
