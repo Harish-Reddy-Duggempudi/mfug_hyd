@@ -1,24 +1,24 @@
 [
-  { "image": "images/gallery/Fabrix Inside Group Pic.jpg", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8307.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8405.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8311.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
+  { "image": "images/gallery/Fabrix Inside Group Pic.jpg", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8307.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8405.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8311.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
 
-  { "image": "images/gallery/IMG_8486.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8488.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
-  { "image": "images/gallery/IMG_8490.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8491.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
+  { "image": "images/gallery/IMG_8486.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8488.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
+  { "image": "images/gallery/IMG_8490.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8491.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
 
-  { "image": "images/gallery/IMG_8498.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8501.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
-  { "image": "images/gallery/IMG_8524.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8540.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
+  { "image": "images/gallery/IMG_8498.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8501.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
+  { "image": "images/gallery/IMG_8524.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8540.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
 
-  { "image": "images/gallery/IMG_8542.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
-  { "image": "images/gallery/1.jpg", "event": "Fabrix Inside 2.0", "year": "2025" },
-  { "image": "images/gallery/IMG_8455.JPG", "event": "Fabrix Inside 2.0", "year": "2025" },
-  { "image": "images/gallery/IMG_8466.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true },
+  { "image": "images/gallery/IMG_8542.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
+  { "image": "images/gallery/1.jpg", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
+  { "image": "images/gallery/IMG_8455.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
+  { "image": "images/gallery/IMG_8466.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
 
-  { "image": "images/gallery/IMG_5424.heic.jpg", "event": "Fabrix Inside 2.0", "year": "2025" },
-  { "image": "images/gallery/IMG_8467.JPG", "event": "Fabrix Inside 2.0", "year": "2025", "featured": true }
+  { "image": "images/gallery/IMG_5424.heic.jpg", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
+  { "image": "images/gallery/IMG_8467.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true }
 ]

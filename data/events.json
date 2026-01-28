@@ -23,6 +23,20 @@
     "photos": "",
     "recording": ""
   },
+
+   {
+    "title": "Fabrix On Tour – MRCE",
+    "date": "2025-11-08T10:00:00+05:30",
+    "displayDate": "08 Nov 2025",
+    "location": "Microsoft Office - Hyderabad",
+    "image": "images/events/ontour-mrce.png",
+    "year": "2025",
+    "register": "#",
+    "knowMore": "#",
+    "photos": "",
+    "recording": ""
+  },
+
   {
     "title": "Fabrix Inside 2.0",
     "date": "2025-10-25T09:30:00+05:30",

@@ -1,26 +1,58 @@
 [
   {
-    "name": "Harish Reddy Duggempudi",
-    "role": "Lead Organizer & Mentor",
-    "image": "images/team/founder-3.jpg",
-    "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi",
+    "name": "Satya Addala",
+    "role": "Senior Consultant Dataplat (Data & AI), Microsoft",
+    "image": "speakers/satya.jpeg",
+    "linkedin": "https://www.linkedin.com/in/satya-addala/",
+    "event": "Fabrix Inside",
+    "type": "speaker",
+    "featured": true
+  },
+
+   {
+    "name": "Satya Addala",
+    "role": "Senior Consultant Dataplat (Data & AI), Microsoft",
+    "image": "speakers/satya.jpeg",
+    "linkedin": "https://www.linkedin.com/in/satya-addala/",
+    "event": "Fabrix Inside",
     "type": "mentor",
+    "featured": false
+  },
+
+  {
+    "name": "Purushotham Chanda (PC)",
+    "role": "Sr Staff Data Architect, Warner Bros. Discovery",
+    "image": "speakers/1696360839312.jpeg",
+    "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
+    "event": "Fabrix Inside",
+    "type": "speaker",
     "featured": true
   },
   {
-    "name": "Anusha Gonda",
-    "role": "Community Mentor",
-    "image": "images/team/abhi.jpg",
-    "linkedin": "https://www.linkedin.com/in/anusha-gonda",
-    "type": "mentor",
-    "featured": true
-  },
-  {
-    "name": "Satya Kumar",
-    "role": "Microsoft Fabric Speaker",
-    "image": "images/speakers/satya.jpg",
-    "linkedin": "https://www.linkedin.com/",
+    "name": "Manish K.",
+    "role": "Lead Data Engineer, Chubb",
+    "image": "speakers/manish.jpg",
+    "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
+    "event": "Fabrix Inside",
     "type": "speaker",
     "featured": false
+  },
+  {
+    "name": "Harish Reddy Duggempudi",
+    "role": "Founder, Student Nexus",
+    "image": "speakers/founder-3.jpg",
+    "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
+    "event": "Fabrix Inside",
+    "type": "mentor",
+    "featured": false
+  },
+  {
+    "name": "Inturi Suparna Babu",
+    "role": "Super User, Microsoft Fabric Community",
+    "image": "speakers/1735691544242.jpeg",
+    "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
+    "event": "Fabrix Live",
+    "type": "speaker",
+    "featured": true
   }
 ]

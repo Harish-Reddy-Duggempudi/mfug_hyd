@@ -113,6 +113,7 @@
 
             <nav class="hidden md:flex items-center gap-6 text-gray-300">
                 <a href="#home" class="hover:text-white">Home</a>
+                <a href="#about" class="hover:text-white">About</a>
                 <a href="#events" class="hover:text-white">Events</a>
                 <a href="#gallery" class="hover:text-white">Gallery</a>
                 <a href="#team" class="hover:text-white">Team</a>
@@ -141,6 +142,7 @@
         <div id="mobile-menu" class="md:hidden px-4 pb-4 hidden">
             <nav class="flex flex-col gap-2 text-gray-200">
                 <a href="#home" class="py-2 px-2 rounded hover:bg-white/5">Home</a>
+                <a href="#about" class="py-2 px-2 rounded hover:bg-white/5">About</a>
                 <a href="#events" class="py-2 px-2 rounded hover:bg-white/5">Events</a>
                 <a href="#gallery" class="py-2 px-2 rounded hover:bg-white/5">Gallery</a>
                 <a href="#team" class="py-2 px-2 rounded hover:bg-white/5">Team</a>
@@ -154,7 +156,7 @@
 
 <main>
     <section id="home" class="relative min-h-screen md:min-h-[85vh] flex items-center" aria-label="hero">
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('Fabric-Blog-scaled-1.jpeg');"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/70"></div>
 
         <div class="relative z-10 max-w-6xl mx-auto px-4 text-center py-12 md:py-0">
@@ -197,6 +199,65 @@
             </div>
         </div>
     </section>
+
+    <section id="about" class="max-w-6xl mx-auto px-4 py-12">
+
+  <div class="text-center mb-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+      About MFUGH
+    </h2>
+    <p class="text-gray-400 mt-2 text-sm">
+      Building Hyderabad’s Data & AI community
+    </p>
+  </div>
+
+  <div class="bg-[var(--card-bg)] rounded-2xl p-6 md:p-10 aos-init" data-aos>
+
+    <p class="text-gray-300 text-sm sm:text-base leading-relaxed text-center max-w-4xl mx-auto">
+      Microsoft Fabric User Group Hyderabad (MFUGH) is a community-driven initiative focused on empowering 
+      students and professionals with hands-on learning in Microsoft Fabric, Data Engineering, Analytics, 
+      and AI technologies.
+      <br><br>
+      We host regular meetups, workshops, webinars, and collaborative sessions where industry experts 
+      and community members share real-world knowledge, best practices, and emerging trends.
+      Our mission is to build a strong data & AI ecosystem in Hyderabad by connecting learners, 
+      professionals, and organizations.
+    </p>
+
+    <!-- Highlights -->
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+
+      <div class="bg-white/5 rounded-xl p-5 hover-zoom">
+        <i class="fas fa-laptop-code text-cyan-400 text-2xl mb-3"></i>
+        <div class="font-semibold text-white">Hands-on Workshops</div>
+        <div class="text-xs text-gray-400 mt-1">
+          Practical learning with real-world tools
+        </div>
+      </div>
+
+      <div class="bg-white/5 rounded-xl p-5 hover-zoom">
+        <i class="fas fa-microphone-alt text-cyan-400 text-2xl mb-3"></i>
+        <div class="font-semibold text-white">Industry Speakers</div>
+        <div class="text-xs text-gray-400 mt-1">
+          Learn directly from experts
+        </div>
+      </div>
+
+      <div class="bg-white/5 rounded-xl p-5 hover-zoom">
+        <i class="fas fa-users text-cyan-400 text-2xl mb-3"></i>
+        <div class="font-semibold text-white">Strong Community</div>
+        <div class="text-xs text-gray-400 mt-1">
+          Connect, collaborate, and grow
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
 
 <section id="stats" class="max-w-6xl mx-auto px-4 py-12">
 
@@ -267,6 +328,7 @@
 
         <div class="mt-4 flex gap-3 items-center">
             <button data-filter="all" class="filter-btn px-3 py-1 rounded bg-white/10 text-white">All</button>
+            <button data-filter="2026" class="filter-btn px-3 py-1 rounded bg-white/5 text-gray-200">2026</button>
             <button data-filter="2025" class="filter-btn px-3 py-1 rounded bg-white/5 text-gray-200">2025</button>
         </div>
 
@@ -729,7 +791,16 @@
 
   <div id="speakers-container" 
        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-  </div>
+</div>
+
+<div class="text-center mt-8">
+  <button id="view-more-speakers"
+    class="hidden px-6 py-3 rounded-xl border border-cyan-400/40 
+           text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">
+    View More →
+  </button>
+</div>
+
 
 </section>
 
@@ -805,73 +876,9 @@
         </div>
 
         <div class="overflow-hidden">
-            <div id="testimonial-slider" class="flex gap-6 transition-transform duration-700 ease-in-out">
-                
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"MFUGH has been an excellent platform to enhance my knowledge of Microsoft Fabric and engage with industry professionals. The sessions are insightful and highly relevant to real-world applications."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/sucharitha.jpg" alt="SADULA SUCHARITHA" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">SADULA SUCHARITHA</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
-
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"Through MFUGH, I’ve not only enhanced my technical skills but also connected with a community that shares knowledge, supports growth, and inspires innovation."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/ashok.jpg" alt="Thati Ashok Kumar" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">Thati Ashok Kumar</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
-
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"MFUGH has been more than just a learning platform; it’s a space to collaborate, explore new ideas, and stay updated with the latest in Microsoft Fabric."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/shirisha.jpg" alt="Thallapelli Shirisha" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">Thallapelli Shirisha</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
-
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"From insightful talks to networking opportunities, MFUGH has truly enriched my professional growth and technical skills."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/srikumar.jpg" alt="Muppid Sri Kumar" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">Muppid Sri Kumar</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
-
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"The community-driven learning at MFUGH makes complex concepts in Microsoft Fabric simple, practical, and easy to apply."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/Rahul.jpg" alt="J Rahul" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">J Rahul</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
-
-                <blockquote class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 flex flex-col justify-between flex-shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]">
-                    <p class="mb-4 italic">"MFUGH combines knowledge sharing with community engagement, making every session both educational and inspiring."</p>
-                    <footer class="flex items-center gap-3">
-                        <img src="images/testimonials/Anusha.jpg" alt="Medishetti Anusha" class="w-12 h-12 rounded-full object-cover" />
-                        <div>
-                            <div class="font-semibold text-white">Medishetti Anusha</div>
-                            <div class="text-sm text-gray-400">Student</div>
-                        </div>
-                    </footer>
-                </blockquote>
+            <div id="testimonial-slider" 
+     class="flex gap-6 transition-transform duration-700 ease-in-out">
+</div>
             </div>
         </div>
     </section>
@@ -1357,8 +1364,13 @@ fetch('data/events.json')
       const isUpcoming = eventDate >= today;
 
       const card = document.createElement("article");
-      card.className = "bg-[var(--card-bg)] rounded-2xl p-3 past-item";
-      card.dataset.year = e.year;
+card.className = "bg-[var(--card-bg)] rounded-2xl p-3";
+
+if(!isUpcoming){
+  card.classList.add("past-item");
+  card.dataset.year = e.year;
+}
+
 
       let actions = "";
 
@@ -1654,69 +1666,91 @@ counters.forEach(c => counterObserver.observe(c));
  * SPEAKERS FEATURED + FILTER + SEARCH
  ***********************/
 
+/***********************
+ * SPEAKERS WITH VIEW MORE + FILTER + SEARCH
+ ***********************/
+
 let speakerData = [];
+let currentList = [];
+let visibleCount = getInitialCount();
 
 const spBox = document.getElementById("speakers-container");
 const searchBox = document.getElementById("sp-search");
 const buttons = document.querySelectorAll(".sp-btn");
+const viewMoreBtn = document.getElementById("view-more-speakers");
 
-function renderSpeakers(list){
+function getInitialCount(){
+  return window.innerWidth >= 768 ? 20 : 10; // desktop : mobile
+}
+
+function renderSpeakersLimited(list){
 
   spBox.innerHTML = "";
 
   if(!list.length){
     spBox.innerHTML = `<p class="text-gray-400 col-span-full">No results found</p>`;
+    viewMoreBtn.classList.add("hidden");
     return;
   }
 
   // ⭐ Featured first
   const featured = list.filter(p => p.featured);
   const normal = list.filter(p => !p.featured);
+  currentList = [...featured, ...normal];
 
-  const finalList = [...featured, ...normal];
+  const visibleItems = currentList.slice(0, visibleCount);
 
-  finalList.forEach(p => {
+  visibleItems.forEach(p => {
 
     const card = document.createElement("div");
     card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom";
 
     card.innerHTML = `
-  <img src="${p.image}" class="w-14 h-14 rounded-full object-cover">
+      <img src="${p.image}" class="w-14 h-14 rounded-full object-cover">
 
-  <div class="flex-1">
+      <div class="flex-1">
 
-    ${p.featured ? `
-      <div class="flex items-center gap-1 mb-1">
-        <span class="text-cyan-400 text-sm">⭐</span>
-        <span class="text-[11px] text-cyan-400 font-semibold uppercase tracking-wide">
-          Featured
-        </span>
+        ${p.featured ? `
+          <div class="flex items-center gap-1 mb-1">
+            <span class="text-cyan-400 text-sm">⭐</span>
+            <span class="text-[11px] text-cyan-400 font-semibold uppercase">
+              Featured
+            </span>
+          </div>
+        ` : ""}
+
+        <h3 class="text-sm font-semibold text-white">${p.name}</h3>
+        <p class="text-xs text-gray-400">${p.role}</p>
       </div>
-    ` : ""}
 
-    <h3 class="text-sm font-semibold text-white leading-tight">${p.name}</h3>
-    <p class="text-xs text-gray-400">${p.role}</p>
-  </div>
-
-  <a href="${p.linkedin}" target="_blank"
-     class="text-gray-400 hover:text-blue-500 transition">
-    <i class="fab fa-linkedin text-lg"></i>
-  </a>
-`;
-
+      <a href="${p.linkedin}" target="_blank"
+         class="text-gray-400 hover:text-blue-500 transition">
+        <i class="fab fa-linkedin text-lg"></i>
+      </a>
+    `;
 
     spBox.appendChild(card);
   });
+
+  // Show/hide View More
+  if(currentList.length > visibleCount){
+    viewMoreBtn.classList.remove("hidden");
+  } else {
+    viewMoreBtn.classList.add("hidden");
+  }
 }
 
+/* LOAD JSON */
 fetch('data/speakers.json')
   .then(r => r.json())
   .then(data => {
     speakerData = data;
-    renderSpeakers(speakerData);
+    applyFilters();
   });
 
+/* FILTER BUTTONS */
 buttons.forEach(btn => {
+
   btn.addEventListener("click", () => {
 
     buttons.forEach(b=>{
@@ -1726,39 +1760,67 @@ buttons.forEach(btn => {
 
     btn.classList.add("bg-white/10","text-white");
 
-    const type = btn.dataset.type;
-
-    let result = speakerData;
-
-    if(type !== "all"){
-      result = result.filter(p => p.type === type);
-    }
-
-    const searchVal = searchBox.value.toLowerCase();
-    if(searchVal){
-      result = result.filter(p => p.name.toLowerCase().includes(searchVal));
-    }
-
-    renderSpeakers(result);
+    visibleCount = getInitialCount(); // reset limit
+    applyFilters();
   });
 });
 
+/* SEARCH */
 searchBox.addEventListener("input", () => {
+  visibleCount = getInitialCount();
+  applyFilters();
+});
 
-  const val = searchBox.value.toLowerCase();
-  const active = document.querySelector(".sp-btn.bg-white\\/10");
+/* APPLY FILTER + SEARCH */
+function applyFilters(){
 
-  let result = speakerData.filter(p =>
-    p.name.toLowerCase().includes(val)
-  );
+  const activeBtn = document.querySelector(".sp-btn.bg-white\\/10");
+  const type = activeBtn ? activeBtn.dataset.type : "all";
+  const searchVal = searchBox.value.toLowerCase();
 
-  if(active && active.dataset.type !== "all"){
-    result = result.filter(p => p.type === active.dataset.type);
+  let result = speakerData;
+
+  if(type !== "all"){
+    result = result.filter(p => p.type === type);
   }
 
-  renderSpeakers(result);
-  
+  if(searchVal){
+    result = result.filter(p =>
+      p.name.toLowerCase().includes(searchVal)
+    );
+  }
+
+  renderSpeakersLimited(result);
+}
+
+/* VIEW MORE CLICK */
+/* VIEW MORE CLICK */
+viewMoreBtn.addEventListener("click", ()=>{
+
+  // ➕ every click ki +10 add avvali
+  visibleCount += 10;
+
+  // ❗ total kanna ekkuva kakunda limit
+  if(visibleCount > currentList.length){
+    visibleCount = currentList.length;
+  }
+
+  renderSpeakersLimited(currentList);
+
+  // 🚫 anni show ayyaka button hide
+  if(visibleCount >= currentList.length){
+    viewMoreBtn.classList.add("hidden");
+  }
+
 });
+
+/* RESPONSIVE RESET */
+window.addEventListener("resize", ()=>{
+
+  visibleCount = getInitialCount();
+  applyFilters();
+});
+
 
 fetch('data/blogs.json')
   .then(res => res.json())
@@ -1801,6 +1863,93 @@ fetch('data/blogs.json')
     });
 
   });
+
+/***********************
+ * TESTIMONIALS JSON
+ ***********************/
+/***********************
+ * TESTIMONIALS JSON + SLIDE ONE BY ONE
+ ***********************/
+
+let testimonials = [];
+const slider = document.getElementById("testimonial-slider");
+
+let currentIndex = 0;
+let itemsPerView = getItemsPerView();
+
+fetch('data/testimonials.json')
+  .then(res => res.json())
+  .then(data => {
+
+    testimonials = data;
+    renderTestimonials();
+    startSlider();
+
+  });
+
+function getItemsPerView(){
+  if(window.innerWidth >= 768) return 3;   // desktop
+  if(window.innerWidth >= 640) return 2;   // tablet
+  return 1;                               // mobile
+}
+
+function renderTestimonials(){
+
+  slider.innerHTML = "";
+
+  testimonials.forEach(t => {
+
+    const card = document.createElement("blockquote");
+    card.className = `
+      bg-gray-800 p-6 rounded-lg shadow-md text-gray-300 
+      flex flex-col justify-between flex-shrink-0 
+      w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]
+    `;
+
+    card.innerHTML = `
+      <p class="mb-4 italic">"${t.message}"</p>
+
+      <footer class="flex items-center gap-3">
+        <img src="${t.image}" class="w-12 h-12 rounded-full object-cover">
+
+        <div>
+          <div class="font-semibold text-white">${t.name}</div>
+          <div class="text-sm text-gray-400">${t.role}</div>
+        </div>
+      </footer>
+    `;
+
+    slider.appendChild(card);
+  });
+
+}
+
+function slideNext(){
+
+  const cardWidth = slider.children[0].offsetWidth;
+  const gap = parseFloat(getComputedStyle(slider).gap) || 24;
+
+  currentIndex++;
+
+  if(currentIndex > testimonials.length - itemsPerView){
+    currentIndex = 0;
+  }
+
+  const moveX = (cardWidth + gap) * currentIndex;
+  slider.style.transform = `translateX(-${moveX}px)`;
+}
+
+function startSlider(){
+  setInterval(slideNext, 4000); // 4 seconds per slide
+}
+
+window.addEventListener("resize", ()=>{
+
+  itemsPerView = getItemsPerView();
+  currentIndex = 0;
+  slider.style.transform = "translateX(0)";
+});
+
 
 </script>
 
