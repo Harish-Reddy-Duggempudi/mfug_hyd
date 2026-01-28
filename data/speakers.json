@@ -1,9 +1,9 @@
 [
   {
     "name": "Satya Addala",
-    "role": "Azure Data & AI | Technology Lead | Manager | Architect",
+    "role": "Senior Consultant Azure Data & AI",
     "company": "Microsoft",
-    "image": "speakers/satya.jpeg",
+    "image": "images/speakers/Satya Addala.jpg",
     "linkedin": "https://www.linkedin.com/in/satya-addala/",
     "event": "Fabrix Inside",
     "type": ["speaker", "mentor"],
@@ -14,7 +14,7 @@
     "name": "Purushotham Chanda (PC)",
     "role": "Sr Staff Data Architect",
     "company": "Warner Bros. Discovery",
-    "image": "speakers/1696360839312.jpeg",
+    "image": "images/speakers/Purushotham Chanda (PC).jpeg",
     "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
     "event": "Fabrix Inside",
     "type": ["speaker"],
@@ -25,7 +25,7 @@
     "name": "Manish K.",
     "role": "Lead Data Engineer",
     "company": "Chubb",
-    "image": "speakers/manish.jpg",
+    "image": "images/speakers/Manish K.jpg",
     "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
     "event": "Fabrix Inside",
     "type": ["speaker"],
@@ -34,12 +34,12 @@
 
   {
     "name": "Harish Reddy Duggempudi",
-    "role": "Founder",
-    "company": "Student Nexus",
-    "image": "speakers/founder-3.jpg",
+    "role": "Microsoft Student Ambassador",
+    "company": "Microsoft",
+    "image": "images/speakers/Harish Reddy Duggempudi.jpeg",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "event": "Fabrix Inside",
-    "type": ["mentor"],
+    "type": ["speaker", "mentor"],
     "featured": false
   },
 
@@ -58,7 +58,7 @@
     "name": "Sumana Pandranki",
     "role": "Consultant Data & AI",
     "company": "Microsoft",
-    "image": "speakers/sumana-pandranki.jpg",
+    "image": "images/speakers/Sumana Pandranki.jpg",
     "linkedin": "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
     "event": "",
     "type": ["speaker"],
@@ -67,7 +67,7 @@
 
   {
     "name": "Surya Teja Josyula",
-    "role": "Senior Product Manager – Real-Time Intelligence",
+    "role": "Senior Product Manager",
     "company": "Microsoft",
     "image": "images/speakers/Surya Teja Josyula.jpeg",
     "linkedin": "https://www.linkedin.com/in/surya-teja-josyula/",
@@ -80,18 +80,18 @@
     "name": "Nethra K",
     "role": "Senior Consultant",
     "company": "Microsoft",
-    "image": "speakers/nethra-k.jpg",
+    "image": "images/speakers/Nethra K.jpg",
     "linkedin": "https://www.linkedin.com/in/nethrak/",
     "event": "",
     "type": ["mentor"],
-    "featured": false
+    "featured": true
   },
 
   {
     "name": "Srikanth Rai",
-    "role": "Azure Data & AI | Technology Leader | Manager",
+    "role": "Senior Consultant Azure Data & AI",
     "company": "Microsoft",
-    "image": "speakers/srikanth-rai.jpg",
+    "image": "images/speakers/Srikanth Rai.jpg",
     "linkedin": "https://www.linkedin.com/in/raisrikanth/",
     "event": "",
     "type": ["speaker"],
@@ -122,7 +122,7 @@
 
   {
     "name": "M V Aditya Kumar Akella",
-    "role": "Lead Azure SQL DBA | Cloud & Data Engineering Enthusiast",
+    "role": "Lead Azure SQL DBA",
     "company": "CGI",
     "image": "images/speakers/M V Aditya Kumar Akella.jpeg",
     "linkedin": "https://www.linkedin.com/in/adityakumarakella/",
@@ -133,12 +133,12 @@
 
   {
     "name": "Rajendra Ongole",
-    "role": "Microsoft Data Platform MVP | BI Lead | Community Speaker",
+    "role": "BI Lead",
     "company": "Bosch",
     "image": "images/speakers/Rajendra Ongole.jpg",
     "linkedin": "https://www.linkedin.com/in/rajendra-ongole/",
     "event": "",
     "type": ["speaker"],
-    "featured": false
+    "featured": true
   }
 ]
