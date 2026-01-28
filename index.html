@@ -1077,7 +1077,7 @@
         <div class="text-sm text-gray-400 flex items-center gap-2 mt-4">
           <i class="fab fa-whatsapp"></i> WhatsApp
         </div>
-        <a href="https://wa.me/917386558683"
+        <a href="https://wa.me/917386558683?text=Hello%20MFUGH%20Team%2C%20I%20would%20like%20to%20contact%20you%20regarding%20your%20community%20events%20and%20collaborations."
            target="_blank" 
            rel="noopener"
            class="text-white block mt-1 hover:underline">
@@ -1166,7 +1166,7 @@
           <label class="text-xs text-gray-400">Phone Number</label>
           <input required type="tel" name="phone"
             class="w-full mt-1 p-2 rounded bg-white/10 text-white text-sm border border-white/10 focus:ring-2 focus:ring-cyan-500 focus:outline-none"
-            placeholder="9876543210">
+            placeholder="73865 58683">
         </div>
 
         <div>
@@ -1187,6 +1187,44 @@
     </div>
 
   </div>
+  <script>
+const contactForm = document.getElementById('contact-form');
+const formFeedback = document.getElementById('form-feedback');
+
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault(); // 🚫 page reload stop
+
+  const formData = new FormData(contactForm);
+
+  formFeedback.textContent = "Sending...";
+  formFeedback.className = "text-sm text-gray-400";
+
+  fetch(contactForm.action, {
+    method: "POST",
+    body: formData,
+    headers: {
+      "Accept": "application/json"
+    }
+  })
+  .then(response => {
+    if(response.ok){
+      contactForm.reset();
+
+      formFeedback.textContent = "✅ Thank you! We will contact you within 3 days.";
+      formFeedback.className = "text-sm text-green-400 mt-2";
+
+    } else {
+      formFeedback.textContent = "❌ Something went wrong. Please try again.";
+      formFeedback.className = "text-sm text-red-400 mt-2";
+    }
+  })
+  .catch(() => {
+    formFeedback.textContent = "❌ Network error. Please try again.";
+    formFeedback.className = "text-sm text-red-400 mt-2";
+  });
+});
+</script>
+
 </section>
 
 
