@@ -57,14 +57,16 @@
   },
   {
     "title": "Fabrix Inside",
-    "date": "2025-08-23T10:00:00+05:30",
-    "displayDate": "23 Aug 2025",
+    "date": "",
+    "displayDate": "Invalid Date",
     "location": "Microsoft Office - Hyderabad",
     "image": "images/events/White Meta Gradient Minimalist Social Media Tips Carousel Instagram Post (1).png",
-    "year": "2025",
+    "year": "NaN",
     "type": "Workshop",
     "knowMore": "events/fabrixinside/event.html",
-    "photos": "https://drive.google.com/drive/folders/1cHjrnbhBabvrWesxY7K-kGW5kSssV9uZ",
-    "recording": ""
+    "photos": "",
+    "recording": "",
+    "register": "",
+    "status": "published"
   }
 ]
