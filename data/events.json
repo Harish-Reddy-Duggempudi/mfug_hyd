@@ -1,5 +1,14 @@
 [
   {
+    "title": "d",
+    "type": "Workshop",
+    "date": "2026-01-09",
+    "year": "2026",
+    "displayDate": "Fri Jan 09 2026",
+    "location": "Hyderabad",
+    "image": "images/events/default.jpg"
+  },
+  {
     "title": "Getting Started with Fabric Data Agents – Hands-on Workshop",
     "date": "2026-01-24T10:00:00+05:30",
     "displayDate": "24 Jan 2026",
@@ -12,7 +21,6 @@
     "photos": "",
     "recording": ""
   },
-
   {
     "title": "Fabrix On Tour – MRCE",
     "date": "2025-11-08T10:00:00+05:30",
@@ -26,7 +34,6 @@
     "photos": "",
     "recording": ""
   },
-
   {
     "title": "Fabrix Inside 2.0",
     "date": "2025-10-25T09:30:00+05:30",
@@ -39,7 +46,6 @@
     "photos": "https://drive.google.com/drive/folders/1WGS93VtaaExT3Xi4Rz7eYKuHHPjINo6K",
     "recording": ""
   },
-
   {
     "title": "Microsoft Fabric: Replacement or Revolution?",
     "date": "2025-09-13T16:00:00+05:30",
@@ -52,7 +58,6 @@
     "photos": "",
     "recording": "https://youtu.be/3MUYrdqWTzc"
   },
-
   {
     "title": "Fabrix Inside",
     "date": "2025-08-23T10:00:00+05:30",
