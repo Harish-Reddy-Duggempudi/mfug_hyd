@@ -1,18 +1,5 @@
 [
   {
-    "title": "",
-    "date": "",
-    "displayDate": "Invalid Date",
-    "type": "Meetup",
-    "register": "",
-    "knowMore": "",
-    "photos": "",
-    "recording": "",
-    "year": "NaN",
-    "image": "images/default-event.jpg",
-    "status": "published"
-  },
-  {
     "title": "Getting Started with Fabric Data Agents",
     "date": "2026-01-24",
     "displayDate": "Sat Jan 24 2026",
