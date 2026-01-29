@@ -1,14 +1,5 @@
 [
   {
-    "title": "d",
-    "type": "Workshop",
-    "date": "2026-01-09",
-    "year": "2026",
-    "displayDate": "Fri Jan 09 2026",
-    "location": "Hyderabad",
-    "image": "images/events/default.jpg"
-  },
-  {
     "title": "Getting Started with Fabric Data Agents – Hands-on Workshop",
     "date": "2026-01-24T10:00:00+05:30",
     "displayDate": "24 Jan 2026",
