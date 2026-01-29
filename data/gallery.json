@@ -36,7 +36,8 @@
     "image": "images/gallery/IMG_8488.JPG",
     "event": "MFUGH Monthly Meetup",
     "type": "meetup",
-    "year": "2025"
+    "year": "2025",
+    "featured": true
   },
   {
     "image": "images/gallery/IMG_8490.JPG",
