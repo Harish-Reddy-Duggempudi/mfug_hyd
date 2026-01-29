@@ -29,15 +29,17 @@
   },
   {
     "title": "Fabrix Inside 2.0",
-    "date": "2025-10-25T09:30:00+05:30",
-    "displayDate": "25 Oct 2025",
+    "date": "",
+    "displayDate": "Invalid Date",
     "location": "Microsoft Office - Hyderabad",
     "image": "images/events/Fabrix Inside 2.0.png",
-    "year": "2025",
+    "year": "NaN",
     "type": "Workshop",
     "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/fabrix-inside-2-0",
-    "photos": "https://drive.google.com/drive/folders/1WGS93VtaaExT3Xi4Rz7eYKuHHPjINo6K",
-    "recording": ""
+    "photos": "",
+    "recording": "",
+    "register": "",
+    "status": "published"
   },
   {
     "title": "Microsoft Fabric: Replacement or Revolution?",
