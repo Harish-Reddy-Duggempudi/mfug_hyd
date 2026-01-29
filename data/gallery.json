@@ -1,5 +1,12 @@
 [
   {
+    "image": "images/gallery/1769682021611-IMG_5273.jpg",
+    "event": "Fabrix Inside 2.0",
+    "type": "Workshop",
+    "year": "2025",
+    "featured": false
+  },
+  {
     "image": "images/gallery/1769681898221-IMG_2400-(1).jpg",
     "event": "Getting Started with Fabric Data Agents",
     "type": "Hands-on",
