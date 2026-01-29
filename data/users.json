@@ -1,0 +1,14 @@
+[
+  {
+    "email": "harish@gmail.com",
+    "password": "admin123",
+    "role": "admin",
+    "name": "Harish"
+  },
+  {
+    "email": "anusha@gmail.com",
+    "password": "editor123",
+    "role": "editor",
+    "name": "Anusha"
+  }
+]

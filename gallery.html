@@ -13,36 +13,27 @@ body{
   background: linear-gradient(180deg,#080a0f 0%,#0b1020 100%);
 }
 
-/* Glass header */
-.glass { 
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); 
+.glass{ 
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); 
   backdrop-filter: blur(6px); 
 }
 
-/* Masonry grid */
+/* Masonry */
 .masonry{column-gap:1rem;}
 @media(min-width:640px){.masonry{column-count:2;}}
 @media(min-width:1024px){.masonry{column-count:3;}}
 
-.masonry img{
-  break-inside: avoid;
-  display:block;
+.gallery-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  margin-bottom:1rem;
+  break-inside:avoid;
 }
 
-#full-gallery{
+.gallery-card img{
   width:100%;
-}
-
-/* CLICK BORDER (like your screenshot) */
-a, button{
-  outline:none;
-}
-
-a:focus,
-button:focus{
-  outline:2px dashed #06b6d4;
-  outline-offset:4px;
-  border-radius:6px;
+  display:block;
 }
 
 /* Hover zoom */
@@ -53,130 +44,69 @@ button:focus{
   transform:scale(1.03);
 }
 
-/* ===== MOBILE OPTIMIZATION ===== */
+/* SMALL BOTTOM GLASS PILL */
+.event-pill{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  padding:4px 12px;
+  font-size:0.7rem;
+  font-weight:600;
+  color:#60a5fa; /* blue */
+  border-radius:999px;
+  background:rgba(96,165,250,0.15);
+  border:1px solid rgba(96,165,250,0.4);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 8px rgba(96,165,250,0.3);
+  max-width:85%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 
-/* Better spacing on mobile */
 @media(max-width:640px){
-
-  section{
-    padding-top:2.5rem;
-    padding-bottom:2.5rem;
-  }
-
-  /* Single column look (clean) */
-  .masonry{
-    column-count:1 !important;
-  }
-
-  /* Image spacing */
-  .masonry img{
-    margin-bottom:1.25rem;
-  }
-
-  /* Filter buttons bigger */
-  .gal-btn{
-    padding:0.5rem 0.9rem;
-    font-size:0.85rem;
-  }
-
-  /* Header text smaller */
-  header img{
-    width:40px;
-    height:40px;
-  }
-
-  /* Lightbox close bigger */
-  #closeLightbox{
-    font-size:3rem;
+  .masonry{column-count:1!important;}
+  .event-pill{
+    font-size:0.65rem;
+    padding:4px 10px;
   }
 }
-
-/* Medium screens (tablet) */
-@media(min-width:641px) and (max-width:1023px){
-  .masonry{
-    column-count:2;
-  }
-}
-
 </style>
 </head>
 
-<body class="text-gray-200 font-sans min-h-screen flex flex-col">
+<body class="text-gray-200 min-h-screen flex flex-col">
 
 <!-- HEADER -->
 <header class="sticky top-0 z-50 glass border-b border-white/5">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
 
-    <a href="index.html" class="flex items-center gap-2.5">
-      <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-white">
-  <img src="images/mfugh-logo.png"
-       alt="MFUGH Logo"
-       class="w-full h-full object-contain p-1">
-</div>
-
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-white rounded-full overflow-hidden">
+        <img src="images/mfugh-logo.png" class="w-full h-full object-contain p-1">
+      </div>
       <div>
         <div class="text-white font-semibold">MFUGH</div>
         <div class="text-xs text-gray-400">Microsoft Fabric User Group - Hyderabad</div>
       </div>
     </a>
 
-    <a href="index.html" class="text-cyan-300 hover:underline text-sm">
+    <a href="index.html" class="text-cyan-300 text-sm hover:underline">
       ← Back to Home
     </a>
 
   </div>
 </header>
 
-<!-- MAIN -->
 <main class="flex-grow">
 
 <section class="max-w-6xl mx-auto px-4 py-12">
 
 <div class="text-center mb-10">
-  <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-    Event Gallery
-  </h2>
-
+  <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Event Gallery</h2>
   <p class="text-gray-400 mt-2 text-sm">
     Moments from our workshops, meetups & hackathons
   </p>
 </div>
-
-<!-- FILTERS -->
-<div class="flex flex-wrap justify-center gap-3 mb-8">
-
-  <button data-filter="all"
-    class="gal-btn bg-white/10 text-white px-3 py-1 rounded">
-    All
-  </button>
-
-  <button data-filter="handson"
-    class="gal-btn bg-white/5 text-gray-300 px-3 py-1 rounded">
-    Hands-on
-  </button>
-
-  <button data-filter="workshop"
-    class="gal-btn bg-white/5 text-gray-300 px-3 py-1 rounded">
-    Workshops
-  </button>
-
-  <button data-filter="meetup"
-    class="gal-btn bg-white/5 text-gray-300 px-3 py-1 rounded">
-    Meetups
-  </button>
-
-  <button data-filter="webinar"
-    class="gal-btn bg-white/5 text-gray-300 px-3 py-1 rounded">
-    Webinars
-  </button>
-
-  <button data-filter="hackathon"
-    class="gal-btn bg-white/5 text-gray-300 px-3 py-1 rounded">
-    Hackathons
-  </button>
-
-</div>
-
 
 <!-- GALLERY -->
 <div id="full-gallery" class="masonry"></div>
@@ -185,51 +115,21 @@ button:focus{
 
 </main>
 
-<!-- FOOTER -->
-<footer class="mt-10 border-t border-white/5 pt-8 pb-8">
-
-<div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-
-  <div class="flex items-center gap-3">
-    <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-white">
-  <img src="images/mfugh-logo.png"
-       alt="MFUGH Logo"
-       class="w-full h-full object-contain p-1">
-</div>
-    <div>
-      <div class="text-white font-semibold">MFUGH</div>
-      <div class="text-xs text-gray-400">Microsoft Fabric User Group - Hyderabad</div>
-    </div>
-  </div>
-
-  <div class="text-xs text-gray-500 text-center">
-    © <span id="year"></span> MFUGH — Managed by Student Nexus 🚀
-  </div>
-
-</div>
-
+<footer class="border-t border-white/5 py-8 mt-10 text-center text-xs text-gray-500">
+  © <span id="year"></span> MFUGH — Managed by Student Nexus 🚀
 </footer>
 
 <!-- LIGHTBOX -->
-<div id="lightbox" 
-     class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
-
-  <span id="closeLightbox"
-        class="absolute top-6 right-6 text-white text-4xl cursor-pointer">
-    ×
-  </span>
-
-  <img id="lightbox-img"
-       class="max-w-[95%] max-h-[95vh] rounded-lg shadow-lg">
+<div id="lightbox" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center">
+<span id="closeLightbox" class="absolute top-6 right-6 text-white text-4xl cursor-pointer">×</span>
+<img id="lightbox-img" class="max-w-[95%] max-h-[95vh] rounded-lg">
 </div>
 
-<!-- JS -->
 <script>
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const galleryBox = document.getElementById("full-gallery");
-const filterBtns = document.querySelectorAll(".gal-btn");
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -237,20 +137,16 @@ const closeBtn = document.getElementById("closeLightbox");
 
 let galleryData = [];
 
-/* OPEN LIGHTBOX */
 function openLightbox(src){
   lightbox.classList.remove("hidden");
   lightboxImg.src = src;
 }
 
-/* CLOSE LIGHTBOX */
-closeBtn.onclick = () => lightbox.classList.add("hidden");
-
-lightbox.onclick = (e)=>{
-  if(e.target === lightbox) lightbox.classList.add("hidden");
+closeBtn.onclick = ()=> lightbox.classList.add("hidden");
+lightbox.onclick = e=>{
+  if(e.target===lightbox) lightbox.classList.add("hidden");
 };
 
-/* RENDER */
 function renderGallery(list){
 
   galleryBox.innerHTML = "";
@@ -258,54 +154,38 @@ function renderGallery(list){
   if(!list.length){
     galleryBox.innerHTML = `
       <div class="text-center text-gray-400 py-20">
-        No images uploaded yet 📷<br>
-        Stay tuned for upcoming events!
+        No images uploaded yet 📷
       </div>`;
     return;
   }
 
   list.forEach(img=>{
 
-    const el = document.createElement("img");
-    el.src = img.image;
-    el.className = "w-full mb-4 rounded-lg hover-zoom cursor-pointer";
+    const card = document.createElement("div");
+    card.className = "gallery-card hover-zoom cursor-pointer";
 
-    el.addEventListener("click", ()=> openLightbox(img.image));
+    const imageEl = document.createElement("img");
+    imageEl.src = img.image;
 
-    galleryBox.appendChild(el);
+    const pill = document.createElement("div");
+    pill.className = "event-pill";
+    pill.textContent = img.title || "MFUGH Event";
+
+    card.appendChild(imageEl);
+    card.appendChild(pill);
+
+    card.onclick = ()=> openLightbox(img.image);
+
+    galleryBox.appendChild(card);
   });
 }
 
-/* LOAD JSON */
 fetch("./data/gallery.json")
   .then(r=>r.json())
   .then(data=>{
     galleryData = data;
     renderGallery(galleryData);
   });
-
-/* FILTER */
-filterBtns.forEach(btn=>{
-
-  btn.addEventListener("click",()=>{
-
-    filterBtns.forEach(b=>{
-      b.classList.remove("bg-white/10","text-white");
-      b.classList.add("bg-white/5","text-gray-300");
-    });
-
-    btn.classList.add("bg-white/10","text-white");
-
-    const type = btn.dataset.filter;
-
-    if(type==="all"){
-      renderGallery(galleryData);
-    } else {
-      renderGallery(galleryData.filter(i=>i.type===type));
-    }
-  });
-
-});
 
 </script>
 

@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Harish Reddy Duggempudi",
+    "role": "Lead Organizer • Microsoft Learn Student Ambassador",
+    "category": "lead",
+    "image": "images/team/founder-3.jpg",
+    "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
+    "github": "https://github.com/Harish-Reddy-Duggempudi",
+    "instagram": "https://www.instagram.com/hey.harish_reddy"
+  },
+  {
+    "name": "Anusha Gonda",
+    "role": "Co-Organizer • Community Lead",
+    "category": "lead",
+    "image": "images/team/cofounder.JPG",
+    "linkedin": "http://www.linkedin.com/in/anusha-gonda",
+    "github": "https://github.com/Anusha-Gonda"
+  },
+
+  {
+    "name": "Pendena Abhiram",
+    "role": "Editorial Board",
+    "category": "core",
+    "image": "images/team/abhi.jpg",
+    "linkedin": "https://www.linkedin.com/in/abhiram-pandena-52bb24313/"
+  },
+  {
+    "name": "K Aditya Sai",
+    "role": "Social Media",
+    "category": "core",
+    "image": "images/team/aditya sai.jpg",
+    "linkedin": "https://www.linkedin.com/in/aditya-sai-3317702a6/"
+  },
+  {
+    "name": "Akonkar Chakradeep",
+    "role": "Social Media",
+    "category": "core",
+    "image": "images/team/chakradeep.jpg",
+    "linkedin": "https://www.linkedin.com/in/akonkar-chakradeep/"
+  },
+  {
+    "name": "K Sai Charan Reddy",
+    "role": "Editorial Board",
+    "category": "core",
+    "image": "images/team/saicharan.jpg",
+    "linkedin": "https://www.linkedin.com/in/sai-charan-reddy-kondakindi/"
+  },
+  {
+    "name": "Narukulla Vamsi Adithya",
+    "role": "Social Media",
+    "category": "core",
+    "image": "images/team/vamshi.jpg",
+    "linkedin": "https://www.linkedin.com/in/vamsi-adithya/"
+  },
+  {
+    "name": "Shriya Pachunuri",
+    "role": "Web Development",
+    "category": "core",
+    "image": "images/team/shriya.jpg",
+    "linkedin": "https://www.linkedin.com/in/shriya-pachunuri/"
+  },
+  {
+    "name": "Sricharan Achaarya",
+    "role": "Social Media",
+    "category": "core",
+    "image": "images/team/sricharan.jpg",
+    "linkedin": "https://www.linkedin.com/in/sricharan-achaarya-862714212/"
+  },
+  {
+    "name": "Rama Krishna",
+    "role": "Photography and Media",
+    "category": "core",
+    "image": "images/team/rk.jpg",
+    "linkedin": "https://www.linkedin.com/in/maridi-ramakrishna-43a013334/"
+  },
+  {
+    "name": "K Sai Hemanth Reddy",
+    "role": "Photography and Media",
+    "category": "core",
+    "image": "images/team/hemanth.jpg",
+    "linkedin": "https://www.linkedin.com/in/sai-hemanth-reddy-kaki-039402357/"
+  },
+  {
+    "name": "Mahima Tiwari",
+    "role": "Outreach & Program",
+    "category": "core",
+    "image": "images/team/mahima.jpg",
+    "linkedin": "https://www.linkedin.com/in/mahima-tiwari-62313634a/"
+  },
+  {
+    "name": "Mohammed Raashad",
+    "role": "Logistics and Partnerships",
+    "category": "core",
+    "image": "images/team/raashad.jpg",
+    "linkedin": "https://www.linkedin.com/in/mohammed-raashad/"
+  },
+  {
+    "name": "Sucharitha Sadula",
+    "role": "Content & Communication",
+    "category": "core",
+    "image": "images/team/suchi.jpg",
+    "linkedin": "https://www.linkedin.com/in/sucharitha-sadula-02a2b2272"
+  },
+  {
+    "name": "Indra Koti Ekshith Kolla",
+    "role": "Core Team",
+    "category": "core",
+    "image": "images/team/ekshith.jpg",
+    "linkedin": "https://www.linkedin.com/in/ekshith/"
+  }
+]

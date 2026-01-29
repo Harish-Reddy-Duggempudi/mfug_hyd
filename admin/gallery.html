@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFUGH Admin - Gallery</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{background:linear-gradient(180deg,#080a0f,#0b1020)}
+.glass{
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.1);
+}
+</style>
+</head>
+
+<body class="text-gray-200">
+
+<div class="flex min-h-screen">
+
+<aside class="w-64 glass p-6">
+<h2 class="text-2xl font-bold text-cyan-400">MFUGH Admin</h2>
+
+<nav class="space-y-2 mt-6 text-sm">
+<a href="events.html" class="block px-3 py-2 rounded hover:bg-white/10">Events</a>
+<a href="gallery.html" class="block px-3 py-2 rounded bg-white/10">Gallery</a>
+<a href="team.html" class="block px-3 py-2 rounded hover:bg-white/10">Team</a>
+<a href="speakers.html" class="block px-3 py-2 rounded hover:bg-white/10">Speakers</a>
+<a href="blogs.html" class="block px-3 py-2 rounded hover:bg-white/10">Blogs</a>
+<a href="testimonials.html" class="block px-3 py-2 rounded hover:bg-white/10">Testimonials</a>
+</nav>
+</aside>
+
+<main class="flex-1 p-8 space-y-8">
+
+<h1 class="text-3xl font-bold">Gallery Manager</h1>
+
+<div class="glass p-6 rounded-xl">
+
+<form id="galleryForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+<select id="eventSelect"
+class="md:col-span-2 p-3 rounded bg-white/10 text-white">
+<option value="">Select Event</option>
+</select>
+
+<input type="file" id="imageFile" accept="image/*"
+class="md:col-span-2 p-3 rounded bg-white/10">
+
+<input id="imagePath" readonly
+class="md:col-span-2 p-3 rounded bg-white/10 text-gray-400"
+placeholder="Auto image path">
+
+<img id="preview" class="hidden md:col-span-2 w-full h-48 object-cover rounded">
+
+<label class="flex items-center gap-2 md:col-span-2">
+<input type="checkbox" id="featured">
+<span>Featured on homepage</span>
+</label>
+
+<button class="md:col-span-2 bg-cyan-400 text-black py-3 rounded font-semibold">
+Save Image
+</button>
+
+</form>
+</div>
+
+<div class="glass p-6 rounded-xl">
+
+<table class="w-full text-sm">
+<thead class="border-b border-white/10 text-gray-400">
+<tr>
+<th>Preview</th>
+<th>Event</th>
+<th>Type</th>
+<th>Year</th>
+<th>Featured</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="galleryTable"></tbody>
+</table>
+
+</div>
+
+</main>
+</div>
+
+<script type="module" src="admin-assets/gallery.js"></script>
+</body>
+</html>
