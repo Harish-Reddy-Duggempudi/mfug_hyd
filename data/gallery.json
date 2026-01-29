@@ -1,5 +1,12 @@
 [
   {
+    "image": "images/gallery/1769687381788-IMG_8521.jpg",
+    "event": "Fabrix On Tour – MRCE",
+    "type": "Meetup",
+    "year": "2025",
+    "featured": false
+  },
+  {
     "image": "images/gallery/1769687170343-IMG_2427.JPG",
     "event": "Getting Started with Fabric Data Agents",
     "type": "Hands-on",
