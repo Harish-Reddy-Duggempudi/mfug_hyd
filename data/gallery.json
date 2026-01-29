@@ -1,16 +1,67 @@
 [
-  { "image": "images/gallery/Fabrix Inside Group Pic.jpg", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8307.JPG", "event": "Fabrix Inside 2.0", "type": "workshop", "year": "2025" },
-
-  { "image": "images/gallery/IMG_8405.JPG", "event": "Hands-on Demo Session", "type": "handson", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8311.JPG", "event": "Hands-on Demo Session", "type": "handson", "year": "2025" },
-
-  { "image": "images/gallery/IMG_8486.JPG", "event": "MFUGH Monthly Meetup", "type": "meetup", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8488.JPG", "event": "MFUGH Monthly Meetup", "type": "meetup", "year": "2025" },
-
-  { "image": "images/gallery/IMG_8490.JPG", "event": "Fabric Webinar", "type": "webinar", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8491.JPG", "event": "Fabric Webinar", "type": "webinar", "year": "2025" },
-
-  { "image": "images/gallery/IMG_8498.JPG", "event": "MFUGH Hackathon", "type": "hackathon", "year": "2025", "featured": true },
-  { "image": "images/gallery/IMG_8501.JPG", "event": "MFUGH Hackathon", "type": "hackathon", "year": "2025" }
+  {
+    "image": "images/gallery/Fabrix Inside Group Pic.jpg",
+    "event": "Getting Started with Fabric Data Agents",
+    "type": "Hands-on",
+    "year": "2026",
+    "featured": true
+  },
+  {
+    "image": "images/gallery/IMG_8307.JPG",
+    "event": "Fabrix Inside 2.0",
+    "type": "workshop",
+    "year": "2025"
+  },
+  {
+    "image": "images/gallery/IMG_8405.JPG",
+    "event": "Hands-on Demo Session",
+    "type": "handson",
+    "year": "2025",
+    "featured": true
+  },
+  {
+    "image": "images/gallery/IMG_8311.JPG",
+    "event": "Hands-on Demo Session",
+    "type": "handson",
+    "year": "2025"
+  },
+  {
+    "image": "images/gallery/IMG_8486.JPG",
+    "event": "MFUGH Monthly Meetup",
+    "type": "meetup",
+    "year": "2025",
+    "featured": true
+  },
+  {
+    "image": "images/gallery/IMG_8488.JPG",
+    "event": "MFUGH Monthly Meetup",
+    "type": "meetup",
+    "year": "2025"
+  },
+  {
+    "image": "images/gallery/IMG_8490.JPG",
+    "event": "Fabric Webinar",
+    "type": "webinar",
+    "year": "2025",
+    "featured": true
+  },
+  {
+    "image": "images/gallery/IMG_8491.JPG",
+    "event": "Fabric Webinar",
+    "type": "webinar",
+    "year": "2025"
+  },
+  {
+    "image": "images/gallery/IMG_8498.JPG",
+    "event": "MFUGH Hackathon",
+    "type": "hackathon",
+    "year": "2025",
+    "featured": true
+  },
+  {
+    "image": "images/gallery/IMG_8501.JPG",
+    "event": "MFUGH Hackathon",
+    "type": "hackathon",
+    "year": "2025"
+  }
 ]
