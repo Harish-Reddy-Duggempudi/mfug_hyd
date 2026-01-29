@@ -183,7 +183,9 @@ function renderGallery(list){
     card.className="gallery-card hover-zoom cursor-pointer";
 
     const imageEl=document.createElement("img");
-    imageEl.src=img.image;
+    imageEl.src = img.image;
+imageEl.loading = "lazy";
+imageEl.decoding = "async";
 
     // ✅ Event name pill
     const pill=document.createElement("div");
