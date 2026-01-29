@@ -3,7 +3,7 @@ import {
   GITHUB_REPO,
   BRANCH,
   GITHUB_TOKEN
-} from "../config.js";
+} from "../../config.js";
 
 const form = document.getElementById("teamForm");
 const table = document.getElementById("teamTable");
