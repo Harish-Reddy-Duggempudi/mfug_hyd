@@ -3,7 +3,7 @@ import {
   GITHUB_REPO,
   BRANCH,
   GITHUB_TOKEN
-} from "../config.js";   // ✅ FIXED PATH
+} from "../config.js";
 
 const form = document.getElementById("teamForm");
 const table = document.getElementById("teamTable");
@@ -19,48 +19,56 @@ const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
 const preview = document.getElementById("preview");
 
-let team = [];
+let teamData = [];
 let editIndex = null;
 
 const TEAM_FILE = "data/team.json";
 
-/* ========== GitHub helper ========== */
+/* ================= GitHub API ================= */
 
 async function github(url, method="GET", body=null){
+
   const res = await fetch(url,{
     method,
     headers:{
       "Authorization": `token ${GITHUB_TOKEN}`,
-      "Content-Type": "application/json"
+      "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
   });
+
   return res.json();
 }
 
-/* ========== Load team ========== */
+/* ================= LOAD TEAM ================= */
 
 async function loadTeam(){
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${TEAM_FILE}?ref=${BRANCH}`;
+
   const data = await github(url);
 
-  team = JSON.parse(atob(data.content));
+  if(!data.content){
+    teamData = [];
+    return;
+  }
+
+  teamData = JSON.parse(atob(data.content));
   window.teamSha = data.sha;
 
-  render();
+  renderTeam();
 }
 
-/* ========== Save team ========== */
+/* ================= SAVE TEAM ================= */
 
 async function saveTeam(){
 
-  const content = btoa(JSON.stringify(team, null, 2));
+  const content = btoa(JSON.stringify(teamData,null,2));
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${TEAM_FILE}`;
 
-  await github(url, "PUT", {
-    message: "Update team via admin panel",
+  await github(url,"PUT",{
+    message:"Update team via admin panel",
     content,
     sha: window.teamSha,
     branch: BRANCH
@@ -69,16 +77,17 @@ async function saveTeam(){
   await loadTeam();
 }
 
-/* ========== Upload image ========== */
+/* ================= IMAGE UPLOAD ================= */
 
 imageFile.addEventListener("change", async ()=>{
 
   const file = imageFile.files[0];
   if(!file) return;
 
-  const name = Date.now() + "-" + file.name.replace(/\s+/g,"-");
+  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
   imagePath.value = `images/team/${name}`;
 
+  // preview immediately
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
 
@@ -94,33 +103,36 @@ imageFile.addEventListener("change", async ()=>{
 });
 
 function toBase64(file){
-  return new Promise(r=>{
-    const fr=new FileReader();
-    fr.onload=()=>r(fr.result);
-    fr.readAsDataURL(file);
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.readAsDataURL(file);
   });
 }
 
-/* ========== Add / Edit ========== */
+/* ================= ADD / EDIT ================= */
 
-form.addEventListener("submit", async e => {
+form.addEventListener("submit", async e=>{
 
   e.preventDefault();
 
-  const item = {
+  const member = {
     name: nameInput.value,
     role: roleInput.value,
     category: categorySelect.value,
-    linkedin: linkedinInput.value,
-    github: githubInput.value,
-    instagram: instagramInput.value,
+    linkedin: linkedinInput.value || "",
+    github: githubInput.value || "",
+    instagram: instagramInput.value || "",
     image: imagePath.value
   };
 
   if(editIndex === null){
-    team.unshift(item);
-  } else {
-    team[editIndex] = { ...team[editIndex], ...item };
+    teamData.unshift(member);
+  }else{
+    teamData[editIndex] = {
+      ...teamData[editIndex],
+      ...member
+    };
     editIndex = null;
   }
 
@@ -130,20 +142,21 @@ form.addEventListener("submit", async e => {
   preview.classList.add("hidden");
 });
 
-/* ========== Render ========== */
+/* ================= RENDER ================= */
 
-function render(){
+function renderTeam(){
 
   table.innerHTML = "";
 
-  team.forEach((m,i)=>{
+  teamData.forEach((m,i)=>{
 
     const row = document.createElement("tr");
     row.className = "border-b border-white/5";
 
     row.innerHTML = `
       <td class="py-2">
-        <img src="/${m.image}" class="w-16 h-16 rounded object-cover">
+        <!-- ❌ no leading slash -->
+        <img src="${m.image}" class="w-16 h-16 rounded object-cover">
       </td>
       <td>${m.name}</td>
       <td>${m.role}</td>
@@ -158,11 +171,11 @@ function render(){
   });
 }
 
-/* ========== Actions ========== */
+/* ================= ACTIONS ================= */
 
 window.editMember = i => {
 
-  const m = team[i];
+  const m = teamData[i];
 
   nameInput.value = m.name;
   roleInput.value = m.role;
@@ -172,7 +185,8 @@ window.editMember = i => {
   instagramInput.value = m.instagram || "";
   imagePath.value = m.image;
 
-  preview.src = "/" + m.image;
+  // ❌ no slash
+  preview.src = m.image;
   preview.classList.remove("hidden");
 
   editIndex = i;
@@ -184,10 +198,10 @@ window.deleteMember = async i => {
 
   if(!confirm("Delete member?")) return;
 
-  team.splice(i,1);
+  teamData.splice(i,1);
   await saveTeam();
 };
 
-/* ========== Init ========== */
+/* ================= INIT ================= */
 
 loadTeam();
