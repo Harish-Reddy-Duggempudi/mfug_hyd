@@ -152,6 +152,43 @@
 }
 
 
+.calendar-day{
+  background: rgba(255,255,255,0.035);
+  border-radius:10px;
+  min-height:45px;   /* 🔥 very small */
+  padding:4px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font-size:10px;
+}
+
+.calendar-day span{
+  color:#9ca3af;
+  font-size:9px;
+}
+
+.cal-event{
+  padding:1px 5px;
+  border-radius:5px;
+  font-size:8px;
+  font-weight:600;
+  line-height:1.2;
+  color:#000;
+}
+
+/* Apple-ish colors */
+.cal-meetup{ background:#60a5fa; }
+.cal-workshop{ background:#facc15; }
+.cal-hands{ background:#4ade80; }
+.cal-webinar{ background:#c084fc; }
+.cal-hackathon{ background:#fb7185; }
+
+.calendar-day.today{
+  outline:1px solid #06b6d4;
+}
+
+
   </style>
 </head>
 
@@ -362,6 +399,37 @@
   </div>
 
 </section>
+
+<section id="calendar" class="max-w-6xl mx-auto px-4 py-12">
+
+  <div class="text-center mb-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+      Events Calendar
+    </h2>
+    <p class="text-gray-400 mt-2 text-sm">
+      Our Community Events (Calendar View)
+    </p>
+  </div>
+
+  <div class="bg-[var(--card-bg)] rounded-2xl p-6">
+
+    <div class="flex items-center justify-between mb-6">
+      <button id="calPrev" class="px-4 py-2 rounded-lg bg-white/10">‹</button>
+      <h3 id="calTitle" class="text-lg font-semibold"></h3>
+      <button id="calNext" class="px-4 py-2 rounded-lg bg-white/10">›</button>
+    </div>
+
+    <div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-2">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+      <div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+
+    <div id="apple-calendar" class="grid grid-cols-7 gap-2">
+</div>
+
+  </div>
+</section>
+
 
     <section id="events" class="max-w-6xl mx-auto px-4 py-12">
         <div class="text-center mb-8">
@@ -2021,7 +2089,95 @@ lightbox.addEventListener("click", e=>{
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape") closeLightbox();
 });
+
+/***********************
+ * APPLE CALENDAR RENDER
+ ***********************/
+
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+let calEvents = [];
+
+fetch('data/events.json')
+  .then(r=>r.json())
+  .then(data=>{
+    calEvents = data;
+    renderAppleCalendar();
+  });
+
+function renderAppleCalendar(){
+
+  const box = document.getElementById("apple-calendar");
+  const title = document.getElementById("calTitle");
+
+  const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  title.textContent = `${months[calMonth]} ${calYear}`;
+  box.innerHTML = "";
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysCount = new Date(calYear, calMonth+1, 0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+    box.innerHTML += `<div></div>`;
+  }
+
+  for(let d=1; d<=daysCount; d++){
+
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+    const dayEvents = calEvents.filter(e => e.date === dateStr);
+
+    const dayDiv = document.createElement("div");
+    dayDiv.className = "calendar-day";
+
+    dayDiv.innerHTML = `<span>${d}</span>`;
+const today = new Date();
+if(
+  d === today.getDate() &&
+  calMonth === today.getMonth() &&
+  calYear === today.getFullYear()
+){
+  dayDiv.classList.add("today");
+}
+
+    dayEvents.forEach(ev=>{
+
+      let colorClass = "cal-meetup";
+
+      if(ev.type==="Workshop") colorClass="cal-workshop";
+      if(ev.type==="Hands-on") colorClass="cal-hands";
+      if(ev.type==="Webinar") colorClass="cal-webinar";
+      if(ev.type==="Hackathon") colorClass="cal-hackathon";
+
+      dayDiv.innerHTML += `
+        <div class="cal-event ${colorClass}" title="${ev.title}">
+          ${ev.title}
+        </div>
+      `;
+    });
+
+    box.appendChild(dayDiv);
+  }
+}
+
+document.getElementById("calPrev").onclick = ()=>{
+  calMonth--;
+  if(calMonth<0){ calMonth=11; calYear--; }
+  renderAppleCalendar();
+};
+
+document.getElementById("calNext").onclick = ()=>{
+  calMonth++;
+  if(calMonth>11){ calMonth=0; calYear++; }
+  renderAppleCalendar();
+};
+
 </script>
+
 
 
 </body>
