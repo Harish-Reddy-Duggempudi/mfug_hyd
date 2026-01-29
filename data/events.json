@@ -43,15 +43,17 @@
   },
   {
     "title": "Microsoft Fabric: Replacement or Revolution?",
-    "date": "2025-09-13T16:00:00+05:30",
-    "displayDate": "13 Sep 2025",
+    "date": "",
+    "displayDate": "Invalid Date",
     "location": "Online Webinar",
     "image": "images/events/Microsoft Fabric Replacement or Revolution.png",
-    "year": "2025",
+    "year": "NaN",
     "type": "Webinar",
     "knowMore": "events/fabrixlive/event.html",
     "photos": "",
-    "recording": "https://youtu.be/3MUYrdqWTzc"
+    "recording": "",
+    "register": "",
+    "status": "published"
   },
   {
     "title": "Fabrix Inside",
