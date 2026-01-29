@@ -135,24 +135,25 @@ const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const closeBtn = document.getElementById("closeLightbox");
 
-let galleryData = [];
-
 function openLightbox(src){
   lightbox.classList.remove("hidden");
   lightboxImg.src = src;
 }
 
 closeBtn.onclick = ()=> lightbox.classList.add("hidden");
+
 lightbox.onclick = e=>{
   if(e.target===lightbox) lightbox.classList.add("hidden");
 };
 
+/* ===== RENDER GALLERY ===== */
+
 function renderGallery(list){
 
-  galleryBox.innerHTML = "";
+  galleryBox.innerHTML="";
 
   if(!list.length){
-    galleryBox.innerHTML = `
+    galleryBox.innerHTML=`
       <div class="text-center text-gray-400 py-20">
         No images uploaded yet 📷
       </div>`;
@@ -161,33 +162,39 @@ function renderGallery(list){
 
   list.forEach(img=>{
 
-    const card = document.createElement("div");
-    card.className = "gallery-card hover-zoom cursor-pointer";
+    const card=document.createElement("div");
+    card.className="gallery-card hover-zoom cursor-pointer";
 
-    const imageEl = document.createElement("img");
-    imageEl.src = img.image;
+    const imageEl=document.createElement("img");
+    imageEl.src=img.image;
 
-    const pill = document.createElement("div");
-    pill.className = "event-pill";
-    pill.textContent = img.title || "MFUGH Event";
+    // ✅ Event name pill
+    const pill=document.createElement("div");
+    pill.className="event-pill";
+    pill.textContent = img.event || "MFUGH Event";
 
     card.appendChild(imageEl);
     card.appendChild(pill);
 
-    card.onclick = ()=> openLightbox(img.image);
+    card.onclick=()=>openLightbox(img.image);
 
     galleryBox.appendChild(card);
   });
 }
 
+/* ===== LOAD JSON ===== */
+
 fetch("./data/gallery.json")
   .then(r=>r.json())
   .then(data=>{
-    galleryData = data;
-    renderGallery(galleryData);
+    renderGallery(data);
+  })
+  .catch(()=>{
+    galleryBox.innerHTML="<p class='text-center text-gray-400'>Gallery not found</p>";
   });
 
 </script>
+
 
 </body>
 </html>

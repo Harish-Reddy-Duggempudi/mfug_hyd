@@ -14,113 +14,128 @@ const preview = document.getElementById("preview");
 const featuredBox = document.getElementById("featured");
 const eventSelect = document.getElementById("eventSelect");
 
-let gallery = [];
-let events = [];
+let galleryData = [];
+let eventsData = [];
 let editIndex = null;
 
 const GALLERY_FILE = "data/gallery.json";
 const EVENTS_FILE = "data/events.json";
 
-/* ---------- GitHub helper ---------- */
+/* ================= GitHub helper ================= */
 
 async function github(url, method="GET", body=null){
+
   const res = await fetch(url,{
     method,
     headers:{
       Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
-    body: body ? JSON.stringify(body):null
+    body: body ? JSON.stringify(body) : null
   });
+
   return res.json();
 }
 
-/* ---------- Load events ---------- */
+/* ================= LOAD EVENTS ================= */
 
 async function loadEvents(){
 
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}?ref=${BRANCH}`;
-  const data=await github(url);
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}?ref=${BRANCH}`;
 
-  events = JSON.parse(atob(data.content));
+  const data = await github(url);
 
-  eventSelect.innerHTML=`<option value="">Select Event</option>`;
+  if(!data.content){
+    eventsData=[];
+    return;
+  }
 
-  events.filter(e=>e.status==="published")
-    .forEach(e=>{
-      const opt=document.createElement("option");
-      opt.value=e.title;
-      opt.textContent=e.title;
-      eventSelect.appendChild(opt);
-    });
+  eventsData = JSON.parse(atob(data.content));
+
+  eventSelect.innerHTML = `<option value="">Select Event</option>`;
+
+  eventsData.forEach(e=>{
+    const opt = document.createElement("option");
+    opt.value = e.title;
+    opt.textContent = e.title;
+    eventSelect.appendChild(opt);
+  });
 }
 
-/* ---------- Load gallery ---------- */
+/* ================= LOAD GALLERY ================= */
 
 async function loadGallery(){
 
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${GALLERY_FILE}?ref=${BRANCH}`;
-  const data=await github(url);
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${GALLERY_FILE}?ref=${BRANCH}`;
 
-  gallery = JSON.parse(atob(data.content));
+  const data = await github(url);
+
+  if(!data.content){
+    galleryData=[];
+    renderGallery();
+    return;
+  }
+
+  galleryData = JSON.parse(atob(data.content));
   window.gallerySha = data.sha;
 
-  render();
+  renderGallery();
 }
 
-/* ---------- Save gallery ---------- */
+/* ================= SAVE ================= */
 
 async function saveGallery(){
 
-  const content=btoa(JSON.stringify(gallery,null,2));
+  const content = btoa(JSON.stringify(galleryData,null,2));
 
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${GALLERY_FILE}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${GALLERY_FILE}`;
 
   await github(url,"PUT",{
     message:"Update gallery",
     content,
-    sha:window.gallerySha,
-    branch:BRANCH
+    sha: window.gallerySha,
+    branch: BRANCH
   });
 
   await loadGallery();
 }
 
-/* ---------- Upload image ---------- */
+/* ================= IMAGE UPLOAD ================= */
 
 imageFile.addEventListener("change", async ()=>{
 
-  const file=imageFile.files[0];
+  const file = imageFile.files[0];
   if(!file) return;
 
-  const name=Date.now()+"-"+file.name.replace(/\s+/g,"-");
-  imagePath.value=`images/gallery/${name}`;
+  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
+  imagePath.value = `images/gallery/${name}`;
 
-  preview.src=URL.createObjectURL(file);
+  preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
 
-  const base64=await toBase64(file);
+  const base64 = await toBase64(file);
 
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
 
   await github(url,"PUT",{
     message:"Upload gallery image",
-    content:base64.split(",")[1],
-    branch:BRANCH
+    content: base64.split(",")[1],
+    branch: BRANCH
   });
 });
 
 function toBase64(file){
-  return new Promise(r=>{
-    const fr=new FileReader();
-    fr.onload=()=>r(fr.result);
-    fr.readAsDataURL(file);
+  return new Promise(resolve=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.readAsDataURL(file);
   });
 }
 
-/* ---------- Add / Edit ---------- */
+/* ================= ADD / EDIT ================= */
 
-form.onsubmit = async e=>{
+form.addEventListener("submit", async e=>{
+
   e.preventDefault();
 
   if(!eventSelect.value || !imagePath.value){
@@ -128,47 +143,62 @@ form.onsubmit = async e=>{
     return;
   }
 
-  const ev = events.find(x=>x.title===eventSelect.value);
+  const ev = eventsData.find(x=>x.title===eventSelect.value);
 
-  const item={
-    image:imagePath.value,
-    event:eventSelect.value,
-    type:ev?.type || "",
-    year:ev?.year || "",
-    featured:featuredBox.checked
+  const item = {
+    image: imagePath.value,
+    event: eventSelect.value,
+    type: ev?.type || "",
+    year: ev?.year || "",
+    featured: featuredBox.checked
   };
 
   if(editIndex===null){
-    gallery.unshift(item);
+    galleryData.unshift(item);
   }else{
-    gallery[editIndex]={...gallery[editIndex],...item};
+    galleryData[editIndex]={...galleryData[editIndex],...item};
     editIndex=null;
   }
 
   await saveGallery();
+
   form.reset();
   preview.classList.add("hidden");
-};
+});
 
-/* ---------- Render ---------- */
+/* ================= RENDER ================= */
 
-function render(){
+function renderGallery(){
 
   table.innerHTML="";
 
-  gallery.forEach((g,i)=>{
+  if(!galleryData.length){
+    table.innerHTML=`
+      <tr>
+        <td colspan="6" class="py-6 text-gray-400 text-center">
+          No images added yet
+        </td>
+      </tr>`;
+    return;
+  }
+
+  galleryData.forEach((g,i)=>{
 
     const row=document.createElement("tr");
     row.className="border-b border-white/5";
 
     row.innerHTML=`
-      <td><img src="/${g.image}" class="w-20 h-12 rounded object-cover"></td>
+      <td>
+        <!-- ✅ NO leading slash -->
+         <img src="/${g.image.replace(/^\/+/,'')}" class="w-20 h-12 rounded object-cover">      </td>
       <td>${g.event}</td>
       <td>${g.type}</td>
       <td>${g.year}</td>
       <td>
         <span onclick="toggleFeatured(${i})"
-        class="cursor-pointer text-xl ${g.featured?'text-yellow-400':'text-gray-500'}">⭐</span>
+          class="cursor-pointer text-xl ${g.featured?'text-yellow-400':'text-gray-500'}">
+          ⭐
+        </span>
       </td>
       <td class="space-x-2">
         <button onclick="editImage(${i})" class="text-cyan-400">Edit</button>
@@ -180,33 +210,38 @@ function render(){
   });
 }
 
-/* ---------- Actions ---------- */
+/* ================= ACTIONS ================= */
 
 window.toggleFeatured = async i=>{
-  gallery[i].featured=!gallery[i].featured;
+  galleryData[i].featured = !galleryData[i].featured;
   await saveGallery();
 };
 
 window.editImage = i=>{
-  const g=gallery[i];
 
-  eventSelect.value=g.event;
-  featuredBox.checked=g.featured;
-  imagePath.value=g.image;
+  const g = galleryData[i];
 
-  preview.src="/"+g.image;
+  eventSelect.value = g.event;
+  featuredBox.checked = g.featured;
+  imagePath.value = g.image;
+
+  // ✅ no slash
+  preview.src = "/" + g.image.replace(/^\/+/,'');
   preview.classList.remove("hidden");
 
-  editIndex=i;
+  editIndex = i;
+
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
 window.deleteImage = async i=>{
   if(!confirm("Delete image?")) return;
-  gallery.splice(i,1);
+
+  galleryData.splice(i,1);
   await saveGallery();
 };
 
-/* ---------- Init ---------- */
+/* ================= INIT ================= */
 
 loadEvents();
 loadGallery();

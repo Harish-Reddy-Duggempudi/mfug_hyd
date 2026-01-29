@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MFUGH Admin - Speakers</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  background: linear-gradient(180deg,#080a0f 0%,#0b1020 100%);
+}
+.glass{
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+}
+</style>
+</head>
+
+<body class="text-gray-200">
+
+<div class="flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside class="w-64 glass p-6 space-y-5">
+
+<h2 class="text-xl font-bold text-cyan-400">MFUGH Admin</h2>
+
+<nav class="space-y-2 mt-6 text-sm">
+
+<a href="events.html" class="block px-3 py-2 rounded hover:bg-white/10">Events</a>
+<a href="gallery.html" class="block px-3 py-2 rounded hover:bg-white/10">Gallery</a>
+<a href="team.html" class="block px-3 py-2 rounded hover:bg-white/10">Team</a>
+<a href="speakers.html" class="block px-3 py-2 rounded bg-white/10">Speakers</a>
+<a href="blogs.html" class="block px-3 py-2 rounded hover:bg-white/10">Blogs</a>
+<a href="testimonials.html" class="block px-3 py-2 rounded hover:bg-white/10">Testimonials</a>
+
+</nav>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-8 space-y-8">
+
+<h1 class="text-3xl font-bold">Speakers Manager</h1>
+
+<!-- FORM -->
+<div class="glass rounded-xl p-6">
+
+<form id="speakerForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<input id="name" placeholder="Name" required
+class="p-2 rounded bg-white/10">
+
+<input id="role" placeholder="Role" required
+class="p-2 rounded bg-white/10">
+
+<input id="company" placeholder="Company"
+class="p-2 rounded bg-white/10 sm:col-span-2">
+
+<!-- TYPE CHECKBOXES -->
+<div class="sm:col-span-2 flex gap-4">
+
+<label class="flex items-center gap-2">
+  <input type="checkbox" value="speaker" class="typeBox">
+  <span>Speaker 🎤</span>
+</label>
+
+<label class="flex items-center gap-2">
+  <input type="checkbox" value="mentor" class="typeBox">
+  <span>Mentor 👨‍🏫</span>
+</label>
+
+</div>
+
+<input id="linkedin" placeholder="LinkedIn URL"
+class="p-2 rounded bg-white/10 sm:col-span-2">
+
+<input type="file" id="imageFile" accept="image/*"
+class="p-2 rounded bg-white/10 sm:col-span-2">
+
+<input id="imagePath" readonly
+class="p-2 rounded bg-white/10 text-gray-400 sm:col-span-2"
+placeholder="Auto image path">
+
+<img id="preview" class="hidden w-full h-40 object-cover rounded sm:col-span-2">
+
+<label class="flex items-center gap-2 sm:col-span-2">
+<input type="checkbox" id="featured">
+<span>Featured ⭐</span>
+</label>
+
+<button type="submit"
+class="sm:col-span-2 bg-cyan-400 text-black py-2 rounded font-medium">
+Save Speaker
+</button>
+
+</form>
+
+
+</div>
+
+<!-- TABLE -->
+<div class="glass rounded-xl p-6">
+
+<h2 class="font-semibold mb-4">All Speakers</h2>
+
+<table class="w-full text-sm">
+
+<thead class="border-b border-white/10 text-gray-400">
+<tr>
+<th>Photo</th>
+<th>Name</th>
+<th>Role</th>
+<th>Company</th>
+<th>Featured</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="speakerTable"></tbody>
+
+</table>
+
+</div>
+
+</main>
+</div>
+
+<script type="module" src="admin-assets/speakers.js"></script>
+</body>
+</html>

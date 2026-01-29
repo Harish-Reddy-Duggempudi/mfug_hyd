@@ -156,7 +156,7 @@ function renderTeam(){
     row.innerHTML = `
       <td class="py-2">
         <!-- ❌ no leading slash -->
-        <img src="${m.image}" class="w-16 h-16 rounded object-cover">
+        <img src="../${m.image}" class="w-16 h-16 rounded object-cover">
       </td>
       <td>${m.name}</td>
       <td>${m.role}</td>
@@ -186,7 +186,7 @@ window.editMember = i => {
   imagePath.value = m.image;
 
   // ❌ no slash
-  preview.src = m.image;
+  preview.src = "../" + m.image;
   preview.classList.remove("hidden");
 
   editIndex = i;
