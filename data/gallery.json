@@ -1,12 +1,5 @@
 [
   {
-    "image": "images/gallery/Fabrix Inside Group Pic.jpg",
-    "event": "Microsoft Fabric: Replacement or Revolution?",
-    "type": "Webinar",
-    "year": "2025",
-    "featured": true
-  },
-  {
     "image": "images/gallery/IMG_8405.JPG",
     "event": "Hands-on Demo Session",
     "type": "handson",
