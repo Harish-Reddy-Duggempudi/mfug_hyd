@@ -15,16 +15,17 @@
   },
   {
     "title": "Fabrix On Tour – MRCE",
-    "date": "2025-11-08T10:00:00+05:30",
-    "displayDate": "08 Nov 2025",
+    "date": "",
+    "displayDate": "Invalid Date",
     "location": "Microsoft Office - Hyderabad",
     "image": "images/events/ontour-mrce.png",
-    "year": "2025",
+    "year": "NaN",
     "type": "Meetup",
     "register": "",
     "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/fabrix-on-tour-mrce",
     "photos": "",
-    "recording": ""
+    "recording": "",
+    "status": "published"
   },
   {
     "title": "Fabrix Inside 2.0",
