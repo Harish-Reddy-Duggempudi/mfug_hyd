@@ -82,9 +82,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); }
-    .masonry { column-gap: 1rem; }
-    @media (min-width: 640px) { .masonry { column-count: 2; } }
-    @media (min-width: 1024px) { .masonry { column-count: 3; } }
+  
     .aos-init { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
     .aos-animate { opacity: 1; transform: translateY(0); }
     .hover-zoom { transition: transform .35s ease; }
@@ -110,6 +108,86 @@
 .social-link.youtube:hover{ color:#FF0000; }
 .social-link.github:hover{ color:#333; }
 .social-link.whatsapp:hover{ color:#25D366; }
+
+
+.event-pill{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  padding:4px 12px;
+  font-size:0.7rem;
+  font-weight:600;
+  color:#ffffff;
+  border-radius:999px;
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(6px);
+  box-shadow:none;
+  max-width:85%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+
+/* Bigger in lightbox */
+#lightbox .event-pill{
+  font-size:0.9rem;
+  padding:7px 18px;
+}
+
+.gallery-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  margin-bottom:1rem;
+  break-inside:avoid;
+}
+
+.gallery-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+
+.calendar-day{
+  background: rgba(255,255,255,0.035);
+  border-radius:10px;
+  min-height:45px;   /* 🔥 very small */
+  padding:4px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font-size:10px;
+}
+
+.calendar-day span{
+  color:#9ca3af;
+  font-size:9px;
+}
+
+.cal-event{
+  padding:1px 5px;
+  border-radius:5px;
+  font-size:8px;
+  font-weight:600;
+  line-height:1.2;
+  color:#000;
+}
+
+/* Apple-ish colors */
+.cal-meetup{ background:#60a5fa; }
+.cal-workshop{ background:#facc15; }
+.cal-hands{ background:#4ade80; }
+.cal-webinar{ background:#c084fc; }
+.cal-hackathon{ background:#fb7185; }
+
+.calendar-day.today{
+  outline:1px solid #06b6d4;
+}
+
 
   </style>
 </head>
@@ -322,6 +400,37 @@
 
 </section>
 
+<section id="calendar" class="max-w-6xl mx-auto px-4 py-12">
+
+  <div class="text-center mb-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+      Events Calendar
+    </h2>
+    <p class="text-gray-400 mt-2 text-sm">
+      Our Community Events (Calendar View)
+    </p>
+  </div>
+
+  <div class="bg-[var(--card-bg)] rounded-2xl p-6">
+
+    <div class="flex items-center justify-between mb-6">
+      <button id="calPrev" class="px-4 py-2 rounded-lg bg-white/10">‹</button>
+      <h3 id="calTitle" class="text-lg font-semibold"></h3>
+      <button id="calNext" class="px-4 py-2 rounded-lg bg-white/10">›</button>
+    </div>
+
+    <div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-2">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+      <div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+
+    <div id="apple-calendar" class="grid grid-cols-7 gap-2">
+</div>
+
+  </div>
+</section>
+
+
     <section id="events" class="max-w-6xl mx-auto px-4 py-12">
         <div class="text-center mb-8">
 
@@ -383,7 +492,7 @@
 </div>
 
 
-        <div id="home-gallery" class="mt-6 masonry"></div>
+        <div id="home-gallery" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
 <div class="text-center mt-8">
 
@@ -401,10 +510,7 @@
 
     </section>
 
-    <div id="lightbox" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4">
-        <button id="closeLightbox" class="absolute top-6 right-6 text-white text-4xl font-bold hover:opacity-75 transition-opacity">×</button>
-        <img id="lightbox-img" src="" class="max-w-[95%] max-h-[95vh] rounded-lg shadow-lg" alt="Enlarged gallery view">
-    </div>
+    
 
 
     <style>
@@ -412,40 +518,6 @@
             cursor: pointer;
         }
     </style>
-
-    <script>
-        const images = document.querySelectorAll('.gallery-img');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const closeBtn = document.getElementById('closeLightbox');
-
-        images.forEach(img => {
-            img.addEventListener('click', () => {
-                lightbox.classList.remove('hidden');
-                lightboxImg.src = img.src;
-            });
-        });
-
-        function closeLightbox() {
-             lightbox.classList.add('hidden');
-        }
-
-        closeBtn.addEventListener('click', closeLightbox);
-
-        // Close on background click
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        // Close on escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-                closeLightbox();
-            }
-        });
-    </script>
 
     <section id="team" class="max-w-6xl mx-auto px-4 py-12">
 
@@ -1337,9 +1409,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 });
 
 
-/***********************
- * HOME PAGE GALLERY (20 images only)
- ***********************/
 fetch('data/gallery.json')
   .then(res => res.json())
   .then(images => {
@@ -1347,28 +1416,41 @@ fetch('data/gallery.json')
     const galleryBox = document.getElementById("home-gallery");
     if(!galleryBox) return;
 
-    images.filter(img => img.featured).slice(0,20).forEach(img => {
+    galleryBox.innerHTML="";
 
-      const imageEl = document.createElement("img");
-      imageEl.src = img.image;
-      imageEl.className = "gallery-img w-full mb-4 rounded-lg hover-zoom cursor-pointer";
-      imageEl.alt = "Gallery image";
+    images
+      .filter(img => img.featured)
+      .slice(0,20)
+      .forEach(img => {
 
-      galleryBox.appendChild(imageEl);
+        const card = document.createElement("div");
+        card.className = "gallery-card cursor-pointer";
 
-      // ✅ Lightbox click (IMPORTANT)
-      imageEl.addEventListener("click", () => {
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImg = document.getElementById("lightbox-img");
+        const imageEl = document.createElement("img");
+        imageEl.src = img.image;
 
-        lightbox.classList.remove("hidden");
-        lightboxImg.src = imageEl.src;
+        const pill = document.createElement("div");
+        pill.className = "event-pill";
+        pill.textContent = img.event || "MFUGH Event";
+
+        card.appendChild(imageEl);
+        card.appendChild(pill);
+
+        card.onclick = () => {
+
+          const lightbox = document.getElementById("lightbox");
+          const lightboxImg = document.getElementById("lightbox-img");
+          const lightboxPill = document.getElementById("lightbox-pill");
+
+          lightbox.classList.remove("hidden");
+          lightboxImg.src = img.image;
+          lightboxPill.textContent = img.event || "MFUGH Event";
+        };
+
+        galleryBox.appendChild(card);
       });
 
-    });
-
   });
-
 
 /***********************
  * SPONSORS JSON
@@ -1409,16 +1491,6 @@ fetch('data/sponsors.json')
 
 <script> window.chtlConfig = { chatbotId: "5962752454" } </script>
 <script async data-id="5962752454" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
-
-<div id="lightbox" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4">
-  <span id="closeLightbox" 
-        class="absolute top-6 right-6 text-white text-4xl cursor-pointer">
-        ×
-  </span>
-
-  <img id="lightbox-img" 
-       class="max-w-[95%] max-h-[95vh] rounded-lg shadow-lg">
-</div>
 
 <!-- JOIN COMMUNITY POPUP -->
 <div id="join-popup" class="fixed inset-0 bg-black/70 hidden z-50 flex items-center justify-center p-4">
@@ -1977,6 +2049,135 @@ coreTrack.innerHTML = "";
 </script>
 
 </div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4">
+
+  <span id="closeLightbox"
+        class="absolute top-6 right-6 text-white text-4xl cursor-pointer">
+        ×
+  </span>
+
+  <div class="relative">
+
+    <img id="lightbox-img"
+         class="max-w-[95%] max-h-[95vh] rounded-lg shadow-lg">
+
+    <!-- Event name pill -->
+    <div id="lightbox-pill" class="event-pill">
+      Event Name
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ LIGHTBOX SCRIPT (AFTER HTML) -->
+<script>
+const lightbox = document.getElementById("lightbox");
+const closeBtn = document.getElementById("closeLightbox");
+
+function closeLightbox(){
+  lightbox.classList.add("hidden");
+}
+
+closeBtn.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", e=>{
+  if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape") closeLightbox();
+});
+
+/***********************
+ * APPLE CALENDAR RENDER
+ ***********************/
+
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+let calEvents = [];
+
+fetch('data/events.json')
+  .then(r=>r.json())
+  .then(data=>{
+    calEvents = data;
+    renderAppleCalendar();
+  });
+
+function renderAppleCalendar(){
+
+  const box = document.getElementById("apple-calendar");
+  const title = document.getElementById("calTitle");
+
+  const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  title.textContent = `${months[calMonth]} ${calYear}`;
+  box.innerHTML = "";
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysCount = new Date(calYear, calMonth+1, 0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+    box.innerHTML += `<div></div>`;
+  }
+
+  for(let d=1; d<=daysCount; d++){
+
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+    const dayEvents = calEvents.filter(e => e.date === dateStr);
+
+    const dayDiv = document.createElement("div");
+    dayDiv.className = "calendar-day";
+
+    dayDiv.innerHTML = `<span>${d}</span>`;
+const today = new Date();
+if(
+  d === today.getDate() &&
+  calMonth === today.getMonth() &&
+  calYear === today.getFullYear()
+){
+  dayDiv.classList.add("today");
+}
+
+    dayEvents.forEach(ev=>{
+
+      let colorClass = "cal-meetup";
+
+      if(ev.type==="Workshop") colorClass="cal-workshop";
+      if(ev.type==="Hands-on") colorClass="cal-hands";
+      if(ev.type==="Webinar") colorClass="cal-webinar";
+      if(ev.type==="Hackathon") colorClass="cal-hackathon";
+
+      dayDiv.innerHTML += `
+        <div class="cal-event ${colorClass}" title="${ev.title}">
+          ${ev.title}
+        </div>
+      `;
+    });
+
+    box.appendChild(dayDiv);
+  }
+}
+
+document.getElementById("calPrev").onclick = ()=>{
+  calMonth--;
+  if(calMonth<0){ calMonth=11; calYear--; }
+  renderAppleCalendar();
+};
+
+document.getElementById("calNext").onclick = ()=>{
+  calMonth++;
+  if(calMonth>11){ calMonth=0; calYear++; }
+  renderAppleCalendar();
+};
+
+</script>
+
 
 
 </body>
