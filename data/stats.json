@@ -1,7 +1,4 @@
 {
   "members": 4000,
-  "membersPlus": true,
-  "events": "auto",
-  "speakers": "auto",
-  "sponsors": "auto"
+  "membersPlus": false
 }
