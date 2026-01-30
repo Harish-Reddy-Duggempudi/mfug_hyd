@@ -6,10 +6,12 @@
     "image": "images/speakers/Satya Addala.jpg",
     "linkedin": "https://www.linkedin.com/in/satya-addala/",
     "event": "Fabrix Inside",
-    "type": ["speaker", "mentor"],
+    "type": [
+      "speaker",
+      "mentor"
+    ],
     "featured": true
   },
-
   {
     "name": "Purushotham Chanda (PC)",
     "role": "Sr Staff Data Architect",
@@ -17,10 +19,11 @@
     "image": "images/speakers/Purushotham Chanda (PC).jpeg",
     "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
     "event": "Fabrix Inside",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": true
   },
-
   {
     "name": "Manish K.",
     "role": "Lead Data Engineer",
@@ -28,10 +31,11 @@
     "image": "images/speakers/Manish K.jpg",
     "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
     "event": "Fabrix Inside",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Harish Reddy Duggempudi",
     "role": "Microsoft Student Ambassador",
@@ -39,10 +43,11 @@
     "image": "images/speakers/Harish Reddy Duggempudi.jpeg",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "event": "Fabrix Inside",
-    "type": ["speaker", "mentor"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Inturi Suparna Babu",
     "role": "Super User",
@@ -50,10 +55,11 @@
     "image": "images/speakers/Inturi Suparna Babu.jpeg",
     "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
     "event": "Fabrix Live",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Sumana Pandranki",
     "role": "Consultant Data & AI",
@@ -61,10 +67,11 @@
     "image": "images/speakers/Sumana Pandranki.jpg",
     "linkedin": "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Surya Teja Josyula",
     "role": "Senior Product Manager",
@@ -72,10 +79,11 @@
     "image": "images/speakers/Surya Teja Josyula.jpeg",
     "linkedin": "https://www.linkedin.com/in/surya-teja-josyula/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Nethra K",
     "role": "Senior Consultant",
@@ -83,10 +91,11 @@
     "image": "images/speakers/Nethra K.jpg",
     "linkedin": "https://www.linkedin.com/in/nethrak/",
     "event": "",
-    "type": ["mentor"],
+    "type": [
+      "mentor"
+    ],
     "featured": true
   },
-
   {
     "name": "Srikanth Rai",
     "role": "Senior Consultant Azure Data & AI",
@@ -94,10 +103,11 @@
     "image": "images/speakers/Srikanth Rai.jpg",
     "linkedin": "https://www.linkedin.com/in/raisrikanth/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Krishna Veni",
     "role": "Azure Cloud and AI Senior Consultant",
@@ -105,10 +115,11 @@
     "image": "images/speakers/Krishna Veni.jpg",
     "linkedin": "https://www.linkedin.com/in/krishna-veni-972a4b99/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Tarun Kanikicharla",
     "role": "Data and AI Engineer",
@@ -116,10 +127,11 @@
     "image": "images/speakers/Tarun Kanikicharla.jpg",
     "linkedin": "https://www.linkedin.com/in/tarun-kanikicharla/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "M V Aditya Kumar Akella",
     "role": "Lead Azure SQL DBA",
@@ -127,10 +139,11 @@
     "image": "images/speakers/M V Aditya Kumar Akella.jpeg",
     "linkedin": "https://www.linkedin.com/in/adityakumarakella/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": false
   },
-
   {
     "name": "Rajendra Ongole",
     "role": "BI Lead",
@@ -138,7 +151,9 @@
     "image": "images/speakers/Rajendra Ongole.jpg",
     "linkedin": "https://www.linkedin.com/in/rajendra-ongole/",
     "event": "",
-    "type": ["speaker"],
+    "type": [
+      "speaker"
+    ],
     "featured": true
   }
 ]
