@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MFUGH Admin - Blogs</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  background:#f3f6fb;
+}
+.sidebar{
+  background:linear-gradient(180deg,#1e3a8a,#2563eb);
+}
+.card{
+  background:#ffffff;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.06);
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.6rem .8rem;
+  border-radius:.6rem;
+  transition:.2s;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,.2);
+}
+.nav-active{
+  background:rgba(255,255,255,.25);
+}
+input{
+  outline:none;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="sidebar w-64 text-white p-6 fixed top-0 left-0 h-screen overflow-y-auto">
+
+<h2 class="text-2xl font-bold mb-6 tracking-wide">
+MFUGH Admin
+</h2>
+
+<nav class="space-y-2 text-sm font-medium">
+
+<a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+<a href="events.html" class="nav-item">📅 Events</a>
+<a href="gallery.html" class="nav-item">🖼 Gallery</a>
+<a href="speakers.html" class="nav-item">🎤 Speakers</a>
+<a href="team.html" class="nav-item">👥 Team</a>
+<a href="blogs.html" class="nav-item nav-active">✍ Blogs</a>
+<a href="sponsors.html" class="nav-item">💼 Sponsors</a>
+<a href="testimonials.html" class="nav-item">💬 Testimonials</a>
+<a href="stats.html" class="nav-item">📈 Stats</a>
+
+</nav>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 ml-64 h-screen overflow-y-auto">
+
+<header class="bg-white shadow px-8 py-4 flex justify-between items-center sticky top-0 z-40">
+
+<h1 class="text-xl font-semibold text-gray-700">
+Blogs Manager
+</h1>
+
+<div class="text-sm text-gray-500">
+MFUGH Admin Panel
+</div>
+
+</header>
+
+<div class="p-8 space-y-10">
+
+<!-- BLOG FORM -->
+<section class="card p-6">
+
+<h2 class="text-lg font-semibold mb-6">
+➕ Add / Edit Blog
+</h2>
+
+<form id="blogForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+<input id="title" placeholder="Blog Title *" required
+class="border p-3 rounded md:col-span-2">
+
+<input id="link" placeholder="Blog Link (LinkedIn / Website) *" required
+class="border p-3 rounded md:col-span-2">
+
+<div class="md:col-span-2">
+
+<label class="block mb-2 text-gray-600 font-medium">
+Upload Blog Cover Image
+</label>
+
+<div id="dropZone"
+class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-gray-50 transition">
+
+<p class="text-gray-500 text-sm">Drag & drop image here</p>
+<p class="text-xs text-gray-400 mt-1">or click to upload</p>
+
+<input type="file" id="imageFile" accept="image/*" hidden>
+
+</div>
+
+<input id="imagePath" readonly
+class="mt-2 border p-3 rounded w-full text-gray-400"
+placeholder="Auto image path">
+
+<img id="preview"
+class="hidden mt-4 w-full h-[220px] object-cover rounded-[14px] shadow">
+
+</div>
+
+<!-- FEATURED -->
+<div class="md:col-span-2 flex items-center gap-2 pt-2">
+<input type="checkbox" id="featured">
+<span class="text-gray-600 font-medium">Featured ⭐</span>
+</div>
+
+<div class="md:col-span-2 pt-4">
+
+<button type="submit"
+class="w-full bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition">
+Save Blog
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<!-- BLOGS TABLE -->
+<section class="card p-6">
+
+<h2 class="text-lg font-semibold mb-4">
+📚 Blogs List
+</h2>
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm border-collapse">
+
+<thead class="bg-gray-100 text-gray-600">
+<tr>
+<th class="text-left p-3">Cover</th>
+<th>Title</th>
+<th>Link</th>
+<th>Featured</th>
+<th class="text-right p-3">Actions</th>
+</tr>
+</thead>
+
+<tbody id="blogTable" class="divide-y"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+</main>
+
+<script type="module" src="admin-assets/blogs.js"></script>
+
+<script>
+/* Drag & drop UI */
+
+const dz = document.getElementById("dropZone");
+const file = document.getElementById("imageFile");
+
+dz.addEventListener("click",()=>file.click());
+
+dz.addEventListener("dragover",e=>{
+ e.preventDefault();
+ dz.classList.add("bg-gray-100");
+});
+
+dz.addEventListener("dragleave",()=>{
+ dz.classList.remove("bg-gray-100");
+});
+
+dz.addEventListener("drop",e=>{
+ e.preventDefault();
+ dz.classList.remove("bg-gray-100");
+
+ if(e.dataTransfer.files.length){
+   file.files = e.dataTransfer.files;
+   file.dispatchEvent(new Event("change"));
+ }
+});
+</script>
+
+</body>
+</html>

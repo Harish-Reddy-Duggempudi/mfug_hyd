@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MFUGH Admin - Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{background:#f3f6fb;}
+.sidebar{background:linear-gradient(180deg,#1e3a8a,#2563eb);}
+
+.card{
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,.07);
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 35px rgba(0,0,0,.1);
+}
+
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.6rem .8rem;
+  border-radius:.6rem;
+  transition:.2s;
+}
+.nav-item:hover{background:rgba(255,255,255,.2);}
+.nav-active{background:rgba(255,255,255,.25);}
+
+.stat{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.stat span{font-size:2rem;opacity:.85;}
+
+.blue{border-left:6px solid #2563eb;}
+.purple{border-left:6px solid #7c3aed;}
+.indigo{border-left:6px solid #4f46e5;}
+.pink{border-left:6px solid #ec4899;}
+.orange{border-left:6px solid #f97316;}
+.green{border-left:6px solid #16a34a;}
+.red{border-left:6px solid #dc2626;}
+</style>
+</head>
+
+<body class="min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="sidebar w-64 text-white p-6 fixed h-screen overflow-y-auto">
+
+<h2 class="text-2xl font-bold mb-6 tracking-wide">MFUGH Admin</h2>
+
+<nav class="space-y-2 text-sm font-medium">
+
+<a href="dashboard.html" class="nav-item nav-active">📊 Dashboard</a>
+<a href="events.html" class="nav-item">📅 Events</a>
+<a href="gallery.html" class="nav-item">🖼 Gallery</a>
+<a href="speakers.html" class="nav-item">🎤 Speakers</a>
+<a href="team.html" class="nav-item">👥 Team</a>
+<a href="blogs.html" class="nav-item">✍ Blogs</a>
+<a href="sponsors.html" class="nav-item">💼 Sponsors</a>
+<a href="testimonials.html" class="nav-item">💬 Testimonials</a>
+<a href="stats.html" class="nav-item">📈 Stats</a>
+
+</nav>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 ml-64 h-screen overflow-y-auto">
+
+<!-- HEADER (same as Events page) -->
+<header class="bg-white shadow px-8 py-4 flex justify-between items-center sticky top-0 z-40">
+
+<h1 class="text-xl font-semibold text-gray-700">
+Dashboard Manager
+</h1>
+
+<div class="text-sm text-gray-500">
+MFUGH Admin Panel
+</div>
+
+</header>
+
+<div class="p-8 space-y-10">
+
+<!-- STATS GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<div class="card p-6 stat blue">
+  <div>
+    <p class="text-gray-500 text-sm">Total Events</p>
+    <h3 id="eventsCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>📅</span>
+</div>
+
+<div class="card p-6 stat purple">
+  <div>
+    <p class="text-gray-500 text-sm">Gallery Uploads</p>
+    <h3 id="galleryCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>🖼</span>
+</div>
+
+<div class="card p-6 stat indigo">
+  <div>
+    <p class="text-gray-500 text-sm">Speakers & Mentors</p>
+    <h3 id="speakersCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>🎤</span>
+</div>
+
+<div class="card p-6 stat pink">
+  <div>
+    <p class="text-gray-500 text-sm">Team Members</p>
+    <h3 id="teamCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>👥</span>
+</div>
+
+<div class="card p-6 stat orange">
+  <div>
+    <p class="text-gray-500 text-sm">Blogs</p>
+    <h3 id="blogsCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>✍</span>
+</div>
+
+<div class="card p-6 stat green">
+  <div>
+    <p class="text-gray-500 text-sm">Sponsors</p>
+    <h3 id="sponsorsCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>💼</span>
+</div>
+
+<div class="card p-6 stat red">
+  <div>
+    <p class="text-gray-500 text-sm">Testimonials</p>
+    <h3 id="testimonialsCount" class="text-3xl font-bold mt-1">0</h3>
+  </div>
+  <span>💬</span>
+</div>
+
+</div>
+
+<!-- RECENT ACTIVITY -->
+<div class="card p-6">
+
+<h2 class="text-lg font-semibold mb-4">
+📋 Recent GitHub Updates
+</h2>
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm border-collapse">
+
+<thead class="bg-gray-100 text-gray-600">
+<tr>
+<th class="text-left p-3">Section</th>
+<th>Item</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="activityTable" class="divide-y"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<script type="module">
+
+import {
+  GITHUB_USERNAME,
+  GITHUB_REPO,
+  BRANCH,
+  GITHUB_TOKEN
+} from "../config.js";
+
+async function github(url){
+  const res = await fetch(url,{
+    headers:{ Authorization:`token ${GITHUB_TOKEN}` }
+  });
+  return res.json();
+}
+
+async function loadJSON(path){
+  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}?ref=${BRANCH}`;
+  const data=await github(url);
+  return JSON.parse(atob(data.content));
+}
+
+async function loadDashboard(){
+
+  const events = await loadJSON("data/events.json");
+  const gallery = await loadJSON("data/gallery.json");
+  const speakers = await loadJSON("data/speakers.json");
+  const team = await loadJSON("data/team.json");
+  const blogs = await loadJSON("data/blogs.json");
+  const sponsors = await loadJSON("data/sponsors.json");
+  const testimonials = await loadJSON("data/testimonials.json");
+
+  eventsCount.textContent = events.length;
+  galleryCount.textContent = gallery.length;
+  speakersCount.textContent = speakers.length;
+  teamCount.textContent = team.length;
+  blogsCount.textContent = blogs.length;
+  sponsorsCount.textContent = sponsors.length;
+  testimonialsCount.textContent = testimonials.length;
+
+  const activity=[];
+
+  events.slice(-2).forEach(e=>activity.push(["Events",e.title,"Added"]));
+  gallery.slice(-2).forEach(g=>activity.push(["Gallery",g.event||"Image","Uploaded"]));
+  speakers.slice(-1).forEach(s=>activity.push(["Speakers",s.name,"Added"]));
+  blogs.slice(-1).forEach(b=>activity.push(["Blogs",b.title,"Added"]));
+
+  activity.reverse();
+
+  activityTable.innerHTML="";
+
+  activity.forEach(a=>{
+    activityTable.innerHTML+=`
+      <tr>
+        <td class="p-3 font-medium">${a[0]}</td>
+        <td>${a[1]}</td>
+        <td class="text-green-600 font-semibold">${a[2]}</td>
+      </tr>
+    `;
+  });
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-export const GITHUB_USERNAME = "Harish-ReddyDuggempudi";
+export const GITHUB_USERNAME = "Harish-Reddy-Duggempudi";
 export const GITHUB_REPO = "mfug_hyd";
 export const BRANCH = "main";
 

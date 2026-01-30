@@ -8,88 +8,163 @@
 <script src="https://cdn.tailwindcss.com"></script>
 
 <style>
-body{background:linear-gradient(180deg,#080a0f,#0b1020)}
-.glass{
-  background:rgba(255,255,255,.05);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.1);
+body{
+  background:#f3f6fb;
+}
+.sidebar{
+  background:linear-gradient(180deg,#1e3a8a,#2563eb);
+}
+.card{
+  background:#ffffff;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.06);
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.6rem .8rem;
+  border-radius:.6rem;
+  transition:.2s;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,.2);
+}
+.nav-active{
+  background:rgba(255,255,255,.25);
+}
+input,select{
+  outline:none;
 }
 </style>
 </head>
 
-<body class="text-gray-200">
+<body class="min-h-screen flex">
 
-<div class="flex min-h-screen">
+<!-- SIDEBAR -->
+<aside class="sidebar w-64 text-white p-6 sticky top-0 h-screen">
 
-<aside class="w-64 glass p-6">
-<h2 class="text-2xl font-bold text-cyan-400">MFUGH Admin</h2>
+<h2 class="text-2xl font-bold mb-6 tracking-wide">
+MFUGH Admin
+</h2>
 
-<nav class="space-y-2 mt-6 text-sm">
-<a href="events.html" class="block px-3 py-2 rounded hover:bg-white/10">Events</a>
-<a href="gallery.html" class="block px-3 py-2 rounded bg-white/10">Gallery</a>
-<a href="team.html" class="block px-3 py-2 rounded hover:bg-white/10">Team</a>
-<a href="speakers.html" class="block px-3 py-2 rounded hover:bg-white/10">Speakers</a>
-<a href="blogs.html" class="block px-3 py-2 rounded hover:bg-white/10">Blogs</a>
-<a href="testimonials.html" class="block px-3 py-2 rounded hover:bg-white/10">Testimonials</a>
+<nav class="space-y-2 text-sm font-medium">
+
+<a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+<a href="events.html" class="nav-item">📅 Events</a>
+<a href="gallery.html" class="nav-item nav-active">🖼 Gallery</a>
+<a href="speakers.html" class="nav-item">🎤 Speakers</a>
+<a href="team.html" class="nav-item">👥 Team</a>
+<a href="blogs.html" class="nav-item">✍ Blogs</a>
+<a href="sponsors.html" class="nav-item">💼 Sponsors</a>
+<a href="testimonials.html" class="nav-item">💬 Testimonials</a>
+<a href="stats.html" class="nav-item">📈 Stats</a>
 </nav>
+
 </aside>
 
-<main class="flex-1 p-8 space-y-8">
+<!-- MAIN -->
+<main class="flex-1">
 
-<h1 class="text-3xl font-bold">Gallery Manager</h1>
+<header class="bg-white shadow px-8 py-4 flex justify-between items-center sticky top-0 z-10">
 
-<div class="glass p-6 rounded-xl">
+<h1 class="text-xl font-semibold text-gray-700">
+Gallery Manager
+</h1>
+
+<div class="text-sm text-gray-500">
+MFUGH Admin Panel
+</div>
+
+</header>
+
+<div class="p-8 space-y-10">
+
+<!-- ADD IMAGE -->
+<section class="card p-6">
+
+<h2 class="text-lg font-semibold mb-6">
+➕ Add / Edit Gallery Image
+</h2>
 
 <form id="galleryForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-<select id="eventSelect"
-class="md:col-span-2 p-3 rounded bg-white/10 text-white">
+<select id="eventSelect" class="md:col-span-2 border p-3 rounded">
 <option value="">Select Event</option>
 </select>
 
-<input type="file" id="imageFile" accept="image/*"
-class="md:col-span-2 p-3 rounded bg-white/10">
+<div id="dropZone"
+class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-gray-50 transition md:col-span-2">
+
+  <p class="text-gray-500 text-sm">
+    Drag & drop images here
+  </p>
+
+  <p class="text-xs text-gray-400 mt-1">
+    or click to upload (multiple allowed)
+  </p>
+
+  <input type="file" id="imageFile" accept="image/*" multiple hidden>
+
+</div>
+
+<div id="previewBox" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4"></div>
+
 
 <input id="imagePath" readonly
-class="md:col-span-2 p-3 rounded bg-white/10 text-gray-400"
+class="md:col-span-2 border p-3 rounded text-gray-400"
 placeholder="Auto image path">
 
-<img id="preview" class="hidden md:col-span-2 w-full h-48 object-cover rounded">
+<img id="preview" class="hidden md:col-span-2 w-full h-[220px] object-cover rounded-[14px] shadow">
 
-<label class="flex items-center gap-2 md:col-span-2">
+<label class="flex items-center gap-2 md:col-span-2 text-gray-700">
 <input type="checkbox" id="featured">
 <span>Featured on homepage</span>
 </label>
 
-<button class="md:col-span-2 bg-cyan-400 text-black py-3 rounded font-semibold">
+<button class="md:col-span-2 bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition font-medium">
 Save Image
 </button>
 
 </form>
-</div>
 
-<div class="glass p-6 rounded-xl">
+</section>
 
-<table class="w-full text-sm">
-<thead class="border-b border-white/10 text-gray-400">
+<!-- GALLERY TABLE -->
+<section class="card p-6">
+
+<h2 class="text-lg font-semibold mb-4">
+📸 Gallery List
+</h2>
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm border-collapse">
+
+<thead class="bg-gray-100 text-gray-600">
 <tr>
-<th>Preview</th>
+<th class="text-left p-3">Preview</th>
 <th>Event</th>
 <th>Type</th>
 <th>Year</th>
 <th>Featured</th>
-<th>Action</th>
+<th class="text-right p-3">Actions</th>
 </tr>
 </thead>
 
-<tbody id="galleryTable"></tbody>
+<tbody id="galleryTable" class="divide-y"></tbody>
+
 </table>
 
 </div>
 
-</main>
+</section>
+
 </div>
 
+</main>
+
 <script type="module" src="admin-assets/gallery.js"></script>
+
 </body>
 </html>

@@ -3,7 +3,7 @@ import {
   GITHUB_REPO,
   BRANCH,
   GITHUB_TOKEN
-} from "../config.js";
+} from "../../config.js";   // ✅ same as gallery & team
 
 const form = document.getElementById("speakerForm");
 const table = document.getElementById("speakerTable");
@@ -25,61 +25,48 @@ let editIndex = null;
 
 const SPEAKER_FILE = "data/speakers.json";
 
-/* ===== GitHub API ===== */
+/* ================= GITHUB API ================= */
 
 async function github(url, method="GET", body=null){
 
   const res = await fetch(url,{
     method,
     headers:{
-      Authorization:`token ${GITHUB_TOKEN}`,
+      "Authorization": `token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
   });
 
   if(!res.ok){
-    console.error("GitHub error:",res.status);
+    console.error("GitHub API Error:", res.status);
     return null;
   }
 
   return res.json();
 }
 
-/* ===== LOAD OLD JSON ===== */
+/* ================= LOAD SPEAKERS ================= */
 
 async function loadSpeakers(){
 
-  try{
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${SPEAKER_FILE}?ref=${BRANCH}`;
 
-    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${SPEAKER_FILE}?ref=${BRANCH}`;
+  const data = await github(url);
 
-    const data = await github(url);
-
-    if(!data || !data.content){
-      console.warn("No speaker JSON found yet");
-      speakerData = [];
-      render();
-      return;
-    }
-
-    const decoded = atob(data.content);
-
-    speakerData = JSON.parse(decoded);
-    window.speakerSha = data.sha;
-
-    console.log("Loaded speakers:", speakerData); // 👈 debug
-
-    render();
-
-  }catch(err){
-    console.error("Load error:",err);
-    speakerData=[];
-    render();
+  if(!data || !data.content){
+    speakerData = [];
+    renderSpeakers();
+    return;
   }
+
+  speakerData = JSON.parse(atob(data.content));
+  window.speakerSha = data.sha;
+
+  renderSpeakers();
 }
 
-/* ===== SAVE ===== */
+/* ================= SAVE ================= */
 
 async function saveSpeakers(){
 
@@ -88,7 +75,7 @@ async function saveSpeakers(){
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${SPEAKER_FILE}`;
 
   await github(url,"PUT",{
-    message:"Update speakers",
+    message:"Update speakers via admin",
     content,
     sha: window.speakerSha,
     branch: BRANCH
@@ -97,22 +84,23 @@ async function saveSpeakers(){
   await loadSpeakers();
 }
 
-/* ===== IMAGE UPLOAD ===== */
+/* ================= IMAGE UPLOAD ================= */
 
 imageFile.addEventListener("change", async ()=>{
 
-  const file=imageFile.files[0];
+  const file = imageFile.files[0];
   if(!file) return;
 
-  const name=Date.now()+"-"+file.name.replace(/\s+/g,"-");
-  imagePath.value=`images/speakers/${name}`;
+  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
+  imagePath.value = `images/speakers/${name}`;
 
-  preview.src=URL.createObjectURL(file);
+  // preview
+  preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
 
-  const base64=await toBase64(file);
+  const base64 = await toBase64(file);
 
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
 
   await github(url,"PUT",{
     message:"Upload speaker image",
@@ -122,43 +110,43 @@ imageFile.addEventListener("change", async ()=>{
 });
 
 function toBase64(file){
-  return new Promise(r=>{
-    const fr=new FileReader();
-    fr.onload=()=>r(fr.result);
-    fr.readAsDataURL(file);
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.readAsDataURL(file);
   });
 }
 
-/* ===== SUBMIT ===== */
+/* ================= ADD / EDIT ================= */
 
 form.addEventListener("submit", async e=>{
 
   e.preventDefault();
 
-  const types=[...typeBoxes]
-    .filter(b=>b.checked)
-    .map(b=>b.value);
+  const types = [...typeBoxes]
+    .filter(b => b.checked)
+    .map(b => b.value);
 
   if(!types.length){
-    alert("Select Speaker or Mentor");
+    alert("Please select Speaker or Mentor");
     return;
   }
 
-  const item={
-    name:nameInput.value,
-    role:roleInput.value,
-    company:companyInput.value,
-    type:types,
-    linkedin:linkedinInput.value,
-    image:imagePath.value,
-    featured:featuredBox.checked
+  const item = {
+    name: nameInput.value,
+    role: roleInput.value,
+    company: companyInput.value || "",
+    type: types,
+    linkedin: linkedinInput.value,
+    image: imagePath.value,
+    featured: featuredBox.checked
   };
 
-  if(editIndex===null){
+  if(editIndex === null){
     speakerData.unshift(item);
-  }else{
-    speakerData[editIndex]={...speakerData[editIndex],...item};
-    editIndex=null;
+  } else {
+    speakerData[editIndex] = { ...speakerData[editIndex], ...item };
+    editIndex = null;
   }
 
   await saveSpeakers();
@@ -167,8 +155,9 @@ form.addEventListener("submit", async e=>{
   preview.classList.add("hidden");
 });
 
-/* ===== RENDER ===== */
-function render(){
+/* ================= RENDER ================= */
+
+function renderSpeakers(){
 
   table.innerHTML = "";
 
@@ -190,14 +179,11 @@ function render(){
         : `<span class="px-2 text-xs rounded bg-green-500/20 text-green-400">Mentor</span>`
     ).join(" ");
 
-    // 🔥 cache bust so old images show instantly
-    const imgSrc = s.image + "?v=" + Date.now();
-
     const row = document.createElement("tr");
     row.className = "border-b border-white/5";
 
     row.innerHTML = `
-      <td><i
+      <td>
         <img src="../${s.image}" class="w-14 h-14 rounded object-cover">
       </td>
       <td>${s.name}</td>
@@ -214,38 +200,40 @@ function render(){
   });
 }
 
-
-/* ===== EDIT ===== */
+/* ================= EDIT ================= */
 
 window.editSpeaker = i =>{
 
-  const s=speakerData[i];
+  const s = speakerData[i];
 
-  nameInput.value=s.name;
-  roleInput.value=s.role;
-  companyInput.value=s.company||"";
-  linkedinInput.value=s.linkedin;
-  imagePath.value=s.image;
-  featuredBox.checked=s.featured;
+  nameInput.value = s.name;
+  roleInput.value = s.role;
+  companyInput.value = s.company || "";
+  linkedinInput.value = s.linkedin;
+  imagePath.value = s.image;
+  featuredBox.checked = s.featured;
 
   typeBoxes.forEach(b=>{
-    b.checked=s.type.includes(b.value);
+    b.checked = s.type.includes(b.value);
   });
 
   preview.src = "../" + s.image;
   preview.classList.remove("hidden");
 
-  editIndex=i;
+  editIndex = i;
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
-/* ===== DELETE ===== */
+/* ================= DELETE ================= */
 
-window.deleteSpeaker = async i=>{
+window.deleteSpeaker = async i =>{
+
   if(!confirm("Delete speaker?")) return;
+
   speakerData.splice(i,1);
   await saveSpeakers();
 };
 
-/* ===== INIT ===== */
+/* ================= INIT ================= */
 
 loadSpeakers();

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MFUGH Admin - Stats</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{ background:#f3f6fb; }
+
+.sidebar{
+  background:linear-gradient(180deg,#1e3a8a,#2563eb);
+}
+
+.card{
+  background:#ffffff;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.06);
+}
+
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.6rem .8rem;
+  border-radius:.6rem;
+  transition:.2s;
+}
+
+.nav-item:hover{
+  background:rgba(255,255,255,.2);
+}
+
+.nav-active{
+  background:rgba(255,255,255,.25);
+}
+
+input{
+  outline:none;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="sidebar w-64 text-white p-6 fixed top-0 left-0 h-screen overflow-y-auto">
+
+<h2 class="text-2xl font-bold mb-6 tracking-wide">
+MFUGH Admin
+</h2>
+
+<nav class="space-y-2 text-sm font-medium">
+
+<a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+<a href="events.html" class="nav-item">📅 Events</a>
+<a href="gallery.html" class="nav-item">🖼 Gallery</a>
+<a href="speakers.html" class="nav-item">🎤 Speakers</a>
+<a href="team.html" class="nav-item">👥 Team</a>
+<a href="blogs.html" class="nav-item">✍ Blogs</a>
+<a href="sponsors.html" class="nav-item">💼 Sponsors</a>
+<a href="testimonials.html" class="nav-item">💬 Testimonials</a>
+<a href="stats.html" class="nav-item nav-active">📈 Stats</a>
+
+</nav>
+
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 ml-64 h-screen overflow-y-auto">
+
+<header class="bg-white shadow px-8 py-4 flex justify-between items-center sticky top-0 z-40">
+
+<h1 class="text-xl font-semibold text-gray-700">
+Community Stats
+</h1>
+
+<div class="text-sm text-gray-500">
+MFUGH Admin Panel
+</div>
+
+</header>
+
+<div class="p-8 space-y-10">
+
+<!-- STATS CARD -->
+<section class="card p-6 max-w-md">
+
+<h2 class="text-lg font-semibold mb-6">
+📈 Update Community Members
+</h2>
+
+<form id="statsForm" class="space-y-4">
+
+<input 
+  id="members" 
+  type="number" 
+  placeholder="Community Members"
+  required
+  class="border p-3 rounded w-full">
+
+<label class="flex items-center gap-2 text-sm text-gray-600">
+  <input type="checkbox" id="membersPlus">
+  Show + (example: 2500+)
+</label>
+
+<button
+  class="bg-blue-600 text-white py-3 w-full rounded hover:bg-blue-700 transition">
+
+Save Members Count
+
+</button>
+
+</form>
+
+</section>
+
+</div>
+
+</main>
+
+<script type="module" src="admin-assets/stats.js"></script>
+</body>
+</html>
