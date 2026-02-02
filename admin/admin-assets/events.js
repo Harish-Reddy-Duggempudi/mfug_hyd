@@ -5,6 +5,39 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
+
 const form = document.getElementById("eventForm");
 const table = document.getElementById("eventTable");
 
@@ -15,7 +48,6 @@ const preview = document.getElementById("preview");
 const saveDraftBtn = document.getElementById("saveDraft");
 const publishBtn = document.getElementById("publishEvent");
 
-/* REQUIRED FIELDS */
 const title = document.getElementById("title");
 const date = document.getElementById("date");
 const location = document.getElementById("location");
@@ -30,37 +62,9 @@ let editIndex = null;
 
 const EVENTS_FILE = "data/events.json";
 
-
-/* ---------------- TOAST SYSTEM ---------------- */
-
-function showToast(message, type="success", duration=4500){
-
-
-  const box = document.getElementById("toastBox");
-  if(!box) return;
-
-  const toast = document.createElement("div");
-  toast.className = `toast ${type}`;
-  toast.textContent = message;
-
-  box.appendChild(toast);
-
-  setTimeout(()=>{
-    toast.style.opacity="0";
-    toast.style.transform="translateX(120%)";
-    setTimeout(()=>toast.remove(),400);
-  }, duration - 500);
-}
-
-function showLoading(){
-  showToast("⏳ Updating repository... please wait 1–2 mins", "loading", 2500);
-}
-
-
-/* ---------------- GitHub Helper ---------------- */
+/* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
-
   const res = await fetch(url,{
     method,
     headers:{
@@ -69,18 +73,29 @@ async function github(url, method="GET", body=null){
     },
     body: body ? JSON.stringify(body) : null
   });
-
   return res.json();
 }
 
+function toBase64(file){
+  return new Promise(r=>{
+    const fr=new FileReader();
+    fr.onload=()=>r(fr.result);
+    fr.readAsDataURL(file);
+  });
+}
 
-/* ---------------- Load Events ---------------- */
+/* ================= LOAD ================= */
 
 async function loadEvents(){
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}?ref=${BRANCH}`;
-
   const data = await github(url);
+
+  if(!data.content){
+    events=[];
+    render();
+    return;
+  }
 
   events = JSON.parse(atob(data.content));
   window.eventsSha = data.sha;
@@ -88,8 +103,7 @@ async function loadEvents(){
   render();
 }
 
-
-/* ---------------- Save Events ---------------- */
+/* ================= SAVE ================= */
 
 async function saveEvents(){
 
@@ -107,19 +121,18 @@ async function saveEvents(){
   await loadEvents();
 }
 
-
-/* ---------------- Image Upload ---------------- */
+/* ================= IMAGE UPLOAD ================= */
 
 imageFile.addEventListener("change", async ()=>{
 
   const file = imageFile.files[0];
   if(!file) return;
 
-  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
-  imagePath.value = `images/events/${name}`;
-
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
+
+  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
+  imagePath.value = `images/events/${name}`;
 
   const base64 = await toBase64(file);
 
@@ -127,21 +140,12 @@ imageFile.addEventListener("change", async ()=>{
 
   await github(url,"PUT",{
     message:"Upload event image",
-    content:base64.split(",")[1],
-    branch:BRANCH
+    content: base64.split(",")[1],
+    branch: BRANCH
   });
 });
 
-function toBase64(file){
-  return new Promise(r=>{
-    const fr=new FileReader();
-    fr.onload=()=>r(fr.result);
-    fr.readAsDataURL(file);
-  });
-}
-
-
-/* ---------------- Build Event ---------------- */
+/* ================= BUILD EVENT ================= */
 
 function buildEvent(status){
 
@@ -163,34 +167,17 @@ function buildEvent(status){
   };
 }
 
-
-/* ---------------- Save Draft / Publish ---------------- */
+/* ================= SAVE HANDLER ================= */
 
 async function saveWithStatus(status){
 
-  // ✅ Validation with toast
-
-  if(!title.value.trim()){
-    showToast("⚠ Please enter Event Title","delete");
-    title.focus();
-    return;
-  }
-
-  if(!date.value){
-    showToast("⚠ Please select Event Date","delete");
-    return;
-  }
-
-  if(!type.value){
-    showToast("⚠ Please select Event Type","delete");
-    return;
-  }
-
-  showLoading();
+  if(!title.value.trim()) return alert("Enter title");
+  if(!date.value) return alert("Select date");
+  if(!type.value) return alert("Select type");
 
   if(editIndex === null){
     events.unshift(buildEvent(status));
-  }else{
+  } else {
     events[editIndex] = {
       ...events[editIndex],
       ...buildEvent(status),
@@ -204,62 +191,85 @@ async function saveWithStatus(status){
   form.reset();
   preview.classList.add("hidden");
   imagePath.value="";
-
-  if(editIndex === null){
-    showToast("✅ Event added successfully","success");
-  }else{
-    showToast("✏️ Event updated successfully","update");
-  }
 }
 
+saveDraftBtn.onclick = ()=> saveWithStatus("draft");
+publishBtn.onclick = ()=> saveWithStatus("published");
 
-/* ---------------- Render Table ---------------- */
+/* ================= TYPE COLOR ================= */
+
+function getTypeBadge(type){
+
+  const map = {
+    "Workshop": "bg-blue-100 text-blue-600",
+    "Meetup": "bg-green-100 text-green-600",
+    "Hands-on": "bg-purple-100 text-purple-600",
+    "Webinar": "bg-yellow-100 text-yellow-700",
+    "Hackathon": "bg-red-100 text-red-600"
+  };
+
+  const cls = map[type] || "bg-gray-100 text-gray-600";
+
+  return `<span class="px-2 py-1 text-xs rounded ${cls}">${type}</span>`;
+}
+
+/* ================= RENDER ================= */
 
 function render(){
 
   table.innerHTML="";
 
+  if(!events.length){
+    table.innerHTML = `
+      <tr>
+        <td colspan="6" class="py-6 text-gray-400 text-center">
+          No events added yet
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
   events.forEach((e,i)=>{
 
-    const badge = e.status==="published"
-      ? `<span class="text-green-400">Published</span>`
-      : `<span class="text-yellow-400">Draft</span>`;
+    const statusBadge = e.status === "published"
+      ? `<span class="px-2 py-1 text-xs rounded bg-green-100 text-green-600">Published</span>`
+      : `<span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-600">Draft</span>`;
 
-    const publishBtn = e.status==="draft"
-      ? `<button onclick="quickPublish(${i})" class="text-green-400">Publish</button>`
-      : "";
+    table.innerHTML += `
+      <tr class="hover:bg-gray-50 transition">
 
-    const row = document.createElement("tr");
-    row.className="border-b border-white/5";
+        <td class="p-3">
+          <img src="/${e.image}" class="w-20 h-12 rounded object-cover shadow">
+        </td>
 
-    row.innerHTML=`
-      <td class="py-2">${e.title}</td>
-      <td>${e.displayDate}</td>
-      <td>${e.type}</td>
-      <td>${badge}</td>
-      <td class="space-x-2 text-right">
-        ${publishBtn}
-        <button onclick="editEvent(${i})" class="text-cyan-400">Edit</button>
-        <button onclick="deleteEvent(${i})" class="text-red-400">Delete</button>
-      </td>
+        <td class="p-3 font-semibold text-gray-700">
+          ${e.title}
+        </td>
+
+        <td class="p-3 text-gray-600">
+          ${e.displayDate}
+        </td>
+
+        <td class="p-3">
+          ${getTypeBadge(e.type)}
+        </td>
+
+        <td class="p-3">
+          ${statusBadge}
+        </td>
+
+        <td class="p-3 text-right space-x-3">
+          <button onclick="editEvent(${i})" class="text-cyan-600 hover:underline">Edit</button>
+          <button onclick="deleteEvent(${i})" class="text-red-600 hover:underline">Delete</button>
+        </td>
+
+      </tr>
     `;
-
-    table.appendChild(row);
   });
 }
 
-
-/* ---------------- Actions ---------------- */
-
-window.quickPublish = async i=>{
-
-  showLoading();
-
-  events[i].status="published";
-  await saveEvents();
-
-  showToast("✅ Event published successfully","success");
-};
+/* ================= ACTIONS ================= */
 
 window.editEvent = i=>{
 
@@ -278,131 +288,15 @@ window.editEvent = i=>{
   preview.src = "/"+e.image;
   preview.classList.remove("hidden");
 
-  editIndex = i;
+  editIndex=i;
 };
 
 window.deleteEvent = async i=>{
-
-  if(!confirm("Delete this event?")) return;
-
-  showLoading();
-
+  if(!confirm("Delete event?")) return;
   events.splice(i,1);
   await saveEvents();
-
-  showToast("🗑 Event deleted successfully","delete");
 };
 
-
-/* ---------------- Buttons ---------------- */
-
-saveDraftBtn.onclick = ()=> saveWithStatus("draft");
-publishBtn.onclick = ()=> saveWithStatus("published");
-
-
-/* ---------------- Init ---------------- */
+/* ================= INIT ================= */
 
 loadEvents();
-
-/* Auto open calendar */
-
-window.addEventListener("load", () => {
-
-  const dateInput = document.getElementById("date");
-
-  setTimeout(() => {
-    if(dateInput.showPicker){
-      dateInput.showPicker();
-    }
-    dateInput.focus();
-  }, 400);
-});
-
-
-const dropZone = document.getElementById("dropZone");
-const imageSizeText = document.getElementById("imageSize");
-
-/* CLICK */
-dropZone.addEventListener("click", () => imageFile.click());
-
-/* DRAG */
-dropZone.addEventListener("dragover", e => {
-  e.preventDefault();
-  dropZone.classList.add("bg-gray-100");
-});
-
-dropZone.addEventListener("dragleave", () => {
-  dropZone.classList.remove("bg-gray-100");
-});
-
-dropZone.addEventListener("drop", e => {
-  e.preventDefault();
-  dropZone.classList.remove("bg-gray-100");
-
-  const file = e.dataTransfer.files[0];
-  if(file){
-    imageFile.files = e.dataTransfer.files;
-    handleImage(file);
-  }
-});
-
-/* FILE PICK */
-imageFile.addEventListener("change", ()=>{
-  const file = imageFile.files[0];
-  if(file) handleImage(file);
-});
-
-/* MAIN HANDLER */
-async function handleImage(file){
-
-  // SHOW SIZE + DIMENSIONS
-  const sizeKB = (file.size / 1024).toFixed(1);
-  const sizeMB = (file.size / (1024*1024)).toFixed(2);
-
-  const tempImg = new Image();
-  tempImg.onload = () => {
-
-    const w = tempImg.width;
-    const h = tempImg.height;
-
-    imageSizeText.classList.remove("hidden");
-
-    imageSizeText.innerHTML = `
-      📐 ${w} × ${h}px | 
-      📦 ${file.size > 1024*1024 ? sizeMB + " MB" : sizeKB + " KB"}
-    `;
-
-    // 🎯 Recommended check (1200x600 ideal)
-    if(w >= 1000 && w <= 1400 && h >= 500 && h <= 700 && file.size < 600*1024){
-      imageSizeText.classList.remove("text-red-500");
-      imageSizeText.classList.add("text-green-600");
-      imageSizeText.innerHTML += " ✅ Perfect size";
-    } else {
-      imageSizeText.classList.remove("text-green-600");
-      imageSizeText.classList.add("text-red-500");
-      imageSizeText.innerHTML += " ⚠ Optimize recommended (ideal: 1200×600)";
-    }
-  };
-
-  tempImg.src = URL.createObjectURL(file);
-
-
-  // PREVIEW SAME AS EVENT CARD
-  preview.src = URL.createObjectURL(file);
-  preview.classList.remove("hidden");
-
-  // AUTO PATH
-  const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
-  imagePath.value = `images/events/${name}`;
-
-  // UPLOAD TO GITHUB
-  const base64 = await toBase64(file);
-
-  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
-
-  await github(url,"PUT",{
-    message:"Upload event image",
-    content:base64.split(",")[1],
-    branch:BRANCH
-  });
-}

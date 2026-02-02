@@ -3,7 +3,40 @@ import {
   GITHUB_REPO,
   BRANCH,
   GITHUB_TOKEN
-} from "../../config.js";   // ✅ same as gallery & team
+} from "../../config.js";
+
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
 
 const form = document.getElementById("speakerForm");
 const table = document.getElementById("speakerTable");
@@ -22,31 +55,34 @@ const typeBoxes = document.querySelectorAll(".typeBox");
 
 let speakerData = [];
 let editIndex = null;
+let selectedImageFile = null;
 
 const SPEAKER_FILE = "data/speakers.json";
 
-/* ================= GITHUB API ================= */
+/* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
-
-  const res = await fetch(url,{
+  return fetch(url,{
     method,
     headers:{
-      "Authorization": `token ${GITHUB_TOKEN}`,
+      Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
-  });
-
-  if(!res.ok){
-    console.error("GitHub API Error:", res.status);
-    return null;
-  }
-
-  return res.json();
+  }).then(r=>r.json());
 }
 
-/* ================= LOAD SPEAKERS ================= */
+/* ================= Base64 ================= */
+
+function toBase64(file){
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ================= Load ================= */
 
 async function loadSpeakers(){
 
@@ -54,8 +90,8 @@ async function loadSpeakers(){
 
   const data = await github(url);
 
-  if(!data || !data.content){
-    speakerData = [];
+  if(!data.content){
+    speakerData=[];
     renderSpeakers();
     return;
   }
@@ -66,7 +102,7 @@ async function loadSpeakers(){
   renderSpeakers();
 }
 
-/* ================= SAVE ================= */
+/* ================= Save ================= */
 
 async function saveSpeakers(){
 
@@ -75,7 +111,7 @@ async function saveSpeakers(){
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${SPEAKER_FILE}`;
 
   await github(url,"PUT",{
-    message:"Update speakers via admin",
+    message:"Update speakers",
     content,
     sha: window.speakerSha,
     branch: BRANCH
@@ -84,21 +120,29 @@ async function saveSpeakers(){
   await loadSpeakers();
 }
 
-/* ================= IMAGE UPLOAD ================= */
+/* ================= Image Preview Only ================= */
 
-imageFile.addEventListener("change", async ()=>{
+imageFile.addEventListener("change", ()=>{
 
   const file = imageFile.files[0];
   if(!file) return;
 
+  selectedImageFile = file;
+
   const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
   imagePath.value = `images/speakers/${name}`;
 
-  // preview
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
+});
 
-  const base64 = await toBase64(file);
+/* ================= Upload Image ================= */
+
+async function uploadImage(){
+
+  if(!selectedImageFile) return;
+
+  const base64 = await toBase64(selectedImageFile);
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
 
@@ -107,28 +151,38 @@ imageFile.addEventListener("change", async ()=>{
     content: base64.split(",")[1],
     branch: BRANCH
   });
-});
 
-function toBase64(file){
-  return new Promise(resolve=>{
-    const reader = new FileReader();
-    reader.onload = ()=> resolve(reader.result);
-    reader.readAsDataURL(file);
+  selectedImageFile = null;
+}
+
+/* ================= Delete Old Image ================= */
+
+async function deleteImage(path){
+
+  const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+  const imgData = await github(imgURL);
+
+  if(!imgData?.sha) return;
+
+  await github(imgURL,"DELETE",{
+    message:"Delete old speaker image",
+    sha: imgData.sha,
+    branch: BRANCH
   });
 }
 
-/* ================= ADD / EDIT ================= */
+/* ================= Submit ================= */
 
 form.addEventListener("submit", async e=>{
 
   e.preventDefault();
 
   const types = [...typeBoxes]
-    .filter(b => b.checked)
-    .map(b => b.value);
+    .filter(b=>b.checked)
+    .map(b=>b.value);
 
   if(!types.length){
-    alert("Please select Speaker or Mentor");
+    alert("Select Speaker or Mentor");
     return;
   }
 
@@ -142,11 +196,31 @@ form.addEventListener("submit", async e=>{
     featured: featuredBox.checked
   };
 
-  if(editIndex === null){
-    speakerData.unshift(item);
-  } else {
-    speakerData[editIndex] = { ...speakerData[editIndex], ...item };
+  // 🔥 Editing
+  if(editIndex !== null){
+
+    const oldImage = speakerData[editIndex].image;
+
+    if(oldImage !== item.image && selectedImageFile){
+      await deleteImage(oldImage);
+    }
+
+    if(selectedImageFile){
+      await uploadImage();
+    }
+
+    speakerData[editIndex] = item;
     editIndex = null;
+
+  } 
+  // ➕ New speaker
+  else {
+
+    if(selectedImageFile){
+      await uploadImage();
+    }
+
+    speakerData.unshift(item);
   }
 
   await saveSpeakers();
@@ -155,16 +229,16 @@ form.addEventListener("submit", async e=>{
   preview.classList.add("hidden");
 });
 
-/* ================= RENDER ================= */
+/* ================= Render ================= */
 
 function renderSpeakers(){
 
-  table.innerHTML = "";
+  table.innerHTML="";
 
   if(!speakerData.length){
-    table.innerHTML = `
+    table.innerHTML=`
       <tr>
-        <td colspan="6" class="py-4 text-gray-400 text-center">
+        <td colspan="6" class="py-4 text-center text-gray-400">
           No speakers added yet
         </td>
       </tr>`;
@@ -174,33 +248,30 @@ function renderSpeakers(){
   speakerData.forEach((s,i)=>{
 
     const tags = s.type.map(t =>
-      t === "speaker"
+      t==="speaker"
         ? `<span class="px-2 text-xs rounded bg-blue-500/20 text-blue-400">Speaker</span>`
         : `<span class="px-2 text-xs rounded bg-green-500/20 text-green-400">Mentor</span>`
     ).join(" ");
 
-    const row = document.createElement("tr");
-    row.className = "border-b border-white/5";
-
-    row.innerHTML = `
-      <td>
-        <img src="../${s.image}" class="w-14 h-14 rounded object-cover">
-      </td>
-      <td>${s.name}</td>
-      <td>${s.role}</td>
-      <td>${tags}</td>
-      <td>${s.featured ? "⭐" : ""}</td>
-      <td class="space-x-2">
-        <button onclick="editSpeaker(${i})" class="text-cyan-400">Edit</button>
-        <button onclick="deleteSpeaker(${i})" class="text-red-400">Delete</button>
-      </td>
+    table.innerHTML+=`
+      <tr>
+        <td>
+          <img src="../${s.image}" class="w-14 h-14 rounded object-cover">
+        </td>
+        <td>${s.name}</td>
+        <td>${s.role}</td>
+        <td>${tags}</td>
+        <td>${s.featured ? "⭐" : ""}</td>
+        <td class="space-x-2">
+          <button onclick="editSpeaker(${i})" class="text-cyan-400">Edit</button>
+          <button onclick="deleteSpeaker(${i})" class="text-red-400">Delete</button>
+        </td>
+      </tr>
     `;
-
-    table.appendChild(row);
   });
 }
 
-/* ================= EDIT ================= */
+/* ================= Edit ================= */
 
 window.editSpeaker = i =>{
 
@@ -217,23 +288,27 @@ window.editSpeaker = i =>{
     b.checked = s.type.includes(b.value);
   });
 
-  preview.src = "../" + s.image;
+  preview.src = "../"+s.image;
   preview.classList.remove("hidden");
 
-  editIndex = i;
+  editIndex=i;
   window.scrollTo({top:0,behavior:"smooth"});
 };
 
-/* ================= DELETE ================= */
+/* ================= Delete ================= */
 
-window.deleteSpeaker = async i =>{
+window.deleteSpeaker = async i=>{
 
   if(!confirm("Delete speaker?")) return;
+
+  const img = speakerData[i].image;
+
+  await deleteImage(img);
 
   speakerData.splice(i,1);
   await saveSpeakers();
 };
 
-/* ================= INIT ================= */
+/* ================= Init ================= */
 
 loadSpeakers();

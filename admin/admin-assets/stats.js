@@ -5,13 +5,48 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
+
 const membersInput = document.getElementById("members");
 const plusBox = document.getElementById("membersPlus");
 const form = document.getElementById("statsForm");
 
 const FILE = "data/stats.json";
 
-/* ===== GitHub helper ===== */
+let fileSha = null;
+
+/* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
 
@@ -25,37 +60,36 @@ async function github(url, method="GET", body=null){
   });
 
   if(!res.ok){
-    console.error("GitHub error:",res.status);
     return null;
   }
 
   return res.json();
 }
 
-/* ===== LOAD MEMBERS ONLY ===== */
+/* ================= Load Stats ================= */
 
 async function loadStats(){
 
-  try{
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${FILE}?ref=${BRANCH}`;
 
-    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${FILE}?ref=${BRANCH}`;
+  const data = await github(url);
 
-    const data = await github(url);
-
-    if(!data || !data.content) return;
-
-    const stats = JSON.parse(atob(data.content));
-    window.fileSha = data.sha;
-
-    membersInput.value = stats.members || "";
-    plusBox.checked = stats.membersPlus || false;
-
-  }catch(err){
-    console.error("Load stats error:", err);
+  // If file doesn't exist yet
+  if(!data || !data.content){
+    membersInput.value = "";
+    plusBox.checked = false;
+    fileSha = null;
+    return;
   }
+
+  const stats = JSON.parse(atob(data.content));
+  fileSha = data.sha;
+
+  membersInput.value = stats.members || "";
+  plusBox.checked = stats.membersPlus || false;
 }
 
-/* ===== SAVE MEMBERS ONLY ===== */
+/* ================= Save Stats ================= */
 
 form.addEventListener("submit", async e => {
 
@@ -63,8 +97,8 @@ form.addEventListener("submit", async e => {
 
   const members = Number(membersInput.value);
 
-  if(isNaN(members)){
-    alert("Please enter valid number");
+  if(!membersInput.value || isNaN(members)){
+    alert("⚠ Please enter a valid number");
     return;
   }
 
@@ -77,16 +111,24 @@ form.addEventListener("submit", async e => {
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${FILE}`;
 
-  await github(url,"PUT",{
-    message:"Update community members count",
+  const payload = {
+    message: "Update community members count",
     content,
-    sha: window.fileSha,
     branch: BRANCH
-  });
+  };
 
-  alert("Community members updated successfully ✅");
+  // If file already exists include sha
+  if(fileSha){
+    payload.sha = fileSha;
+  }
+
+  await github(url,"PUT", payload);
+
+  alert("✅ Community members updated successfully!");
+
+  loadStats(); // reload latest sha
 });
 
-/* ===== INIT ===== */
+/* ================= Init ================= */
 
 loadStats();

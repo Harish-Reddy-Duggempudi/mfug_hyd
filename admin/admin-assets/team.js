@@ -5,6 +5,39 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
+
 const form = document.getElementById("teamForm");
 const table = document.getElementById("teamTable");
 
@@ -21,26 +54,28 @@ const preview = document.getElementById("preview");
 
 let teamData = [];
 let editIndex = null;
+let teamSha = null;
 
 const TEAM_FILE = "data/team.json";
 
-/* ================= GitHub API ================= */
+/* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
 
   const res = await fetch(url,{
     method,
     headers:{
-      "Authorization": `token ${GITHUB_TOKEN}`,
+      Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
   });
 
+  if(!res.ok) return null;
   return res.json();
 }
 
-/* ================= LOAD TEAM ================= */
+/* ================= Load Team ================= */
 
 async function loadTeam(){
 
@@ -48,18 +83,20 @@ async function loadTeam(){
 
   const data = await github(url);
 
-  if(!data.content){
+  if(!data || !data.content){
     teamData = [];
+    teamSha = null;
+    renderTeam();
     return;
   }
 
   teamData = JSON.parse(atob(data.content));
-  window.teamSha = data.sha;
+  teamSha = data.sha;
 
   renderTeam();
 }
 
-/* ================= SAVE TEAM ================= */
+/* ================= Save Team ================= */
 
 async function saveTeam(){
 
@@ -67,17 +104,20 @@ async function saveTeam(){
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${TEAM_FILE}`;
 
-  await github(url,"PUT",{
+  const payload = {
     message:"Update team via admin panel",
     content,
-    sha: window.teamSha,
     branch: BRANCH
-  });
+  };
+
+  if(teamSha) payload.sha = teamSha;
+
+  await github(url,"PUT",payload);
 
   await loadTeam();
 }
 
-/* ================= IMAGE UPLOAD ================= */
+/* ================= Image Upload ================= */
 
 imageFile.addEventListener("change", async ()=>{
 
@@ -85,15 +125,16 @@ imageFile.addEventListener("change", async ()=>{
   if(!file) return;
 
   const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
-  imagePath.value = `images/team/${name}`;
+  const path = `images/team/${name}`;
 
-  // preview immediately
+  imagePath.value = path;
+
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
 
   const base64 = await toBase64(file);
 
-  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
 
   await github(url,"PUT",{
     message:"Upload team image",
@@ -110,15 +151,15 @@ function toBase64(file){
   });
 }
 
-/* ================= ADD / EDIT ================= */
+/* ================= Add / Edit ================= */
 
 form.addEventListener("submit", async e=>{
 
   e.preventDefault();
 
   const member = {
-    name: nameInput.value,
-    role: roleInput.value,
+    name: nameInput.value.trim(),
+    role: roleInput.value.trim(),
     category: categorySelect.value,
     linkedin: linkedinInput.value || "",
     github: githubInput.value || "",
@@ -126,36 +167,68 @@ form.addEventListener("submit", async e=>{
     image: imagePath.value
   };
 
-  if(editIndex === null){
-    teamData.unshift(member);
-  }else{
-    teamData[editIndex] = {
-      ...teamData[editIndex],
-      ...member
-    };
+  if(!member.name || !member.role || !member.category){
+    alert("⚠ Please fill required fields");
+    return;
+  }
+
+  // 🧹 Delete old image if editing & changed
+  if(editIndex !== null){
+
+    const oldImage = teamData[editIndex].image;
+
+    if(oldImage && oldImage !== member.image){
+
+      const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${oldImage}`;
+      const imgData = await github(imgURL);
+
+      if(imgData){
+        await github(imgURL,"DELETE",{
+          message:"Delete old team image",
+          sha: imgData.sha,
+          branch: BRANCH
+        });
+      }
+    }
+
+    teamData[editIndex] = member;
     editIndex = null;
+
+  } else {
+
+    teamData.unshift(member);
   }
 
   await saveTeam();
 
   form.reset();
   preview.classList.add("hidden");
+  imagePath.value="";
 });
 
-/* ================= RENDER ================= */
+/* ================= Render ================= */
 
 function renderTeam(){
 
-  table.innerHTML = "";
+  table.innerHTML="";
+
+  if(!teamData.length){
+    table.innerHTML = `
+      <tr>
+        <td colspan="5" class="py-6 text-gray-400 text-center">
+          No team members added yet
+        </td>
+      </tr>`;
+    return;
+  }
 
   teamData.forEach((m,i)=>{
 
     const row = document.createElement("tr");
-    row.className = "border-b border-white/5";
+    row.className="border-b border-white/5";
 
-    row.innerHTML = `
+    row.innerHTML=`
       <td class="py-2">
-        <!-- ❌ no leading slash -->
         <img src="../${m.image}" class="w-16 h-16 rounded object-cover">
       </td>
       <td>${m.name}</td>
@@ -171,37 +244,51 @@ function renderTeam(){
   });
 }
 
-/* ================= ACTIONS ================= */
+/* ================= Actions ================= */
 
-window.editMember = i => {
+window.editMember = i =>{
 
   const m = teamData[i];
 
   nameInput.value = m.name;
   roleInput.value = m.role;
   categorySelect.value = m.category;
-  linkedinInput.value = m.linkedin || "";
-  githubInput.value = m.github || "";
-  instagramInput.value = m.instagram || "";
+  linkedinInput.value = m.linkedin;
+  githubInput.value = m.github;
+  instagramInput.value = m.instagram;
   imagePath.value = m.image;
 
-  // ❌ no slash
   preview.src = "../" + m.image;
   preview.classList.remove("hidden");
 
   editIndex = i;
 
-  window.scrollTo({ top:0, behavior:"smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
-window.deleteMember = async i => {
+window.deleteMember = async i =>{
 
-  if(!confirm("Delete member?")) return;
+  if(!confirm("Delete member and image?")) return;
+
+  const imgPath = teamData[i].image;
+
+  if(imgPath){
+    const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imgPath}`;
+    const imgData = await github(imgURL);
+
+    if(imgData){
+      await github(imgURL,"DELETE",{
+        message:"Delete team image",
+        sha: imgData.sha,
+        branch: BRANCH
+      });
+    }
+  }
 
   teamData.splice(i,1);
   await saveTeam();
 };
 
-/* ================= INIT ================= */
+/* ================= Init ================= */
 
 loadTeam();

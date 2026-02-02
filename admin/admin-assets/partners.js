@@ -3,7 +3,40 @@ import {
   GITHUB_REPO,
   BRANCH,
   GITHUB_TOKEN
-} from "../config.js";
+} from "../../config.js";
+
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
 
 const form = document.getElementById("partnerForm");
 const table = document.getElementById("partnerTable");
@@ -37,9 +70,7 @@ function resizeImage(file, width=300, height=150){
     const img = new Image();
     const reader = new FileReader();
 
-    reader.onload = e=>{
-      img.src = e.target.result;
-    };
+    reader.onload = e => img.src = e.target.result;
 
     img.onload = ()=>{
       const canvas = document.createElement("canvas");
@@ -153,7 +184,7 @@ window.editPartner = i =>{
   editIndex = i;
 };
 
-/* ================= Delete (JSON + Image) ================= */
+/* ================= Delete Partner + Image ================= */
 
 window.deletePartner = async i =>{
 
@@ -161,7 +192,6 @@ window.deletePartner = async i =>{
 
   const imgPath = partners[i].image;
 
-  // Delete image from GitHub
   const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imgPath}`;
   const imgData = await github(imgURL);
 
@@ -171,13 +201,12 @@ window.deletePartner = async i =>{
     branch: BRANCH
   });
 
-  // Remove from JSON
   partners.splice(i,1);
 
   await saveJSON();
 };
 
-/* ================= Handle Upload ================= */
+/* ================= Upload Handler ================= */
 
 async function handleUpload(file){
 
@@ -220,7 +249,7 @@ imageFile.addEventListener("change",()=>{
   }
 });
 
-/* ================= Submit ================= */
+/* ================= Submit (WITH OLD IMAGE CLEANUP) ================= */
 
 form.addEventListener("submit", async e=>{
   e.preventDefault();
@@ -231,10 +260,28 @@ form.addEventListener("submit", async e=>{
     image: imagePath.value
   };
 
+  // 🔥 Delete old logo if changed while editing
   if(editIndex !== null){
+
+    const oldImage = partners[editIndex].image;
+
+    if(oldImage !== obj.image){
+
+      const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${oldImage}`;
+      const imgData = await github(imgURL);
+
+      await github(imgURL,"DELETE",{
+        message:"Delete old partner logo",
+        sha: imgData.sha,
+        branch: BRANCH
+      });
+    }
+
     partners[editIndex] = obj;
     editIndex = null;
+
   } else {
+
     partners.push(obj);
   }
 

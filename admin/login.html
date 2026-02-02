@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFUGH Admin Login</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD */
+
+.login-card{
+  background:#0b1220;
+  width:350px;
+  padding:35px;
+  border-radius:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  text-align:center;
+  animation:fade .5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.login-card h2{
+  margin-bottom:8px;
+  font-size:26px;
+  color:#fff;
+}
+
+.login-card p{
+  font-size:13px;
+  color:#94a3b8;
+  margin-bottom:25px;
+}
+
+/* INPUT */
+
+.input-box{
+  margin-bottom:16px;
+}
+
+input{
+  width:100%;
+  padding:12px 14px;
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:8px;
+  color:white;
+  outline:none;
+  font-size:14px;
+  transition:.2s;
+}
+
+input:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.3);
+}
+
+/* BUTTON */
+
+button{
+  width:100%;
+  padding:13px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  opacity:.9;
+  transform:translateY(-1px);
+}
+
+/* ERROR */
+
+#msg{
+  margin-top:14px;
+  font-size:13px;
+  color:#f87171;
+}
+
+/* FOOTER */
+
+.brand{
+  margin-top:20px;
+  font-size:12px;
+  color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h2>MFUGH Admin 🔐</h2>
+<p>Login to manage dashboard</p>
+
+<div class="input-box">
+  <input id="email" type="email" placeholder="Enter email">
+</div>
+
+<div class="input-box">
+  <input id="password" type="password" placeholder="Enter password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<div class="brand">
+  © MFUGH Admin Panel
+</div>
+
+</div>
+
+<!-- Firebase Auth -->
+<script type="module" src="firebase.js"></script>
+
+</body>
+</html>

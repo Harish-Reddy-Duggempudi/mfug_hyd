@@ -5,6 +5,39 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
+
+// 🔐 FIREBASE AUTH PROTECTION
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+// ✅ SAME CONFIG YOU USED IN firebase.js
+const firebaseConfig = {
+  apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
+  authDomain: "mfugh-admin.firebaseapp.com",
+  projectId: "mfugh-admin",
+  storageBucket: "mfugh-admin.firebasestorage.app",
+  messagingSenderId: "152654681292",
+  appId: "1:152654681292:web:45fb55896c70a2d8931e69"
+};
+
+
+// 🔥 Init Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// 🔒 Protect page
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = "login.html";
+  }
+});
+
 const form = document.getElementById("sponsorForm");
 const table = document.getElementById("sponsorTable");
 
@@ -17,26 +50,34 @@ const preview = document.getElementById("preview");
 
 let sponsorData = [];
 let editIndex = null;
+let selectedImageFile = null;
 
 const SPONSOR_FILE = "data/sponsors.json";
 
-/* ================= GITHUB API ================= */
+/* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
-
-  const res = await fetch(url,{
+  return fetch(url,{
     method,
     headers:{
       Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
-  });
-
-  return res.json();
+  }).then(r=>r.json());
 }
 
-/* ================= LOAD SPONSORS ================= */
+/* ================= Base64 ================= */
+
+function toBase64(file){
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ================= Load ================= */
 
 async function loadSponsors(){
 
@@ -56,7 +97,7 @@ async function loadSponsors(){
   renderSponsors();
 }
 
-/* ================= SAVE ================= */
+/* ================= Save ================= */
 
 async function saveSponsors(){
 
@@ -74,20 +115,29 @@ async function saveSponsors(){
   await loadSponsors();
 }
 
-/* ================= IMAGE UPLOAD ================= */
+/* ================= Preview Only ================= */
 
-imageFile.addEventListener("change", async ()=>{
+imageFile.addEventListener("change", ()=>{
 
   const file = imageFile.files[0];
   if(!file) return;
+
+  selectedImageFile = file;
 
   const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
   imagePath.value = `images/sponsors/${name}`;
 
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
+});
 
-  const base64 = await toBase64(file);
+/* ================= Upload Image ================= */
+
+async function uploadImage(){
+
+  if(!selectedImageFile) return;
+
+  const base64 = await toBase64(selectedImageFile);
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
 
@@ -96,17 +146,27 @@ imageFile.addEventListener("change", async ()=>{
     content: base64.split(",")[1],
     branch: BRANCH
   });
-});
 
-function toBase64(file){
-  return new Promise(resolve=>{
-    const reader = new FileReader();
-    reader.onload = ()=> resolve(reader.result);
-    reader.readAsDataURL(file);
+  selectedImageFile = null;
+}
+
+/* ================= Delete Old Image ================= */
+
+async function deleteImage(path){
+
+  const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+  const imgData = await github(imgURL);
+
+  if(!imgData?.sha) return;
+
+  await github(imgURL,"DELETE",{
+    message:"Delete old sponsor image",
+    sha: imgData.sha,
+    branch: BRANCH
   });
 }
 
-/* ================= ADD / EDIT ================= */
+/* ================= Submit ================= */
 
 form.addEventListener("submit", async e=>{
 
@@ -118,14 +178,31 @@ form.addEventListener("submit", async e=>{
     image: imagePath.value
   };
 
-  if(editIndex === null){
+  // ✏ Edit
+  if(editIndex !== null){
+
+    const oldImage = sponsorData[editIndex].image;
+
+    if(oldImage !== sponsor.image && selectedImageFile){
+      await deleteImage(oldImage);
+    }
+
+    if(selectedImageFile){
+      await uploadImage();
+    }
+
+    sponsorData[editIndex] = sponsor;
+    editIndex = null;
+
+  } 
+  // ➕ New sponsor
+  else {
+
+    if(selectedImageFile){
+      await uploadImage();
+    }
+
     sponsorData.unshift(sponsor);
-  }else{
-    sponsorData[editIndex] = {
-      ...sponsorData[editIndex],
-      ...sponsor
-    };
-    editIndex=null;
   }
 
   await saveSponsors();
@@ -134,14 +211,14 @@ form.addEventListener("submit", async e=>{
   preview.classList.add("hidden");
 });
 
-/* ================= RENDER ================= */
+/* ================= Render ================= */
 
 function renderSponsors(){
 
   table.innerHTML="";
 
   if(!sponsorData.length){
-    table.innerHTML = `
+    table.innerHTML=`
       <tr>
         <td colspan="4" class="py-6 text-gray-400 text-center">
           No sponsors added yet
@@ -152,41 +229,32 @@ function renderSponsors(){
 
   sponsorData.forEach((s,i)=>{
 
-    const row = document.createElement("tr");
+    table.innerHTML+=`
+      <tr>
+        <td class="p-3">
+          <img src="../${s.image}" 
+               class="w-20 h-12 object-contain rounded">
+        </td>
 
-    row.innerHTML = `
-      <td class="p-3">
-        <img src="../${s.image}" 
-             class="w-20 h-12 object-contain rounded">
-      </td>
+        <td>${s.name}</td>
 
-      <td>${s.name}</td>
+        <td>
+          <a href="${s.link}" target="_blank"
+             class="text-blue-600 hover:underline">
+             Visit
+          </a>
+        </td>
 
-      <td>
-        <a href="${s.link}" target="_blank"
-           class="text-blue-600 hover:underline">
-           Visit
-        </a>
-      </td>
-
-      <td class="text-right space-x-3 p-3">
-        <button onclick="editSponsor(${i})"
-                class="text-cyan-600">
-          Edit
-        </button>
-
-        <button onclick="deleteSponsor(${i})"
-                class="text-red-600">
-          Delete
-        </button>
-      </td>
+        <td class="text-right space-x-3 p-3">
+          <button onclick="editSponsor(${i})" class="text-cyan-600">Edit</button>
+          <button onclick="deleteSponsor(${i})" class="text-red-600">Delete</button>
+        </td>
+      </tr>
     `;
-
-    table.appendChild(row);
   });
 }
 
-/* ================= ACTIONS ================= */
+/* ================= Edit ================= */
 
 window.editSponsor = i =>{
 
@@ -200,18 +268,23 @@ window.editSponsor = i =>{
   preview.classList.remove("hidden");
 
   editIndex=i;
-
   window.scrollTo({top:0,behavior:"smooth"});
 };
+
+/* ================= Delete ================= */
 
 window.deleteSponsor = async i =>{
 
   if(!confirm("Delete sponsor?")) return;
 
+  const img = sponsorData[i].image;
+
+  await deleteImage(img);
+
   sponsorData.splice(i,1);
   await saveSponsors();
 };
 
-/* ================= INIT ================= */
+/* ================= Init ================= */
 
 loadSponsors();
