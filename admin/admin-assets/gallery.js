@@ -229,22 +229,14 @@ function renderGallery(){
 }
 
 /* ================= ACTIONS ================= */
+/* ================= ACTIONS ================= */
 
-/* ⭐ ONLY ONE FEATURED PER EVENT */
+/* ⭐ SIMPLE TOGGLE FEATURED (ON / OFF) */
 
-window.toggleFeatured = async i=>{
+window.toggleFeatured = async i => {
 
-  const selectedEvent = galleryData[i].event;
-
-  // remove featured from same event images
-  galleryData.forEach(img=>{
-    if(img.event === selectedEvent){
-      img.featured = false;
-    }
-  });
-
-  // set clicked one as featured
-  galleryData[i].featured = true;
+  // Toggle current value
+  galleryData[i].featured = !galleryData[i].featured;
 
   await saveGallery();
 };

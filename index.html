@@ -688,6 +688,46 @@
 
     </section>
 
+<!-- ========== COLLEGE & CLUB PARTNERS SECTION ========== -->
+<section id="college-partners" class="max-w-6xl mx-auto px-4 py-12">
+
+  <div class="text-center mb-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+      College & Club Partners
+    </h2>
+    
+    <p class="text-gray-400 mt-2 text-sm">
+      Campuses & student communities collaborating with MFUGH
+    </p>
+  </div>
+
+  <!-- Become Partner Button -->
+  <div class="text-center mt-8 mb-8">
+    <a href="https://forms.office.com/r/QvETgqe914" 
+       target="_blank"
+       class="inline-block px-6 py-3 rounded-xl border border-cyan-400/40 
+              text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">
+
+      Become a Partner 🤝
+
+    </a>
+  </div>
+
+  <!-- Partners Grid -->
+  <div id="college-partners-container"
+       class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 items-center">
+
+    <!-- Empty State (shown if nothing loads) -->
+    <p id="no-partners-msg"
+       class="hidden text-gray-400 col-span-full text-center italic">
+       We’re excited to onboard our first college & club partners soon 🚀
+    </p>
+
+  </div>
+
+</section>
+
+
 
     <!-- ========== TESTIMONIALS SECTION ========== -->
     <section id="testimonials" class="max-w-6xl mx-auto px-6 py-12 bg-[var(--card-bg)] rounded-2xl relative">
@@ -1229,8 +1269,6 @@ const viewMoreEventsBtn = document.getElementById("view-more-events");
    const pastBox = document.getElementById("past-events-container");
 function renderPastEvents(){
 
-  pastBox.innerHTML = "";
-
   const source = activeYear === "all"
     ? allPastEvents
     : filteredPastEvents;
@@ -1630,22 +1668,17 @@ Promise.all([
   fetch('data/stats.json').then(r=>r.json()),
   fetch('data/events.json').then(r=>r.json()),
   fetch('data/speakers.json').then(r=>r.json()),
-  fetch('data/sponsors.json').then(r=>r.json())
+  fetch('data/sponsors.json').then(r=>r.json()),
+  fetch('data/college-partners.json').then(r=>r.json())
 ])
-.then(([stats, events, speakers, sponsors]) => {
+.then(([stats, events, speakers, sponsors, partners]) => {
 
   counters[0].dataset.target = stats.members;
-
-if(stats.membersPlus){
-  counters[0].setAttribute("data-plus", "+");
-}
-
   counters[1].dataset.target = events.length;
   counters[2].dataset.target = speakers.length;
-  counters[3].dataset.target = sponsors.length;
+  counters[3].dataset.target = sponsors.length + partners.length;
 
   startCounters();
-
 });
 
 
@@ -2194,6 +2227,49 @@ document.getElementById("calNext").onclick = ()=>{
   if(calMonth>11){ calMonth=0; calYear++; }
   renderAppleCalendar();
 };
+
+fetch('data/college-partners.json')
+  .then(res => res.json())
+  .then(partners => {
+
+    const box = document.getElementById("college-partners-container");
+    const emptyMsg = document.getElementById("no-partners-msg");
+
+    if(!box) return;
+
+    // If no partners
+    if(!partners.length){
+      emptyMsg.classList.remove("hidden");
+      return;
+    }
+
+    emptyMsg.classList.add("hidden");
+
+    box.innerHTML = "";   // clear before append
+
+    partners.forEach(p => {
+
+      const a = document.createElement("a");
+      a.href = p.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.className = "flex items-center justify-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition";
+
+      const img = document.createElement("img");
+      img.src = p.image;
+      img.alt = p.name;
+      img.className = "h-16 object-contain";
+      img.loading = "lazy";
+
+      a.appendChild(img);
+      box.appendChild(a);
+
+    });
+
+  })
+  .catch(()=>{
+    document.getElementById("no-partners-msg").classList.remove("hidden");
+  });
 
 </script>
 

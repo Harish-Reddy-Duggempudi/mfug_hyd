@@ -355,16 +355,37 @@ imageFile.addEventListener("change", ()=>{
 /* MAIN HANDLER */
 async function handleImage(file){
 
-  // SHOW SIZE ONLY (NO LIMIT)
+  // SHOW SIZE + DIMENSIONS
   const sizeKB = (file.size / 1024).toFixed(1);
   const sizeMB = (file.size / (1024*1024)).toFixed(2);
 
-  imageSizeText.textContent = 
-    file.size > 1024*1024 
-    ? `Image Size: ${sizeMB} MB`
-    : `Image Size: ${sizeKB} KB`;
+  const tempImg = new Image();
+  tempImg.onload = () => {
 
-  imageSizeText.classList.remove("hidden");
+    const w = tempImg.width;
+    const h = tempImg.height;
+
+    imageSizeText.classList.remove("hidden");
+
+    imageSizeText.innerHTML = `
+      📐 ${w} × ${h}px | 
+      📦 ${file.size > 1024*1024 ? sizeMB + " MB" : sizeKB + " KB"}
+    `;
+
+    // 🎯 Recommended check (1200x600 ideal)
+    if(w >= 1000 && w <= 1400 && h >= 500 && h <= 700 && file.size < 600*1024){
+      imageSizeText.classList.remove("text-red-500");
+      imageSizeText.classList.add("text-green-600");
+      imageSizeText.innerHTML += " ✅ Perfect size";
+    } else {
+      imageSizeText.classList.remove("text-green-600");
+      imageSizeText.classList.add("text-red-500");
+      imageSizeText.innerHTML += " ⚠ Optimize recommended (ideal: 1200×600)";
+    }
+  };
+
+  tempImg.src = URL.createObjectURL(file);
+
 
   // PREVIEW SAME AS EVENT CARD
   preview.src = URL.createObjectURL(file);
