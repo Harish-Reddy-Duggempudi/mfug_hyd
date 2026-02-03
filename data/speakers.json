@@ -16,12 +16,12 @@
     "name": "Purushotham Chanda (PC)",
     "role": "Sr Staff Data Architect",
     "company": "Warner Bros. Discovery",
-    "image": "images/speakers/Purushotham Chanda (PC).jpeg",
-    "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
-    "event": "Fabrix Inside",
     "type": [
-      "speaker"
+      "speaker",
+      "mentor"
     ],
+    "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
+    "image": "images/speakers/Purushotham Chanda (PC).jpeg",
     "featured": true
   },
   {
