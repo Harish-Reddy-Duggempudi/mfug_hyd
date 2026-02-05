@@ -155,30 +155,5 @@ Save Partner
 </main>
 
 <script type="module" src="admin-assets/partners.js"></script>
-
-<script>
-const dz = document.getElementById("dropZone");
-const file = document.getElementById("imageFile");
-
-dz.addEventListener("click",()=>file.click());
-
-dz.addEventListener("dragover",e=>{
- e.preventDefault();
- dz.classList.add("bg-gray-100");
-});
-
-dz.addEventListener("dragleave",()=>dz.classList.remove("bg-gray-100"));
-
-dz.addEventListener("drop",e=>{
- e.preventDefault();
- dz.classList.remove("bg-gray-100");
-
- if(e.dataTransfer.files.length){
-   file.files = e.dataTransfer.files;
-   file.dispatchEvent(new Event("change"));
- }
-});
-</script>
-
 </body>
 </html>

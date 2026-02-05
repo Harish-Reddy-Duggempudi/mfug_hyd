@@ -5,17 +5,11 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
-
-// 🔐 FIREBASE AUTH PROTECTION
-
+// 🔐 FIREBASE AUTH
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { 
-  getAuth, 
-  onAuthStateChanged 
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-
-// ✅ SAME CONFIG YOU USED IN firebase.js
+// 🔥 Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
   authDomain: "mfugh-admin.firebaseapp.com",
@@ -25,21 +19,23 @@ const firebaseConfig = {
   appId: "1:152654681292:web:45fb55896c70a2d8931e69"
 };
 
-
-// 🔥 Init Firebase
+// Init Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-
 // 🔒 Protect page
 onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.href = "login.html";
-  }
+  if (!user) window.location.href = "login.html";
 });
+
+// ================= ELEMENTS =================
 
 const form = document.getElementById("partnerForm");
 const table = document.getElementById("partnerTable");
+
+const nameInput = document.getElementById("name");
+const linkInput = document.getElementById("link");
+
 const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
 const preview = document.getElementById("preview");
@@ -50,7 +46,7 @@ let editIndex = null;
 
 const JSON_FILE = "data/college-partners.json";
 
-/* ================= GitHub Helper ================= */
+// ================= GitHub API =================
 
 async function github(url, method="GET", body=null){
   return fetch(url,{
@@ -63,9 +59,9 @@ async function github(url, method="GET", body=null){
   }).then(r=>r.json());
 }
 
-/* ================= Resize Image ================= */
+// ================= Resize Image =================
 
-function resizeImage(file, width=300, height=150){
+function resizeImage(file, w=300, h=150){
   return new Promise(resolve=>{
     const img = new Image();
     const reader = new FileReader();
@@ -74,12 +70,10 @@ function resizeImage(file, width=300, height=150){
 
     img.onload = ()=>{
       const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext("2d");
-      ctx.drawImage(img,0,0,width,height);
-
+      ctx.drawImage(img,0,0,w,h);
       resolve(canvas.toDataURL("image/png"));
     };
 
@@ -87,24 +81,22 @@ function resizeImage(file, width=300, height=150){
   });
 }
 
-/* ================= Upload Image ================= */
+// ================= Upload Image =================
 
 async function uploadImage(base64, path){
-
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
 
   await github(url,"PUT",{
-    message:"Upload partner logo",
+    message:"Upload college partner logo",
     content: base64.split(",")[1],
     branch: BRANCH
   });
 }
 
-/* ================= Load JSON ================= */
+// ================= Load JSON =================
 
 async function loadJSON(){
-
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}?ref=${BRANCH}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}?ref=${BRANCH}`;
   const data = await github(url);
 
   partners = JSON.parse(atob(data.content));
@@ -113,15 +105,14 @@ async function loadJSON(){
   renderTable();
 }
 
-/* ================= Save JSON ================= */
+// ================= Save JSON =================
 
 async function saveJSON(){
-
-  const url=`https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}`;
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}`;
 
   await github(url,"PUT",{
     message:"Update college partners",
-    content:btoa(JSON.stringify(partners,null,2)),
+    content: btoa(JSON.stringify(partners,null,2)),
     sha: window.jsonSha,
     branch: BRANCH
   });
@@ -129,36 +120,40 @@ async function saveJSON(){
   loadJSON();
 }
 
-/* ================= Render ================= */
+// ================= Render Table =================
 
 function renderTable(){
 
   table.innerHTML="";
 
   if(!partners.length){
-    table.innerHTML=`
+    table.innerHTML = `
       <tr>
         <td colspan="4" class="py-6 text-center text-gray-400">
           No partners added yet
         </td>
-      </tr>
-    `;
+      </tr>`;
     return;
   }
 
   partners.forEach((p,i)=>{
 
-    table.innerHTML+=`
+    const imgUrl = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${p.image}`;
+
+    table.innerHTML += `
       <tr>
         <td class="p-3">
-          <img src="/${p.image}" class="h-12 object-contain">
+          <img src="${imgUrl}" class="h-12 object-contain">
         </td>
+
         <td>${p.name}</td>
+
         <td>
           <a href="${p.link}" target="_blank" class="text-blue-600 underline">
             ${p.link}
           </a>
         </td>
+
         <td class="text-right space-x-2 p-3">
           <button onclick="editPartner(${i})" class="text-indigo-600">Edit</button>
           <button onclick="deletePartner(${i})" class="text-red-600">Delete</button>
@@ -168,27 +163,29 @@ function renderTable(){
   });
 }
 
-/* ================= Edit ================= */
+// ================= Edit =================
 
-window.editPartner = i =>{
+window.editPartner = i => {
 
   const p = partners[i];
 
-  name.value = p.name;
-  link.value = p.link;
+  nameInput.value = p.name;
+  linkInput.value = p.link;
   imagePath.value = p.image;
 
-  preview.src = "/" + p.image;
+  const imgUrl = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${p.image}`;
+
+  preview.src = imgUrl;
   preview.classList.remove("hidden");
 
   editIndex = i;
 };
 
-/* ================= Delete Partner + Image ================= */
+// ================= Delete =================
 
-window.deletePartner = async i =>{
+window.deletePartner = async i => {
 
-  if(!confirm("Delete partner and logo?")) return;
+  if(!confirm("Delete partner & logo?")) return;
 
   const imgPath = partners[i].image;
 
@@ -196,71 +193,71 @@ window.deletePartner = async i =>{
   const imgData = await github(imgURL);
 
   await github(imgURL,"DELETE",{
-    message:"Delete partner image",
+    message:"Delete partner logo",
     sha: imgData.sha,
     branch: BRANCH
   });
 
   partners.splice(i,1);
-
   await saveJSON();
 };
 
-/* ================= Upload Handler ================= */
+// ================= Upload Handler =================
 
 async function handleUpload(file){
 
+  // ⚡ Instant preview
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+
+  // Resize for GitHub
   const resized = await resizeImage(file);
 
   const path = `images/partners/${Date.now()}-${file.name.replace(/\s+/g,"-")}`;
-
   imagePath.value = path;
-  preview.src = resized;
-  preview.classList.remove("hidden");
 
   await uploadImage(resized, path);
 }
 
-/* ================= Drag & Drop ================= */
+// ================= Drag & Drop =================
 
-dropZone.addEventListener("click",()=>imageFile.click());
+dropZone.onclick = ()=> imageFile.click();
 
-dropZone.addEventListener("dragover",e=>{
+dropZone.ondragover = e =>{
   e.preventDefault();
   dropZone.classList.add("bg-gray-100");
-});
+};
 
-dropZone.addEventListener("dragleave",()=>{
+dropZone.ondragleave = ()=>{
   dropZone.classList.remove("bg-gray-100");
-});
+};
 
-dropZone.addEventListener("drop",e=>{
+dropZone.ondrop = e =>{
   e.preventDefault();
   dropZone.classList.remove("bg-gray-100");
 
   if(e.dataTransfer.files.length){
     handleUpload(e.dataTransfer.files[0]);
   }
-});
+};
 
-imageFile.addEventListener("change",()=>{
+imageFile.onchange = ()=>{
   if(imageFile.files.length){
     handleUpload(imageFile.files[0]);
   }
-});
+};
 
-/* ================= Submit (WITH OLD IMAGE CLEANUP) ================= */
+// ================= Submit =================
 
 form.addEventListener("submit", async e=>{
   e.preventDefault();
 
   const obj = {
-    name: name.value,
-    link: link.value,
+    name: nameInput.value,
+    link: linkInput.value,
     image: imagePath.value
   };
 
-  // 🔥 Delete old logo if changed while editing
   if(editIndex !== null){
 
     const oldImage = partners[editIndex].image;
@@ -271,7 +268,7 @@ form.addEventListener("submit", async e=>{
       const imgData = await github(imgURL);
 
       await github(imgURL,"DELETE",{
-        message:"Delete old partner logo",
+        message:"Delete old logo",
         sha: imgData.sha,
         branch: BRANCH
       });
@@ -281,7 +278,6 @@ form.addEventListener("submit", async e=>{
     editIndex = null;
 
   } else {
-
     partners.push(obj);
   }
 
@@ -291,6 +287,6 @@ form.addEventListener("submit", async e=>{
   preview.classList.add("hidden");
 });
 
-/* ================= Init ================= */
+// ================= Init =================
 
 loadJSON();

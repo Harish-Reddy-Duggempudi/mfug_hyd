@@ -715,7 +715,7 @@
 
   <!-- Partners Grid -->
   <div id="college-partners-container"
-       class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 items-center">
+       class="mt-6 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-4 items-center">
 
     <!-- Empty State (shown if nothing loads) -->
     <p id="no-partners-msg"
@@ -2249,22 +2249,25 @@ fetch('data/college-partners.json')
 
     partners.forEach(p => {
 
-      const a = document.createElement("a");
-      a.href = p.link;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.className = "flex items-center justify-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition";
+  const a = document.createElement("a");
+  a.href = p.link;          // website opens on click
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.className = "flex items-center justify-center p-3 bg-white/5 rounded-lg transition hover:bg-white/10";
 
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.name;
-      img.className = "h-16 object-contain";
-      img.loading = "lazy";
 
-      a.appendChild(img);
-      box.appendChild(a);
+  const img = document.createElement("img");
+img.src = p.image;
+img.alt = p.name;
+img.className = "h-16 object-contain";   // 👈 EXACT same as sponsors
+img.loading = "lazy";
 
-    });
+
+  a.appendChild(img);
+  box.appendChild(a);
+
+});
+
 
   })
   .catch(()=>{
