@@ -1269,6 +1269,8 @@ const viewMoreEventsBtn = document.getElementById("view-more-events");
    const pastBox = document.getElementById("past-events-container");
 function renderPastEvents(){
 
+  pastBox.innerHTML = "";   // 🔥 CLEAR OLD EVENTS FIRST
+
   const source = activeYear === "all"
     ? allPastEvents
     : filteredPastEvents;
@@ -1283,6 +1285,7 @@ function renderPastEvents(){
     viewMoreEventsBtn.classList.add("hidden");
   }
 }
+
  
 fetch('data/events.json')
   .then(res => res.json())
@@ -1454,12 +1457,13 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.remove('bg-white/5','text-gray-200');
 
     if(year === "all"){
-      filteredPastEvents = [];
-    } else {
-      filteredPastEvents = allPastEvents.filter(card => card.dataset.year === year);
-    }
+  filteredPastEvents = [];
+} else {
+  filteredPastEvents = allPastEvents.filter(card => card.dataset.year === year);
+}
 
-    renderPastEvents();
+pastBox.innerHTML = "";   // small safety clear
+renderPastEvents();
 
   });
 
