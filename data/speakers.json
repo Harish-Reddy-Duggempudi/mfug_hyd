@@ -155,5 +155,17 @@
       "speaker"
     ],
     "featured": true
+  },
+  {
+    "name": "Monica Annapurna Nutulapati",
+    "role": "Senior Consultant",
+    "company": "Microsoft",
+    "image": "images/speakers/monica.jpeg",
+    "linkedin": "https://www.linkedin.com/in/monica-annapurna-nutulapati-b3493597/",
+    "event": "",
+    "type": [
+      "speaker"
+    ],
+    "featured": false
   }
 ]
