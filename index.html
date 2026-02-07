@@ -1192,12 +1192,11 @@ contactForm.addEventListener('submit', function(e){
         </div>
     </div>
 
-    <div class="mt-4 text-center text-xs text-gray-500">
-        © <span id="year"></span> MFUGH — Managed by
-        <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline">
-            Student Nexus 🚀
-        </a>
-        | Developed by
+    <div class="mt-4 text-center text-xs text-gray-500" id="adminTrigger">
+    © <span id="year"></span> MFUGH — Managed by
+    <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" class="underline">
+        Student Nexus 🚀
+    </a> | Developed by
         <a href="https://www.linkedin.com/in/harish-reddy-duggempudi" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline">
             Harish Reddy Duggempudi 🧑‍💻
         </a>
@@ -2274,6 +2273,33 @@ img.loading = "lazy";
   .catch(()=>{
     document.getElementById("no-partners-msg").classList.remove("hidden");
   });
+
+let clickCount = 0;
+let clickTimer = null;
+
+const adminTrigger = document.getElementById("adminTrigger");
+
+adminTrigger.addEventListener("click", () => {
+
+  clickCount++;
+
+  // reset timer every click
+  clearTimeout(clickTimer);
+
+  clickTimer = setTimeout(() => {
+    clickCount = 0;   // if gap vachina reset
+  }, 1500); // 1.5 seconds lo continuous clicks undali
+
+  if(clickCount === 5){
+    clickCount = 0;
+
+    // 👉 Admin panel open
+    window.open("/admin/login.html", "_blank");  
+    // or
+    // window.open("/admin/login.html","_blank");
+  }
+
+});
 
 </script>
 
