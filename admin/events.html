@@ -8,259 +8,176 @@
 <script src="https://cdn.tailwindcss.com"></script>
 
 <style>
-body{
-  background:#f3f6fb;
-}
-.sidebar{
-  background:linear-gradient(180deg,#1e3a8a,#2563eb);
-}
+body{ background:#f3f6fb; }
+.sidebar{ background:linear-gradient(180deg,#1e3a8a,#2563eb); }
 .card{
   background:#ffffff;
   border-radius:14px;
   box-shadow:0 10px 25px rgba(0,0,0,.06);
 }
 .nav-item{
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  padding:.6rem .8rem;
-  border-radius:.6rem;
-  transition:.2s;
+  display:flex; align-items:center; gap:.6rem;
+  padding:.6rem .8rem; border-radius:.6rem; transition:.2s;
 }
-.nav-item:hover{
-  background:rgba(255,255,255,.2);
-}
-.nav-active{
-  background:rgba(255,255,255,.25);
-}
-input,select{
-  outline:none;
-}
+.nav-item:hover{ background:rgba(255,255,255,.2); }
+.nav-active{ background:rgba(255,255,255,.25); }
+input,select{ outline:none; }
 
-/* TOAST AREA */
+/* TOAST */
 #toastBox{
-  position:fixed;
-  top:20px;
-  right:20px;
-  z-index:9999;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  position:fixed; top:20px; right:20px;
+  display:flex; flex-direction:column; gap:10px; z-index:9999;
 }
 .toast{
-  background:#1f2933;
-  color:#fff;
-  padding:14px 18px;
-  border-radius:10px;
-  font-size:.85rem;
-  min-width:260px;
+  padding:14px 18px; border-radius:10px;
+  color:#fff; font-size:.85rem; min-width:260px;
   box-shadow:0 8px 20px rgba(0,0,0,.25);
-  animation:slideIn .3s ease;
 }
 .toast.success{background:#16a34a;}
 .toast.update{background:#2563eb;}
 .toast.delete{background:#dc2626;}
 .toast.loading{background:#f59e0b;color:#000;}
-
-@keyframes slideIn{
-  from{transform:translateX(120%);opacity:0;}
-  to{transform:translateX(0);opacity:1;}
-}
 </style>
 </head>
 
 <body class="min-h-screen flex">
 
 <!-- SIDEBAR -->
-<aside class="sidebar w-64 text-white p-6 fixed top-0 left-0 h-screen overflow-y-auto">
-
-<h2 class="text-2xl font-bold mb-6 tracking-wide">
-MFUGH Admin
-</h2>
-
-<nav class="space-y-2 text-sm font-medium">
-
-<a href="dashboard.html" class="nav-item">📊 Dashboard</a>
-<a href="events.html" class="nav-item nav-active">📅 Events</a>
-<a href="gallery.html" class="nav-item">🖼 Gallery</a>
-<a href="speakers.html" class="nav-item">🎤 Speakers</a>
-<a href="team.html" class="nav-item">👥 Team</a>
-<a href="blogs.html" class="nav-item">✍ Blogs</a>
-<a href="sponsors.html" class="nav-item">💼 Sponsors</a>
-<a href="partners.html" class="nav-item">🤝 College Partners</a>
-<a href="testimonials.html" class="nav-item">💬 Testimonials</a>
-<a href="stats.html" class="nav-item">📈 Stats</a>
-
-</nav>
-
+<aside class="sidebar w-64 text-white p-6 fixed top-0 left-0 h-screen">
+  <h2 class="text-2xl font-bold mb-6">MFUGH Admin</h2>
+  <nav class="space-y-2 text-sm font-medium">
+    <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+    <a href="events.html" class="nav-item nav-active">📅 Events</a>
+    <a href="gallery.html" class="nav-item">🖼 Gallery</a>
+    <a href="speakers.html" class="nav-item">🎤 Speakers</a>
+    <a href="team.html" class="nav-item">👥 Team</a>
+    <a href="blogs.html" class="nav-item">✍ Blogs</a>
+    <a href="sponsors.html" class="nav-item">💼 Sponsors</a>
+    <a href="partners.html" class="nav-item">🤝 College Partners</a>
+    <a href="testimonials.html" class="nav-item">💬 Testimonials</a>
+    <a href="stats.html" class="nav-item">📈 Stats</a>
+  </nav>
 </aside>
 
 <!-- MAIN -->
 <main class="flex-1 ml-64 h-screen overflow-y-auto">
 
-<header class="bg-white shadow px-8 py-4 flex justify-between items-center 
-sticky top-0 z-40">
-
-
-<h1 class="text-xl font-semibold text-gray-700">
-Events Manager
-</h1>
-
-<div class="text-sm text-gray-500">
-MFUGH Admin Panel
-</div>
-
+<header class="bg-white shadow px-8 py-4 sticky top-0 z-40">
+  <h1 class="text-xl font-semibold text-gray-700">Events Manager</h1>
+  <div class="text-sm text-gray-500">MFUGH Admin Panel</div>
 </header>
 
 <div class="p-8 space-y-10">
 
 <!-- EVENT FORM -->
 <section class="card p-6">
-
-<h2 class="text-lg font-semibold mb-6">
-➕ Add / Edit Event
-</h2>
+<h2 class="text-lg font-semibold mb-6">➕ Add / Edit Event</h2>
 
 <form id="eventForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
 <input id="title" placeholder="Event Title *" required class="border p-3 rounded">
 
-<input 
-  id="date" 
-  type="date" 
-  required
-  onclick="this.showPicker()"
-  onkeydown="return false"
-  class="border p-3 rounded cursor-pointer">
+<!-- START DATE -->
+<div>
+  <label class="block text-xs text-gray-500 mb-1">
+    Start Date *
+  </label>
+  <input 
+    id="date"
+    type="date"
+    required
+    onclick="this.showPicker()"
+    onkeydown="return false"
+    class="border p-3 rounded cursor-pointer w-full">
+</div>
+
+<!-- END DATE -->
+<div>
+  <label class="block text-xs text-gray-500 mb-1">
+    End Date (optional)
+  </label>
+  <input 
+    id="endDate"
+    type="date"
+    onclick="this.showPicker()"
+    onkeydown="return false"
+    class="border p-3 rounded cursor-pointer w-full">
+</div>
+
 
 <input id="location" placeholder="Location (leave empty = TBA)" class="border p-3 rounded">
 
 <select id="type" class="border p-3 rounded" required>
-<option value="">Select Event Type *</option>
-<option>Workshop</option>
-<option>Meetup</option>
-<option>Hands-on</option>
-<option>Webinar</option>
-<option>Hackathon</option>
+  <option value="">Select Event Type *</option>
+  <option>Workshop</option>
+  <option>Meetup</option>
+  <option>Hands-on</option>
+  <option>Webinar</option>
+  <option>Hackathon</option>
 </select>
 
 <input id="register" placeholder="Registration Link" class="border p-3 rounded">
 <input id="knowMore" placeholder="Know More Link" class="border p-3 rounded">
-<input id="photos" placeholder="Photos Gallery Link (optional)" class="border p-3 rounded">
-<input id="recording" placeholder="Recording Video Link (optional)" class="border p-3 rounded">
+<input id="photos" placeholder="Photos Gallery Link" class="border p-3 rounded">
+<input id="recording" placeholder="Recording Video Link" class="border p-3 rounded">
+
 <div class="md:col-span-2">
+  <label class="block mb-2 text-gray-600 font-medium">Upload Event Image</label>
 
-<label class="block mb-2 text-gray-600 font-medium">
-Upload Event Image
-</label>
+  <div id="dropZone"
+    class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer">
+    <p class="text-gray-500 text-sm">Drag & drop image here</p>
+    <p class="text-xs text-gray-400 mt-1">or click to upload</p>
+    <input type="file" id="imageFile" accept="image/*" hidden>
+  </div>
 
-<div id="dropZone" 
-class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-gray-50 transition">
+  <input id="imagePath" readonly
+    class="mt-2 border p-3 rounded w-full text-gray-400"
+    placeholder="Auto image path">
 
-  <p class="text-gray-500 text-sm">
-    Drag & drop image here
-  </p>
-
-  <p class="text-xs text-gray-400 mt-1">
-    or click to upload
-  </p>
-
-  <input type="file" id="imageFile" accept="image/*" hidden>
-
+  <img id="preview" class="hidden mt-4 w-full h-44 object-cover rounded-md">
 </div>
-
-<p id="imageSize" class="text-xs text-gray-500 mt-2 hidden"></p>
-
-<input id="imagePath" 
-readonly 
-class="mt-2 border p-3 rounded w-full text-gray-400" 
-placeholder="Auto image path">
-
-<!-- EVENT CARD SIZE PREVIEW -->
-<img id="preview" 
-class="hidden mt-4 w-full h-44 object-cover rounded-md">
-
-</div>
-
 
 <div class="md:col-span-2 flex gap-4 pt-4">
+  <button type="button" id="saveDraft"
+    class="flex-1 bg-gray-500 text-white py-3 rounded">
+    Save Draft
+  </button>
 
-<button type="button" id="saveDraft"
-class="flex-1 bg-gray-500 text-white py-3 rounded hover:opacity-80 transition">
-Save Draft
-</button>
-
-<button type="button" id="publishEvent"
-class="flex-1 bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition">
-Publish Event
-</button>
-
+  <button type="button" id="publishEvent"
+    class="flex-1 bg-blue-600 text-white py-3 rounded">
+    Publish Event
+  </button>
 </div>
 
 </form>
-
 </section>
 
 <!-- EVENTS TABLE -->
 <section class="card p-6">
+<h2 class="text-lg font-semibold mb-4">📋 Event List</h2>
 
-<h2 class="text-lg font-semibold mb-4">
-📋 Event List
-</h2>
-
-<div class="overflow-x-auto">
-
-<table class="w-full text-sm border-collapse">
-
-<thead class="bg-gray-100 text-gray-600">
+<table class="w-full text-sm">
+<thead class="bg-gray-100">
 <tr>
-<th class="text-left p-3">Image</th>
-<th>Title</th>
-<th>Date</th>
-<th>Type</th>
-<th>Status</th>
-<th class="text-right p-3">Actions</th>
-
+  <th class="p-3 text-left">Image</th>
+  <th>Title</th>
+  <th>Date</th>
+  <th>Type</th>
+  <th>Status</th>
+  <th class="p-3 text-right">Actions</th>
 </tr>
 </thead>
-
-<tbody id="eventTable" class="divide-y"></tbody>
-
+<tbody id="eventTable"></tbody>
 </table>
-
-</div>
 
 </section>
 
 </div>
-
 </main>
-<!-- TOAST CONTAINER -->
-<div id="toastBox" class="fixed top-5 right-5 space-y-3 z-50"></div>
 
-<style>
-.toast{
-  padding:12px 18px;
-  border-radius:10px;
-  color:white;
-  font-size:14px;
-  font-weight:500;
-  box-shadow:0 10px 20px rgba(0,0,0,.15);
-  animation: slideIn .4s ease;
-}
-
-.toast.success{ background:#22c55e; }
-.toast.update{ background:#3b82f6; }
-.toast.delete{ background:#ef4444; }
-.toast.loading{ background:#6366f1; }
-
-@keyframes slideIn{
-  from{transform:translateX(120%);opacity:0}
-  to{transform:translateX(0);opacity:1}
-}
-</style>
+<div id="toastBox"></div>
 
 <script type="module" src="admin-assets/events.js"></script>
-
 </body>
 </html>

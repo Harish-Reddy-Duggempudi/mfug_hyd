@@ -5,17 +5,11 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
-
-// 🔐 FIREBASE AUTH PROTECTION
+/* 🔐 FIREBASE AUTH */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { 
-  getAuth, 
-  onAuthStateChanged 
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-
-// ✅ SAME CONFIG YOU USED IN firebase.js
 const firebaseConfig = {
   apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
   authDomain: "mfugh-admin.firebaseapp.com",
@@ -25,18 +19,14 @@ const firebaseConfig = {
   appId: "1:152654681292:web:45fb55896c70a2d8931e69"
 };
 
-
-// 🔥 Init Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-
-// 🔒 Protect page
 onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.href = "login.html";
-  }
+  if (!user) window.location.href = "login.html";
 });
+
+/* ================= ELEMENTS ================= */
 
 const form = document.getElementById("eventForm");
 const table = document.getElementById("eventTable");
@@ -50,6 +40,7 @@ const publishBtn = document.getElementById("publishEvent");
 
 const title = document.getElementById("title");
 const date = document.getElementById("date");
+const endDate = document.getElementById("endDate");   // ✅ NEW
 const location = document.getElementById("location");
 const type = document.getElementById("type");
 const register = document.getElementById("register");
@@ -62,7 +53,7 @@ let editIndex = null;
 
 const EVENTS_FILE = "data/events.json";
 
-/* ================= GitHub Helper ================= */
+/* ================= GITHUB HELPER ================= */
 
 async function github(url, method="GET", body=null){
   const res = await fetch(url,{
@@ -87,7 +78,6 @@ function toBase64(file){
 /* ================= LOAD ================= */
 
 async function loadEvents(){
-
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}?ref=${BRANCH}`;
   const data = await github(url);
 
@@ -99,14 +89,12 @@ async function loadEvents(){
 
   events = JSON.parse(atob(data.content));
   window.eventsSha = data.sha;
-
   render();
 }
 
 /* ================= SAVE ================= */
 
 async function saveEvents(){
-
   const content = btoa(JSON.stringify(events,null,2));
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}`;
@@ -124,7 +112,6 @@ async function saveEvents(){
 /* ================= IMAGE UPLOAD ================= */
 
 imageFile.addEventListener("change", async ()=>{
-
   const file = imageFile.files[0];
   if(!file) return;
 
@@ -149,19 +136,25 @@ imageFile.addEventListener("change", async ()=>{
 
 function buildEvent(status){
 
-  const d = new Date(date.value);
+  const start = new Date(date.value);
+  const end = endDate.value ? new Date(endDate.value) : null;
+
+  const displayDate = end
+    ? `${start.toDateString()} – ${end.toDateString()}`
+    : start.toDateString();
 
   return {
     title: title.value.trim(),
     date: date.value,
-    displayDate: d.toDateString(),
+    endDate: endDate.value || null,   // ✅ NEW
+    displayDate,
     location: location.value.trim() || "TBA",
     type: type.value,
     register: register.value,
     knowMore: knowMore.value,
     photos: photos.value,
     recording: recording.value,
-    year: d.getFullYear().toString(),
+    year: start.getFullYear().toString(),
     image: imagePath.value || "images/default-event.jpg",
     status
   };
@@ -172,8 +165,12 @@ function buildEvent(status){
 async function saveWithStatus(status){
 
   if(!title.value.trim()) return alert("Enter title");
-  if(!date.value) return alert("Select date");
+  if(!date.value) return alert("Select start date");
   if(!type.value) return alert("Select type");
+
+  if(endDate.value && endDate.value < date.value){
+    return alert("End date cannot be before start date");
+  }
 
   if(editIndex === null){
     events.unshift(buildEvent(status));
@@ -196,10 +193,9 @@ async function saveWithStatus(status){
 saveDraftBtn.onclick = ()=> saveWithStatus("draft");
 publishBtn.onclick = ()=> saveWithStatus("published");
 
-/* ================= TYPE COLOR ================= */
+/* ================= TYPE BADGE ================= */
 
 function getTypeBadge(type){
-
   const map = {
     "Workshop": "bg-blue-100 text-blue-600",
     "Meetup": "bg-green-100 text-green-600",
@@ -207,10 +203,7 @@ function getTypeBadge(type){
     "Webinar": "bg-yellow-100 text-yellow-700",
     "Hackathon": "bg-red-100 text-red-600"
   };
-
-  const cls = map[type] || "bg-gray-100 text-gray-600";
-
-  return `<span class="px-2 py-1 text-xs rounded ${cls}">${type}</span>`;
+  return `<span class="px-2 py-1 text-xs rounded ${map[type]||"bg-gray-100"}">${type}</span>`;
 }
 
 /* ================= RENDER ================= */
@@ -225,58 +218,41 @@ function render(){
         <td colspan="6" class="py-6 text-gray-400 text-center">
           No events added yet
         </td>
-      </tr>
-    `;
+      </tr>`;
     return;
   }
 
   events.forEach((e,i)=>{
 
-    const statusBadge = e.status === "published"
+    const statusBadge = e.status==="published"
       ? `<span class="px-2 py-1 text-xs rounded bg-green-100 text-green-600">Published</span>`
       : `<span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-600">Draft</span>`;
 
     table.innerHTML += `
-      <tr class="hover:bg-gray-50 transition">
-
+      <tr class="hover:bg-gray-50">
         <td class="p-3">
-          <img src="/${e.image}" class="w-20 h-12 rounded object-cover shadow">
+          <img src="/${e.image}" class="w-20 h-12 rounded object-cover">
         </td>
-
-        <td class="p-3 font-semibold text-gray-700">
-          ${e.title}
-        </td>
-
-        <td class="p-3 text-gray-600">
-          ${e.displayDate}
-        </td>
-
-        <td class="p-3">
-          ${getTypeBadge(e.type)}
-        </td>
-
-        <td class="p-3">
-          ${statusBadge}
-        </td>
-
+        <td class="p-3 font-semibold">${e.title}</td>
+        <td class="p-3 text-gray-600">${e.displayDate}</td>
+        <td class="p-3">${getTypeBadge(e.type)}</td>
+        <td class="p-3">${statusBadge}</td>
         <td class="p-3 text-right space-x-3">
-          <button onclick="editEvent(${i})" class="text-cyan-600 hover:underline">Edit</button>
-          <button onclick="deleteEvent(${i})" class="text-red-600 hover:underline">Delete</button>
+          <button onclick="editEvent(${i})" class="text-cyan-600">Edit</button>
+          <button onclick="deleteEvent(${i})" class="text-red-600">Delete</button>
         </td>
-
-      </tr>
-    `;
+      </tr>`;
   });
 }
 
 /* ================= ACTIONS ================= */
 
 window.editEvent = i=>{
-
   const e = events[i];
 
   title.value = e.title;
   date.value = e.date;
+  endDate.value = e.endDate || "";   // ✅ NEW
   location.value = e.location;
   type.value = e.type;
   register.value = e.register || "";
@@ -288,7 +264,7 @@ window.editEvent = i=>{
   preview.src = "/"+e.image;
   preview.classList.remove("hidden");
 
-  editIndex=i;
+  editIndex = i;
 };
 
 window.deleteEvent = async i=>{

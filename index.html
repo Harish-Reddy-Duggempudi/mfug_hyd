@@ -1309,8 +1309,11 @@ fetch('data/events.json')
   "bg-cyan-400/20 text-cyan-300 border-cyan-400/30";
 
 
-      const eventDate = new Date(e.date);
-      const isUpcoming = eventDate >= today;
+      const startDate = new Date(e.date);
+const endDate = e.endDate ? new Date(e.endDate) : startDate;
+
+const isUpcoming = endDate >= today;
+
 
       const card = document.createElement("article");
 card.className = "bg-[var(--card-bg)] rounded-2xl p-3";
@@ -1359,12 +1362,21 @@ card.innerHTML = `
   <span class="inline-block mt-3 mb-1 px-2 py-0.5 text-[11px] rounded-full border ${typeClass}">
     ${e.type}
   </span>
+${e.endDate && e.endDate !== e.date ? `
+  <span class="ml-2 px-2 py-0.5 text-[10px] rounded-full 
+               bg-white/10 text-gray-300 border border-white/20">
+    ${Math.round(
+      (new Date(e.endDate) - new Date(e.date)) / (1000*60*60*24) + 1
+    )} Days
+  </span>
+` : ""}
 
   <h4 class="mt-1 font-semibold text-white">${e.title}</h4>
 
   <p class="text-xs text-gray-400 mt-1">
-    ${e.displayDate} • ${e.location}
-  </p>
+  ${formatEventDate(e)} • ${e.location}
+</p>
+
 
   ${actions}
 `;
@@ -1374,7 +1386,8 @@ card.innerHTML = `
 
       if (isUpcoming) {
         upcomingBox.appendChild(card);
-        startCountdown(`countdown-${i}`, eventDate);
+        startCountdown(`countdown-${i}`, startDate);
+
       } else {
   allPastEvents.push(card);
 }
@@ -1398,6 +1411,26 @@ viewMoreEventsBtn.addEventListener("click", ()=>{
   renderPastEvents();
 });
 
+function formatEventDate(e){
+
+  if(e.endDate && e.endDate !== e.date){
+
+    const start = new Date(e.date);
+    const end = new Date(e.endDate);
+
+    const options = { day: "2-digit", month: "short" };
+
+    const startStr = start.toLocaleDateString("en-IN", options);
+    const endStr = end.toLocaleDateString("en-IN", options);
+    const year = start.getFullYear();
+
+    return `${startStr} – ${endStr}, ${year}`;
+  }
+
+  // Single-day event
+  const d = new Date(e.date);
+  return d.toDateString();
+}
 
 
     if (upcomingBox.children.length === 0) {
@@ -2181,7 +2214,18 @@ function renderAppleCalendar(){
 
     const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 
-    const dayEvents = calEvents.filter(e => e.date === dateStr);
+    const dayEvents = calEvents.filter(e => {
+
+  const start = new Date(e.date);
+  const end = e.endDate ? new Date(e.endDate) : start;
+  const current = new Date(dateStr);
+
+  start.setHours(0,0,0,0);
+  end.setHours(0,0,0,0);
+  current.setHours(0,0,0,0);
+
+  return current >= start && current <= end;
+});
 
     const dayDiv = document.createElement("div");
     dayDiv.className = "calendar-day";
