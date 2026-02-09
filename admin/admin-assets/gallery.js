@@ -5,17 +5,11 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
-
-// 🔐 FIREBASE AUTH PROTECTION
+/* 🔐 FIREBASE AUTH */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { 
-  getAuth, 
-  onAuthStateChanged 
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-
-// ✅ SAME CONFIG YOU USED IN firebase.js
 const firebaseConfig = {
   apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
   authDomain: "mfugh-admin.firebaseapp.com",
@@ -25,18 +19,14 @@ const firebaseConfig = {
   appId: "1:152654681292:web:45fb55896c70a2d8931e69"
 };
 
-
-// 🔥 Init Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-
-// 🔒 Protect page
 onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.href = "login.html";
-  }
+  if (!user) window.location.href = "login.html";
 });
+
+/* ================= ELEMENTS ================= */
 
 const form = document.getElementById("galleryForm");
 const table = document.getElementById("galleryTable");
@@ -49,11 +39,12 @@ const dropZone = document.getElementById("dropZone");
 let galleryData = [];
 let eventsData = [];
 let selectedFiles = [];
+let uploading = false;
 
 const GALLERY_FILE = "data/gallery.json";
 const EVENTS_FILE = "data/events.json";
 
-/* ================= GitHub Helper ================= */
+/* ================= GITHUB ================= */
 
 async function github(url, method="GET", body=null){
   const res = await fetch(url,{
@@ -75,16 +66,22 @@ function toBase64(file){
   });
 }
 
+function uid(){
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now()+"-"+Math.random().toString(36).slice(2);
+}
+
 /* ================= LOAD EVENTS ================= */
 
 async function loadEvents(){
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}?ref=${BRANCH}`;
   const data = await github(url);
-
   if(!data.content) return;
 
-  eventsData = JSON.parse(atob(data.content));
+  eventsData = JSON.parse(atob(data.content))
+    .filter(e=>e.status==="published");
 
   eventSelect.innerHTML = `<option value="">Select Event</option>`;
 
@@ -119,13 +116,11 @@ async function loadGallery(){
 
 async function saveGallery(){
 
-  const content = btoa(JSON.stringify(galleryData,null,2));
-
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${GALLERY_FILE}`;
 
   await github(url,"PUT",{
     message:"Update gallery",
-    content,
+    content: btoa(JSON.stringify(galleryData,null,2)),
     sha: window.gallerySha,
     branch: BRANCH
   });
@@ -135,33 +130,35 @@ async function saveGallery(){
 
 /* ================= DRAG & DROP ================= */
 
-dropZone.addEventListener("click", ()=> imageFile.click());
+dropZone.onclick = ()=> imageFile.click();
 
-dropZone.addEventListener("dragover", e=>{
+dropZone.ondragover = e=>{
   e.preventDefault();
   dropZone.classList.add("bg-gray-100");
-});
+};
 
-dropZone.addEventListener("dragleave", ()=>{
-  dropZone.classList.remove("bg-gray-100");
-});
+dropZone.ondragleave = ()=> dropZone.classList.remove("bg-gray-100");
 
-dropZone.addEventListener("drop", e=>{
+dropZone.ondrop = e=>{
   e.preventDefault();
   dropZone.classList.remove("bg-gray-100");
-
   if(e.dataTransfer.files.length){
     handlePreview(e.dataTransfer.files);
   }
-});
+};
 
-imageFile.addEventListener("change", ()=>{
+imageFile.onchange = ()=>{
   if(imageFile.files.length){
     handlePreview(imageFile.files);
   }
-});
+};
 
-/* ================= PREVIEW ONLY ================= */
+eventSelect.onchange = ()=>{
+  selectedFiles = [];
+  previewBox.innerHTML = "";
+};
+
+/* ================= PREVIEW ================= */
 
 function handlePreview(files){
 
@@ -174,35 +171,38 @@ function handlePreview(files){
   previewBox.innerHTML = "";
 
   for(const file of files){
-
     const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
+    img.src = url;
     img.className = "w-full h-28 object-cover rounded-lg shadow";
+
+    img.onload = ()=> URL.revokeObjectURL(url);
 
     previewBox.appendChild(img);
   }
 }
 
-/* ================= UPLOAD AFTER SUBMIT ================= */
+/* ================= SUBMIT ================= */
 
 form.addEventListener("submit", async e=>{
   e.preventDefault();
+  if(uploading) return;
 
   if(!selectedFiles.length){
     alert("Select images first");
     return;
   }
 
+  uploading = true;
+
   const ev = eventsData.find(x=>x.title===eventSelect.value);
 
   for(const file of selectedFiles){
 
-    const name = Date.now()+"-"+file.name.replace(/\s+/g,"-");
+    const name = uid()+"-"+file.name.replace(/\s+/g,"-");
     const path = `images/gallery/${name}`;
 
-    // Upload image
     const base64 = await toBase64(file);
-
     const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
 
     await github(url,"PUT",{
@@ -211,7 +211,6 @@ form.addEventListener("submit", async e=>{
       branch: BRANCH
     });
 
-    // Save JSON
     galleryData.unshift({
       image: path,
       event: eventSelect.value,
@@ -226,6 +225,7 @@ form.addEventListener("submit", async e=>{
   selectedFiles = [];
   previewBox.innerHTML = "";
   form.reset();
+  uploading = false;
 });
 
 /* ================= RENDER ================= */
@@ -246,61 +246,52 @@ function renderGallery(){
 
   galleryData.forEach((g,i)=>{
 
-    const row = document.createElement("tr");
-
-    row.innerHTML = `
-      <td>
-        <img src="/${g.image}" class="w-20 h-12 rounded object-cover">
-      </td>
-      <td>${g.event}</td>
-      <td>${g.type}</td>
-      <td>${g.year}</td>
-      <td>
-        <span onclick="toggleFeatured(${i})"
-          class="cursor-pointer text-xl ${g.featured ? "text-yellow-400":"text-gray-300"}">
-          ${g.featured ? "⭐":"☆"}
-        </span>
-      </td>
-      <td>
-        <button onclick="deleteImage(${i})" class="text-red-400">Delete</button>
-      </td>
+    table.innerHTML += `
+      <tr>
+        <td><img src="/${g.image}" class="w-20 h-12 rounded object-cover"></td>
+        <td>${g.event}</td>
+        <td>${g.type}</td>
+        <td>${g.year}</td>
+        <td>
+          <span onclick="toggleFeatured(${i})"
+            class="cursor-pointer text-xl ${g.featured?"text-yellow-400":"text-gray-300"}">
+            ${g.featured ? "⭐":"☆"}
+          </span>
+        </td>
+        <td>
+          <button onclick="deleteImage(${i})" class="text-red-500">Delete</button>
+        </td>
+      </tr>
     `;
-
-    table.appendChild(row);
   });
 }
 
-/* ================= FEATURE TOGGLE ================= */
+/* ================= ACTIONS ================= */
 
 window.toggleFeatured = async i=>{
   galleryData[i].featured = !galleryData[i].featured;
   await saveGallery();
 };
 
-/* ================= DELETE IMAGE + JSON ================= */
-
-window.deleteImage = async i => {
+window.deleteImage = async i=>{
 
   if(!confirm("Delete image permanently?")) return;
 
   const imgPath = galleryData[i].image;
 
   try{
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imgPath}`;
+    const data = await github(url);
 
-    const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imgPath}`;
-    const imgData = await github(imgURL);
-
-    if(imgData && imgData.sha){
-
-      await github(imgURL,"DELETE",{
+    if(data?.sha){
+      await github(url,"DELETE",{
         message:"Delete gallery image",
-        sha: imgData.sha,
-        branch: BRANCH
+        sha:data.sha,
+        branch:BRANCH
       });
     }
-
-  }catch(err){
-    console.warn("Image delete issue:", err);
+  }catch{
+    console.warn("Image already deleted");
   }
 
   galleryData.splice(i,1);

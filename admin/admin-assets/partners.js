@@ -5,11 +5,11 @@ import {
   GITHUB_TOKEN
 } from "../../config.js";
 
-// 🔐 FIREBASE AUTH
+/* 🔐 FIREBASE AUTH */
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// 🔥 Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyCM0zPMHk_0Zoe5lgsF0Qvblv6PYkv8Rp8",
   authDomain: "mfugh-admin.firebaseapp.com",
@@ -19,16 +19,14 @@ const firebaseConfig = {
   appId: "1:152654681292:web:45fb55896c70a2d8931e69"
 };
 
-// Init Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// 🔒 Protect page
 onAuthStateChanged(auth, user => {
   if (!user) window.location.href = "login.html";
 });
 
-// ================= ELEMENTS =================
+/* ================= ELEMENTS ================= */
 
 const form = document.getElementById("partnerForm");
 const table = document.getElementById("partnerTable");
@@ -43,23 +41,31 @@ const dropZone = document.getElementById("dropZone");
 
 let partners = [];
 let editIndex = null;
+let oldImagePath = null;
 
 const JSON_FILE = "data/college-partners.json";
 
-// ================= GitHub API =================
+/* ================= GITHUB ================= */
 
 async function github(url, method="GET", body=null){
-  return fetch(url,{
+  const res = await fetch(url,{
     method,
     headers:{
       Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
-  }).then(r=>r.json());
+  });
+  return res.json();
 }
 
-// ================= Resize Image =================
+function uid(){
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now()+"-"+Math.random().toString(36).slice(2);
+}
+
+/* ================= RESIZE IMAGE ================= */
 
 function resizeImage(file, w=300, h=150){
   return new Promise(resolve=>{
@@ -72,8 +78,7 @@ function resizeImage(file, w=300, h=150){
       const canvas = document.createElement("canvas");
       canvas.width = w;
       canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img,0,0,w,h);
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
       resolve(canvas.toDataURL("image/png"));
     };
 
@@ -81,7 +86,27 @@ function resizeImage(file, w=300, h=150){
   });
 }
 
-// ================= Upload Image =================
+/* ================= SAFE IMAGE DELETE ================= */
+
+async function safeDeleteImage(path){
+  if(!path) return;
+
+  try{
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+    const data = await github(url);
+    if(data?.sha){
+      await github(url,"DELETE",{
+        message:"Delete partner logo",
+        sha:data.sha,
+        branch:BRANCH
+      });
+    }
+  }catch{
+    console.warn("Image not found / already deleted");
+  }
+}
+
+/* ================= UPLOAD IMAGE ================= */
 
 async function uploadImage(base64, path){
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
@@ -93,19 +118,24 @@ async function uploadImage(base64, path){
   });
 }
 
-// ================= Load JSON =================
+/* ================= LOAD JSON ================= */
 
 async function loadJSON(){
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}?ref=${BRANCH}`;
   const data = await github(url);
 
+  if(!data.content){
+    partners=[];
+    renderTable();
+    return;
+  }
+
   partners = JSON.parse(atob(data.content));
   window.jsonSha = data.sha;
-
   renderTable();
 }
 
-// ================= Save JSON =================
+/* ================= SAVE JSON ================= */
 
 async function saveJSON(){
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${JSON_FILE}`;
@@ -120,7 +150,7 @@ async function saveJSON(){
   loadJSON();
 }
 
-// ================= Render Table =================
+/* ================= RENDER ================= */
 
 function renderTable(){
 
@@ -145,15 +175,12 @@ function renderTable(){
         <td class="p-3">
           <img src="${imgUrl}" class="h-12 object-contain">
         </td>
-
         <td>${p.name}</td>
-
         <td>
           <a href="${p.link}" target="_blank" class="text-blue-600 underline">
             ${p.link}
           </a>
         </td>
-
         <td class="text-right space-x-2 p-3">
           <button onclick="editPartner(${i})" class="text-indigo-600">Edit</button>
           <button onclick="deletePartner(${i})" class="text-red-600">Delete</button>
@@ -163,10 +190,9 @@ function renderTable(){
   });
 }
 
-// ================= Edit =================
+/* ================= EDIT ================= */
 
-window.editPartner = i => {
-
+window.editPartner = i =>{
   const p = partners[i];
 
   nameInput.value = p.name;
@@ -174,68 +200,60 @@ window.editPartner = i => {
   imagePath.value = p.image;
 
   const imgUrl = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${GITHUB_REPO}/${BRANCH}/${p.image}`;
-
   preview.src = imgUrl;
   preview.classList.remove("hidden");
 
   editIndex = i;
 };
 
-// ================= Delete =================
+/* ================= DELETE ================= */
 
-window.deletePartner = async i => {
+window.deletePartner = async i =>{
 
   if(!confirm("Delete partner & logo?")) return;
 
-  const imgPath = partners[i].image;
-
-  const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imgPath}`;
-  const imgData = await github(imgURL);
-
-  await github(imgURL,"DELETE",{
-    message:"Delete partner logo",
-    sha: imgData.sha,
-    branch: BRANCH
-  });
-
+  await safeDeleteImage(partners[i].image);
   partners.splice(i,1);
   await saveJSON();
 };
 
-// ================= Upload Handler =================
+/* ================= UPLOAD HANDLER ================= */
 
 async function handleUpload(file){
 
-  // ⚡ Instant preview
-  preview.src = URL.createObjectURL(file);
+  const objectUrl = URL.createObjectURL(file);
+  preview.src = objectUrl;
   preview.classList.remove("hidden");
+  preview.onload = ()=> URL.revokeObjectURL(objectUrl);
 
-  // Resize for GitHub
+  if(editIndex !== null) oldImagePath = imagePath.value;
+
   const resized = await resizeImage(file);
-
-  const path = `images/partners/${Date.now()}-${file.name.replace(/\s+/g,"-")}`;
+  const path = `images/partners/${uid()}-${file.name.replace(/\s+/g,"-")}`;
   imagePath.value = path;
 
   await uploadImage(resized, path);
+
+  if(oldImagePath){
+    await safeDeleteImage(oldImagePath);
+    oldImagePath = null;
+  }
 }
 
-// ================= Drag & Drop =================
+/* ================= DRAG & DROP ================= */
 
 dropZone.onclick = ()=> imageFile.click();
 
-dropZone.ondragover = e =>{
+dropZone.ondragover = e=>{
   e.preventDefault();
   dropZone.classList.add("bg-gray-100");
 };
 
-dropZone.ondragleave = ()=>{
-  dropZone.classList.remove("bg-gray-100");
-};
+dropZone.ondragleave = ()=> dropZone.classList.remove("bg-gray-100");
 
-dropZone.ondrop = e =>{
+dropZone.ondrop = e=>{
   e.preventDefault();
   dropZone.classList.remove("bg-gray-100");
-
   if(e.dataTransfer.files.length){
     handleUpload(e.dataTransfer.files[0]);
   }
@@ -247,46 +265,33 @@ imageFile.onchange = ()=>{
   }
 };
 
-// ================= Submit =================
+/* ================= SUBMIT ================= */
 
-form.addEventListener("submit", async e=>{
+form.onsubmit = async e=>{
   e.preventDefault();
 
+  if(!nameInput.value.trim()) return alert("Enter partner name");
+  if(!linkInput.value.trim()) return alert("Enter partner link");
+  if(!imagePath.value) return alert("Upload logo");
+
   const obj = {
-    name: nameInput.value,
-    link: linkInput.value,
+    name: nameInput.value.trim(),
+    link: linkInput.value.trim(),
     image: imagePath.value
   };
 
-  if(editIndex !== null){
+  editIndex === null
+    ? partners.push(obj)
+    : partners[editIndex] = obj;
 
-    const oldImage = partners[editIndex].image;
-
-    if(oldImage !== obj.image){
-
-      const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${oldImage}`;
-      const imgData = await github(imgURL);
-
-      await github(imgURL,"DELETE",{
-        message:"Delete old logo",
-        sha: imgData.sha,
-        branch: BRANCH
-      });
-    }
-
-    partners[editIndex] = obj;
-    editIndex = null;
-
-  } else {
-    partners.push(obj);
-  }
-
+  editIndex = null;
   await saveJSON();
 
   form.reset();
+  imagePath.value="";
   preview.classList.add("hidden");
-});
+};
 
-// ================= Init =================
+/* ================= INIT ================= */
 
 loadJSON();

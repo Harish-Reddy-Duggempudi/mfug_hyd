@@ -40,7 +40,7 @@ const publishBtn = document.getElementById("publishEvent");
 
 const title = document.getElementById("title");
 const date = document.getElementById("date");
-const endDate = document.getElementById("endDate");   // ✅ NEW
+const endDate = document.getElementById("endDate");
 const location = document.getElementById("location");
 const type = document.getElementById("type");
 const register = document.getElementById("register");
@@ -50,10 +50,12 @@ const recording = document.getElementById("recording");
 
 let events = [];
 let editIndex = null;
+let oldImagePath = null;
 
 const EVENTS_FILE = "data/events.json";
+const DEFAULT_IMAGE = "images/default-event.jpg";
 
-/* ================= GITHUB HELPER ================= */
+/* ================= GITHUB ================= */
 
 async function github(url, method="GET", body=null){
   const res = await fetch(url,{
@@ -69,10 +71,30 @@ async function github(url, method="GET", body=null){
 
 function toBase64(file){
   return new Promise(r=>{
-    const fr=new FileReader();
-    fr.onload=()=>r(fr.result);
+    const fr = new FileReader();
+    fr.onload = ()=>r(fr.result);
     fr.readAsDataURL(file);
   });
+}
+
+/* ================= SAFE IMAGE DELETE ================= */
+
+async function safeDeleteImage(path){
+  if(!path || path === DEFAULT_IMAGE) return;
+
+  try{
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+    const data = await github(url);
+    if(data?.sha){
+      await github(url,"DELETE",{
+        message:"Delete event image",
+        sha:data.sha,
+        branch:BRANCH
+      });
+    }
+  }catch{
+    console.warn("Image not found / already deleted");
+  }
 }
 
 /* ================= LOAD ================= */
@@ -95,18 +117,16 @@ async function loadEvents(){
 /* ================= SAVE ================= */
 
 async function saveEvents(){
-  const content = btoa(JSON.stringify(events,null,2));
-
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${EVENTS_FILE}`;
 
   await github(url,"PUT",{
     message:"Update events",
-    content,
-    sha:window.eventsSha,
-    branch:BRANCH
+    content: btoa(JSON.stringify(events,null,2)),
+    sha: window.eventsSha,
+    branch: BRANCH
   });
 
-  await loadEvents();
+  loadEvents();
 }
 
 /* ================= IMAGE UPLOAD ================= */
@@ -114,6 +134,8 @@ async function saveEvents(){
 imageFile.addEventListener("change", async ()=>{
   const file = imageFile.files[0];
   if(!file) return;
+
+  if(editIndex !== null) oldImagePath = imagePath.value;
 
   preview.src = URL.createObjectURL(file);
   preview.classList.remove("hidden");
@@ -124,38 +146,39 @@ imageFile.addEventListener("change", async ()=>{
   const base64 = await toBase64(file);
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${imagePath.value}`;
-
   await github(url,"PUT",{
     message:"Upload event image",
     content: base64.split(",")[1],
     branch: BRANCH
   });
+
+  if(oldImagePath){
+    await safeDeleteImage(oldImagePath);
+    oldImagePath = null;
+  }
 });
 
 /* ================= BUILD EVENT ================= */
 
 function buildEvent(status){
-
   const start = new Date(date.value);
   const end = endDate.value ? new Date(endDate.value) : null;
-
-  const displayDate = end
-    ? `${start.toDateString()} – ${end.toDateString()}`
-    : start.toDateString();
 
   return {
     title: title.value.trim(),
     date: date.value,
-    endDate: endDate.value || null,   // ✅ NEW
-    displayDate,
+    endDate: endDate.value || null,
+    displayDate: end
+      ? `${start.toDateString()} – ${end.toDateString()}`
+      : start.toDateString(),
     location: location.value.trim() || "TBA",
     type: type.value,
-    register: register.value,
-    knowMore: knowMore.value,
-    photos: photos.value,
-    recording: recording.value,
+    register: register.value || "",
+    knowMore: knowMore.value || "",
+    photos: photos.value || "",
+    recording: recording.value || "",
     year: start.getFullYear().toString(),
-    image: imagePath.value || "images/default-event.jpg",
+    image: imagePath.value || DEFAULT_IMAGE,
     status
   };
 }
@@ -166,7 +189,7 @@ async function saveWithStatus(status){
 
   if(!title.value.trim()) return alert("Enter title");
   if(!date.value) return alert("Select start date");
-  if(!type.value) return alert("Select type");
+  if(!type.value) return alert("Select event type");
 
   if(endDate.value && endDate.value < date.value){
     return alert("End date cannot be before start date");
@@ -186,22 +209,22 @@ async function saveWithStatus(status){
   await saveEvents();
 
   form.reset();
-  preview.classList.add("hidden");
   imagePath.value="";
+  preview.classList.add("hidden");
 }
 
 saveDraftBtn.onclick = ()=> saveWithStatus("draft");
 publishBtn.onclick = ()=> saveWithStatus("published");
 
-/* ================= TYPE BADGE ================= */
+/* ================= BADGE ================= */
 
 function getTypeBadge(type){
   const map = {
-    "Workshop": "bg-blue-100 text-blue-600",
-    "Meetup": "bg-green-100 text-green-600",
-    "Hands-on": "bg-purple-100 text-purple-600",
-    "Webinar": "bg-yellow-100 text-yellow-700",
-    "Hackathon": "bg-red-100 text-red-600"
+    "Workshop":"bg-blue-100 text-blue-600",
+    "Meetup":"bg-green-100 text-green-600",
+    "Hands-on":"bg-purple-100 text-purple-600",
+    "Webinar":"bg-yellow-100 text-yellow-700",
+    "Hackathon":"bg-red-100 text-red-600"
   };
   return `<span class="px-2 py-1 text-xs rounded ${map[type]||"bg-gray-100"}">${type}</span>`;
 }
@@ -209,7 +232,6 @@ function getTypeBadge(type){
 /* ================= RENDER ================= */
 
 function render(){
-
   table.innerHTML="";
 
   if(!events.length){
@@ -223,20 +245,19 @@ function render(){
   }
 
   events.forEach((e,i)=>{
-
-    const statusBadge = e.status==="published"
-      ? `<span class="px-2 py-1 text-xs rounded bg-green-100 text-green-600">Published</span>`
-      : `<span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-600">Draft</span>`;
-
     table.innerHTML += `
-      <tr class="hover:bg-gray-50">
-        <td class="p-3">
-          <img src="/${e.image}" class="w-20 h-12 rounded object-cover">
-        </td>
+      <tr>
+        <td class="p-3"><img src="/${e.image}" class="w-20 h-12 rounded object-cover"></td>
         <td class="p-3 font-semibold">${e.title}</td>
         <td class="p-3 text-gray-600">${e.displayDate}</td>
         <td class="p-3">${getTypeBadge(e.type)}</td>
-        <td class="p-3">${statusBadge}</td>
+        <td class="p-3">
+          <span class="px-2 py-1 text-xs rounded ${
+            e.status==="published"
+              ? "bg-green-100 text-green-600"
+              : "bg-yellow-100 text-yellow-600"
+          }">${e.status}</span>
+        </td>
         <td class="p-3 text-right space-x-3">
           <button onclick="editEvent(${i})" class="text-cyan-600">Edit</button>
           <button onclick="deleteEvent(${i})" class="text-red-600">Delete</button>
@@ -247,18 +268,18 @@ function render(){
 
 /* ================= ACTIONS ================= */
 
-window.editEvent = i=>{
+window.editEvent = i =>{
   const e = events[i];
 
   title.value = e.title;
   date.value = e.date;
-  endDate.value = e.endDate || "";   // ✅ NEW
+  endDate.value = e.endDate || "";
   location.value = e.location;
   type.value = e.type;
-  register.value = e.register || "";
-  knowMore.value = e.knowMore || "";
-  photos.value = e.photos || "";
-  recording.value = e.recording || "";
+  register.value = e.register;
+  knowMore.value = e.knowMore;
+  photos.value = e.photos;
+  recording.value = e.recording;
 
   imagePath.value = e.image;
   preview.src = "/"+e.image;
@@ -267,8 +288,10 @@ window.editEvent = i=>{
   editIndex = i;
 };
 
-window.deleteEvent = async i=>{
+window.deleteEvent = async i =>{
   if(!confirm("Delete event?")) return;
+
+  await safeDeleteImage(events[i].image);
   events.splice(i,1);
   await saveEvents();
 };
