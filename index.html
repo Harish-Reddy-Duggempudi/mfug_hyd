@@ -11,6 +11,7 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index, follow" />
   
   <title>Microsoft Fabric User Group Hyderabad (MFUGH)</title>
   <meta name="description" content="MFUGH is a vibrant community in Hyderabad focused on Microsoft Fabric, Data Engineering, and AI tools. Join us for meetups, webinars, and workshops." />
@@ -50,8 +51,8 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <script>
-      tailwind = {
+    <script>
+      window.tailwind = {
           config: {
               theme: {
                   extend: {
@@ -92,6 +93,7 @@
     a:focus, button:focus, input:focus, textarea:focus { outline: 2px dashed rgba(6,182,212,0.25); outline-offset: 2px; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; }
     .speaker-modal { font-family: "Space Grotesk", "Poppins", "Inter", ui-sans-serif, system-ui; }
+    .sponsor-modal { font-family: "Poppins", "Inter", ui-sans-serif, system-ui; }
   
 
     /* Social icons modern hover colors */
@@ -235,7 +237,7 @@
             </nav>
 
             <div class="flex items-center gap-3">
-                <button id="hamburger" aria-label="Toggle menu" class="md:hidden p-2 rounded">
+                <button id="hamburger" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded">
                     <span class="hamburger-line block w-6 h-0.5 bg-gray-300 transition-all"></span>
                     <span class="hamburger-line block w-6 h-0.5 bg-gray-300 mt-1.5 transition-all"></span>
                     <span class="hamburger-line block w-6 h-0.5 bg-gray-300 mt-1.5 transition-all"></span>
@@ -273,7 +275,7 @@
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6">
-                <a href="https://bento.me/msftfabricughyd" target="_blank" rel="noopener"
+                <a href="join.html"
                     class="inline-flex items-center gap-2 rounded-2xl px-6 py-4 text-lg bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg text-black font-semibold hover:scale-105 transition-transform">
                     Join the Community
                 </a>
@@ -309,7 +311,7 @@
     <!-- ========== ABOUT SECTION ========== -->
     <section id="about" class="max-w-6xl mx-auto px-4 py-12">
 
-  <div class="text-center mb-8">
+  <div class="text-center mb-6">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
       About MFUGH
     </h2>
@@ -369,7 +371,7 @@
 <!-- ========== STATS SECTION ========== -->
 <section id="stats" class="max-w-6xl mx-auto px-4 py-12">
 
-  <div class="text-center mb-8">
+  <div class="text-center mb-6">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
       Our Community in Numbers
     </h2>
@@ -416,15 +418,15 @@
     </p>
   </div>
 
-  <div class="bg-[var(--card-bg)] rounded-2xl p-6">
+  <div class="bg-[var(--card-bg)] rounded-2xl p-3 sm:p-4 md:p-6">
 
-    <div class="flex items-center justify-between mb-6">
-      <button id="calPrev" class="px-4 py-2 rounded-lg bg-white/10">‹</button>
-      <h3 id="calTitle" class="text-lg font-semibold"></h3>
-      <button id="calNext" class="px-4 py-2 rounded-lg bg-white/10">›</button>
+    <div class="flex items-center justify-between mb-4 md:mb-6">
+      <button id="calPrev" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-white/10">‹</button>
+      <h3 id="calTitle" class="text-base sm:text-lg font-semibold"></h3>
+      <button id="calNext" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-white/10">›</button>
     </div>
 
-    <div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-2">
+    <div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-1">
       <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
       <div>Thu</div><div>Fri</div><div>Sat</div>
     </div>
@@ -543,36 +545,67 @@
 
 </section>
 
-<!-- ========== CORE TEAM SCROLLING SECTION ========== -->
-<section id="core-team" class="py-12 relative">
+<!-- ========== CORE TEAM SECTION ========== -->
+<section id="core-team" class="py-12">
 
-  <div class="overflow-hidden relative group">
-
-    <div id="core-team-track" 
-         class="flex gap-7 animate-scroll team-container">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white">Core Team</h3>
+      <p class="text-gray-400 mt-2 text-sm">People who keep MFUGH running</p>
     </div>
 
-    <div class="absolute top-0 left-0 h-full w-24 bg-gradient-to-r from-[#0b1020] to-transparent pointer-events-none"></div>
-    <div class="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-[#0b1020] to-transparent pointer-events-none"></div>
-
+    <div id="core-team-track" 
+         class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+    </div>
   </div>
 
 </section>
 
+<!-- ========== TEAM MODAL ========== -->
+<div id="teamModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  <div class="bg-[var(--card-bg)] rounded-3xl shadow-2xl max-w-2xl w-full border border-cyan-500/15 overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="p-6 md:p-8 border-b border-white/10 bg-gradient-to-br from-white/5 to-transparent relative flex-shrink-0">
+      <button onclick="document.getElementById('teamModal').classList.add('hidden')"
+              class="absolute right-4 top-4 md:right-6 md:top-6 text-gray-300 hover:text-white hover:bg-white/10 w-10 h-10 rounded-xl flex items-center justify-center transition duration-200 text-xl">
+        ✕
+      </button>
+      <div class="flex items-center gap-6">
+        <div class="relative flex-shrink-0">
+          <img id="modalTeamImage" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover ring-2 ring-cyan-400/40" src="" alt="">
+          <img id="modalImageBadge" class="absolute -bottom-4 -right-4 w-14 h-14 md:w-20 md:h-20 shadow-lg hidden" src="images/badges/microsoft-student-ambassador-gold.png" alt="Microsoft Student Ambassador Gold" title="Microsoft Student Ambassador Gold">
+        </div>
+        <div class="min-w-0">
+          <div id="modalTeamName" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></div>
+          <div id="modalTeamBadge" class="inline-block mt-3 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs md:text-sm font-semibold"></div>
+          <div id="modalTeamSubtitle" class="text-base md:text-lg text-gray-300 font-medium mt-2 hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+      <!-- Bio -->
+      <div id="modalTeamBioSection" class="hidden">
+        <div class="text-sm text-gray-400 mb-3">About</div>
+        <div id="modalTeamBio" class="text-sm md:text-base text-gray-300 leading-relaxed"></div>
+      </div>
+
+      <!-- Social Links -->
+      <div>
+        <div class="text-sm text-gray-400 mb-3">Connect</div>
+        <div id="modalTeamSocial" class="flex flex-wrap gap-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
     
 
     <style>
-    @keyframes scroll {
-        0%   { transform: translateX(0); }
-        100% { transform: translateX(-50%); } /* shift half since list is duplicated */
+    .core-card {
+      transition: transform .3s ease;
     }
-    .animate-scroll {
-        animation: scroll 60s linear infinite;
-        display: flex;
-        width: max-content;
-    }
-    .team-container:hover {
-        animation-play-state: paused; /* pause on hover */
+    .core-card:hover {
+      transform: translateY(-5px);
     }
     </style>
 
@@ -681,7 +714,7 @@
 
 <!-- ========== SPONSOR MODAL ========== -->
 <div id="sponsorModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-4">
-  <div class="bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-md w-full border border-cyan-500/15 flex flex-col max-h-[95vh] md:max-h-[90vh]">
+  <div class="sponsor-modal bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-md w-full border border-cyan-500/15 flex flex-col max-h-[95vh] md:max-h-[90vh] overflow-hidden">
     
     <!-- HEADER WITH GRADIENT - FIXED -->
     <div class="bg-gradient-to-r from-cyan-500/5 to-blue-500/5 border-b border-cyan-500/15 p-6 md:p-8 flex-shrink-0">
@@ -694,39 +727,39 @@
           ✕
         </button>
       </div>
-      <h2 id="modalSponsorName" class="text-lg md:text-2xl font-bold bg-gradient-to-r from-cyan-200 to-blue-200 bg-clip-text text-transparent break-words text-center mt-3 md:mt-4"></h2>
+      <h2 id="modalSponsorName" class="text-base sm:text-lg md:text-xl font-semibold text-white break-words text-center mt-3 md:mt-4"></h2>
     </div>
 
     <!-- CONTENT - SCROLLABLE -->
     <div class="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
       <!-- Sponsored Events -->
       <div class="mb-6">
-        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+        <h3 class="text-xs md:text-sm font-semibold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
           <i class="fas fa-calendar-check text-cyan-400 text-xs md:text-base"></i>
           <span>Sponsored Events</span>
         </h3>
         <div id="modalSponsorEvents" class="space-y-2">
-          <p class="text-xs md:text-sm text-gray-400">Loading events...</p>
+          <p class="text-xs text-gray-400">Loading events...</p>
         </div>
       </div>
 
       <!-- Social Media -->
       <div>
-        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+        <h3 class="text-xs md:text-sm font-semibold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
           <i class="fas fa-share-alt text-cyan-400 text-xs md:text-base"></i>
           <span>Connect With Us</span>
         </h3>
         <div id="modalSponsorSocial" class="flex flex-wrap gap-2 md:gap-3">
-          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-xs md:text-sm transition hidden" id="socialLinkedin">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-[11px] md:text-xs transition hidden" id="socialLinkedin">
             <i class="fab fa-linkedin mr-1"></i>LinkedIn
           </a>
-          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 rounded-lg text-xs md:text-sm transition hidden" id="socialInstagram">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 rounded-lg text-[11px] md:text-xs transition hidden" id="socialInstagram">
             <i class="fab fa-instagram mr-1"></i>Instagram
           </a>
-          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-sky-400/10 hover:bg-sky-400/20 text-sky-200 rounded-lg text-xs md:text-sm transition hidden" id="socialTwitter">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-sky-400/10 hover:bg-sky-400/20 text-sky-200 rounded-lg text-[11px] md:text-xs transition hidden" id="socialTwitter">
             <i class="fab fa-twitter mr-1"></i>Twitter
           </a>
-          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-slate-400/10 hover:bg-slate-400/20 text-slate-200 rounded-lg text-xs md:text-sm transition hidden" id="socialWebsite">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-slate-400/10 hover:bg-slate-400/20 text-slate-200 rounded-lg text-[11px] md:text-xs transition hidden" id="socialWebsite">
             <i class="fas fa-globe mr-1"></i>Website
           </a>
         </div>
@@ -736,7 +769,7 @@
     <!-- FOOTER BUTTONS - FIXED -->
     <div class="border-t border-white/10 p-3 md:p-8 bg-white/5 rounded-b-2xl flex flex-col gap-2 md:gap-3 flex-shrink-0">
       <button onclick="document.getElementById('sponsorModal').classList.add('hidden')" 
-              class="w-full py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm md:text-base">
+              class="w-full py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm">
         Close
       </button>
     </div>
@@ -842,7 +875,6 @@
   display: none;  /* Chrome, Safari and Opera */
 }
 </style>
-</style>
 
     <!-- ========== MICROSOFT FABRIC COMMUNITY SECTION ========== -->
     <section class="max-w-6xl mx-auto px-4 py-6">
@@ -920,7 +952,7 @@
   </div>
 
   <!-- Become Partner Button -->
-  <div class="text-center mt-8 mb-8">
+  <div class="text-center mt-6 mb-6">
     <a href="https://forms.cloud.microsoft/r/Dk1iDcQXBU" 
        target="_blank"
        class="inline-block px-6 py-3 rounded-xl border border-cyan-400/40 
@@ -932,8 +964,8 @@
   </div>
 
   <!-- Partners Grid -->
-  <div id="college-partners-container"
-       class="mt-6 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-4 items-center">
+    <div id="college-partners-container"
+      class="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-4 items-center">
 
     <!-- Empty State (shown if nothing loads) -->
     <p id="no-partners-msg"
@@ -1433,6 +1465,7 @@ let menuOpen = false;
 hamburger.addEventListener('click', () => {
   menuOpen = !menuOpen;
   mobileMenu.classList.toggle('hidden', !menuOpen);
+  hamburger.setAttribute('aria-expanded', String(menuOpen));
 
   const lines = hamburger.querySelectorAll('.hamburger-line');
   if (menuOpen) {
@@ -1629,28 +1662,6 @@ viewMoreEventsBtn.addEventListener("click", ()=>{
   renderPastEvents();
 });
 
-function formatEventDate(e){
-
-  if(e.endDate && e.endDate !== e.date){
-
-    const start = new Date(e.date);
-    const end = new Date(e.endDate);
-
-    const options = { day: "2-digit", month: "short" };
-
-    const startStr = start.toLocaleDateString("en-IN", options);
-    const endStr = end.toLocaleDateString("en-IN", options);
-    const year = start.getFullYear();
-
-    return `${startStr} – ${endStr}, ${year}`;
-  }
-
-  // Single-day event
-  const d = new Date(e.date);
-  return d.toDateString();
-}
-
-
     if (upcomingBox.children.length === 0) {
       upcomingBox.innerHTML = `<p class="text-gray-400 col-span-full">No upcoming events yet. Stay tuned 🚀</p>`;
     }
@@ -1836,6 +1847,8 @@ fetch('data/sponsors.json')
     </button>
   </div>
 
+</div>
+
 <script>
 const popup = document.getElementById("join-popup");
 const closePopupBtn = document.getElementById("close-popup");
@@ -1944,6 +1957,7 @@ let speakerData = [];
 let currentList = [];
 let visibleCount = getInitialCount();
 let eventDateByTitle = new Map();
+let eventMetaByTitle = new Map();
 
 const spBox = document.getElementById("speakers-container");
 const searchBox = document.getElementById("sp-search");
@@ -1952,6 +1966,21 @@ const viewMoreBtn = document.getElementById("view-more-speakers");
 
 function getInitialCount(){
   return window.innerWidth >= 768 ? 9 : 6;
+}
+
+function formatEventDate(e){
+  if(e.endDate && e.endDate !== e.date){
+    const start = new Date(e.date);
+    const end = new Date(e.endDate);
+    const options = { day: "2-digit", month: "short" };
+    const startStr = start.toLocaleDateString("en-IN", options);
+    const endStr = end.toLocaleDateString("en-IN", options);
+    const year = start.getFullYear();
+    return `${startStr} – ${endStr}, ${year}`;
+  }
+
+  const d = new Date(e.date);
+  return d.toDateString();
 }
 
 /* SHOW SPEAKER MODAL */
@@ -1999,17 +2028,24 @@ function showSpeakerModal(speaker){
   document.getElementById("modalBadges").innerHTML = badgesHtml + sessionsBadge;
   
   const eventsList = document.getElementById("modalEventsList");
-  eventsList.innerHTML = spokeAtArray.map((event, idx) => `
+  eventsList.innerHTML = spokeAtArray.map((event, idx) => {
+    const meta = eventMetaByTitle.get(event);
+    const metaLine = meta
+      ? `${formatEventDate(meta)} • ${meta.location || "TBA"}`
+      : "";
+    return `
     <div class="flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-white/5 rounded-xl border border-white/10 hover:border-cyan-400/40 hover:bg-white/10 transition duration-300 group">
       <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 text-white text-xs md:text-sm font-bold flex-shrink-0 shadow-lg">
         ${idx + 1}
       </div>
       <div class="flex-1 pt-0.5 min-w-0">
         <div class="text-sm md:text-base text-gray-200 font-medium group-hover:text-cyan-200 transition break-words">${event}</div>
+        ${metaLine ? `<div class="text-[11px] md:text-xs text-gray-400 mt-1">${metaLine}</div>` : ""}
       </div>
       <i class="fas fa-calendar-check text-cyan-400/50 group-hover:text-cyan-300 transition mt-1 text-xs md:text-sm flex-shrink-0"></i>
     </div>
-  `).join("");
+  `;
+  }).join("");
   
   modal.classList.remove("hidden");
 }
@@ -2030,14 +2066,23 @@ function showSponsorModal(sponsor){
   
   const eventsEl = document.getElementById("modalSponsorEvents");
   if(sponsor.events && sponsor.events.length > 0){
-    eventsEl.innerHTML = sponsor.events.map((event, idx) => `
+    eventsEl.innerHTML = sponsor.events.map((event, idx) => {
+      const meta = eventMetaByTitle.get(event);
+      const metaLine = meta
+        ? `${formatEventDate(meta)} • ${meta.location || "TBA"}`
+        : "";
+      return `
       <div class="flex items-start gap-2 p-2 bg-white/10 hover:bg-white/20 rounded-lg border border-white/10 transition">
         <div class="w-6 h-6 flex items-center justify-center rounded-full bg-cyan-500/80 text-white text-[10px] font-semibold flex-shrink-0">
           ${idx + 1}
         </div>
-        <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+        <div class="min-w-0">
+          <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+          ${metaLine ? `<div class="text-[10px] text-gray-400 mt-0.5">${metaLine}</div>` : ""}
+        </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   } else {
     eventsEl.innerHTML = `<p class="text-xs md:text-sm text-gray-400">No sponsored events listed yet.</p>`;
   }
@@ -2083,14 +2128,23 @@ function showPartnerModal(partner){
 
   const eventsEl = document.getElementById("modalPartnerEvents");
   if(partner.events && partner.events.length > 0){
-    eventsEl.innerHTML = partner.events.map((event, idx) => `
+    eventsEl.innerHTML = partner.events.map((event, idx) => {
+      const meta = eventMetaByTitle.get(event);
+      const metaLine = meta
+        ? `${formatEventDate(meta)} • ${meta.location || "TBA"}`
+        : "";
+      return `
       <div class="flex items-start gap-2 p-2 bg-white/10 hover:bg-white/20 rounded-lg border border-white/10 transition">
         <div class="w-6 h-6 flex items-center justify-center rounded-full bg-cyan-500/80 text-white text-[10px] font-semibold flex-shrink-0">
           ${idx + 1}
         </div>
-        <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+        <div class="min-w-0">
+          <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+          ${metaLine ? `<div class="text-[10px] text-gray-400 mt-0.5">${metaLine}</div>` : ""}
+        </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   } else {
     eventsEl.innerHTML = `<p class="text-xs md:text-sm text-gray-400">No partnered events listed yet.</p>`;
   }
@@ -2156,14 +2210,14 @@ function renderSpeakersLimited(list){
     const remainingCount = spokeAtArray.length - recentSpokeAt.length;
 
     const card = document.createElement("div");
-    card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom cursor-pointer";
+    card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover-zoom cursor-pointer";
     card.onclick = () => showSpeakerModal(p);
 
     card.innerHTML = `
       <img src="${p.image}" 
      loading="lazy" 
-     class="w-16 h-16 rounded-full bg-white p-0 object-contain border border-white/10">
-      <div class="flex-1">
+         class="w-16 h-16 rounded-full bg-white p-0 object-contain border border-white/10 flex-shrink-0">
+      <div class="flex-1 min-w-0">
 
         <h3 class="text-sm font-semibold text-white flex items-center gap-1">
   ${p.name}
@@ -2233,7 +2287,7 @@ ${spokeAtArray.length > 0 ? `
       </div>
 
       <a href="${p.linkedin}" target="_blank" onclick="event.stopPropagation()"
-         class="text-gray-400 social-link linkedin text-gray-400 transition">
+        class="text-gray-400 social-link linkedin text-gray-400 transition self-start sm:self-auto flex-shrink-0">
         <i class="fab fa-linkedin text-lg"></i>
       </a>
     `;
@@ -2255,6 +2309,7 @@ Promise.all([
   fetch('data/speakers.json').then(r => r.json())
 ])
   .then(([events, speakers]) => {
+    eventMetaByTitle = new Map(events.map(event => [event.title, event]));
     eventDateByTitle = new Map(
       events.map(event => {
         const dateValue = event.endDate || event.date || "";
@@ -2496,33 +2551,106 @@ coreTrack.innerHTML = "";
     const leads = team.filter(t => t.category === "lead");
     const cores = team.filter(t => t.category === "core");
 
+    // Helper: parse role into badge and subtitle
+    function parseRole(role){
+      const parts = (role || "").split(" • ");
+      return { badge: parts[0] || "", subtitle: parts[1] || "" };
+    }
+
+    function showTeamModal(member){
+      const modal = document.getElementById("teamModal");
+      const imageEl = document.getElementById("modalTeamImage");
+      const nameEl = document.getElementById("modalTeamName");
+      const badgeEl = document.getElementById("modalTeamBadge");
+      const subtitleEl = document.getElementById("modalTeamSubtitle");
+      const bioEl = document.getElementById("modalTeamBio");
+      const bioSectionEl = document.getElementById("modalTeamBioSection");
+      const socialEl = document.getElementById("modalTeamSocial");
+
+      imageEl.src = member.image || "";
+      imageEl.alt = member.name || "";
+      nameEl.textContent = member.name || "";
+
+      // Handle image badge
+      const imageBadgeEl = document.getElementById("modalImageBadge");
+      if(member.badge){
+        imageBadgeEl.textContent = member.badge;
+        imageBadgeEl.classList.remove("hidden");
+      } else {
+        imageBadgeEl.classList.add("hidden");
+      }
+
+      // Parse role: split by " • "
+      const roleParts = (member.role || "").split(" • ");
+      badgeEl.textContent = roleParts[0] || "";
+      if(roleParts.length > 1){
+        subtitleEl.textContent = roleParts[1];
+        subtitleEl.classList.remove("hidden");
+      } else {
+        subtitleEl.classList.add("hidden");
+      }
+
+      // Handle bio
+      const bio = member.bio || member.about || member.description || "";
+      if(bio){
+        bioEl.textContent = bio;
+        bioSectionEl.classList.remove("hidden");
+      } else {
+        bioSectionEl.classList.add("hidden");
+      }
+
+      const links = [];
+      if(member.linkedin){
+        links.push(`<a href="${member.linkedin}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 text-sm font-medium">LinkedIn</a>`);
+      }
+      if(member.github){
+        links.push(`<a href="${member.github}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-sm font-medium">GitHub</a>`);
+      }
+      if(member.instagram){
+        links.push(`<a href="${member.instagram}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 text-sm font-medium">Instagram</a>`);
+      }
+
+      socialEl.innerHTML = links.length
+        ? links.join("")
+        : `<span class="text-sm text-gray-400">No social links available.</span>`;
+
+      modal.classList.remove("hidden");
+    }
+
     // 👉 render lead team
     leads.forEach(m => {
 
       const card = document.createElement("div");
       card.className = "bg-[var(--card-bg)] p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-6 hover-zoom";
+      card.onclick = () => showTeamModal(m);
 
       card.innerHTML = `
-        <img src="${m.image}" alt="${m.name}"  loading="lazy" 
-             class="w-32 h-32 sm:w-48 sm:h-48 rounded-xl object-cover">
+           <img src="${m.image}" alt="${m.name}"  loading="lazy" 
+             class="w-32 h-32 sm:w-48 sm:h-48 rounded-xl object-cover object-top">
 
         <div>
           <div class="font-semibold text-white text-lg">${m.name}</div>
-          <div class="text-sm text-gray-400">${m.role}</div>
+          ${(() => {
+            const roleData = parseRole(m.role);
+            return `
+            <div class="inline-block mt-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold">${roleData.badge}</div>
+            ${roleData.subtitle ? `<div class="text-sm text-gray-400 mt-1">${roleData.subtitle}</div>` : ""}
+            `;
+          })()}
 
           <div class="mt-3 flex gap-3">
             ${m.linkedin ? `
-              <a href="${m.linkedin}" target="_blank" class="social-link linkedin text-gray-400">
+              <a href="${m.linkedin}" target="_blank" onclick="event.stopPropagation()" class="social-link linkedin text-gray-400">
                 <i class="fab fa-linkedin text-lg"></i>
               </a>` : ""}
 
             ${m.github ? `
-              <a href="${m.github}" target="_blank" class="social-link github text-gray-400">
+              <a href="${m.github}" target="_blank" onclick="event.stopPropagation()" class="social-link github text-gray-400">
                 <i class="fab fa-github text-lg"></i>
               </a>` : ""}
 
             ${m.instagram ? `
-              <a href="${m.instagram}" target="_blank" class="social-link instagram text-gray-400">
+              <a href="${m.instagram}" target="_blank" onclick="event.stopPropagation()" class="social-link instagram text-gray-400">
                 <i class="fab fa-instagram text-lg"></i>
               </a>` : ""}
           </div>
@@ -2536,17 +2664,19 @@ coreTrack.innerHTML = "";
     cores.forEach(m => {
 
       const card = document.createElement("div");
-      card.className = "bg-[var(--card-bg)] p-4 rounded-lg text-center min-w-[200px]";
+      card.className = "core-card bg-[var(--card-bg)] p-4 rounded-lg text-center min-w-[200px]";
+      card.onclick = () => showTeamModal(m);
 
       card.innerHTML = `
         <img class="mx-auto w-28 h-28 rounded-full object-cover" 
-             src="${m.image}" loading="lazy">
+             src="${m.image}" loading="lazy" alt="${m.name}">
 
         <div class="mt-3 text-base font-medium text-white">${m.name}</div>
         <div class="text-sm text-gray-300 mt-1">${m.role}</div>
 
         ${m.linkedin ? `
           <a href="${m.linkedin}" target="_blank"
+             onclick="event.stopPropagation()"
              class="social-link linkedin text-gray-400 mt-2 inline-block">
             <i class="fab fa-linkedin text-xl"></i>
           </a>` : ""}
@@ -2554,12 +2684,6 @@ coreTrack.innerHTML = "";
 
       coreTrack.appendChild(card);
     });
-
-    // 🔁 Duplicate for infinite scroll effect
-    if(coreTrack.children.length < cores.length * 2){
-  coreTrack.innerHTML += coreTrack.innerHTML;
-}
-
 
   });
 </script>
@@ -2606,6 +2730,13 @@ document.addEventListener("keydown", e=>{
   if(e.key === "Escape") closeLightbox();
 });
 
+/* CLOSE TEAM MODAL ON BACKGROUND CLICK */
+document.getElementById("teamModal")?.addEventListener("click", (e) => {
+  if(e.target.id === "teamModal"){
+    document.getElementById("teamModal").classList.add("hidden");
+  }
+});
+
 /***********************
  * APPLE CALENDAR RENDER
  ***********************/
@@ -2634,6 +2765,20 @@ function renderAppleCalendar(){
   title.textContent = `${months[calMonth]} ${calYear}`;
   box.innerHTML = "";
 
+  const eventsByDate = new Map();
+  calEvents.forEach(ev => {
+    const start = new Date(ev.date);
+    const end = ev.endDate ? new Date(ev.endDate) : start;
+    start.setHours(0,0,0,0);
+    end.setHours(0,0,0,0);
+
+    for(let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)){
+      const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      if(!eventsByDate.has(key)) eventsByDate.set(key, []);
+      eventsByDate.get(key).push(ev);
+    }
+  });
+
   const firstDay = new Date(calYear, calMonth, 1).getDay();
   const daysCount = new Date(calYear, calMonth+1, 0).getDate();
 
@@ -2645,18 +2790,7 @@ function renderAppleCalendar(){
 
     const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 
-    const dayEvents = calEvents.filter(e => {
-
-  const start = new Date(e.date);
-  const end = e.endDate ? new Date(e.endDate) : start;
-  const current = new Date(dateStr);
-
-  start.setHours(0,0,0,0);
-  end.setHours(0,0,0,0);
-  current.setHours(0,0,0,0);
-
-  return current >= start && current <= end;
-});
+    const dayEvents = eventsByDate.get(dateStr) || [];
 
     const dayDiv = document.createElement("div");
     dayDiv.className = "calendar-day";

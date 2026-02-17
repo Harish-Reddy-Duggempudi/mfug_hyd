@@ -2,8 +2,10 @@
   {
     "name": "Harish Reddy Duggempudi",
     "role": "Lead Organizer • Microsoft Student Ambassador",
+    "badge": "🏆 Gold",
     "category": "lead",
     "image": "images/team/founder-3.jpg",
+    "bio": "Passionate about Data & AI, leading MFUGH to empower the Hyderabad tech community with hands-on learning and industry collaboration.",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "github": "https://github.com/Harish-Reddy-Duggempudi",
     "instagram": "https://www.instagram.com/hey.harish_reddy"
@@ -13,6 +15,7 @@
     "role": "Co-Organizer • Community Lead",
     "category": "lead",
     "image": "images/team/cofounder.JPG",
+    "bio": "Community builder dedicated to fostering collaboration and engagement within MFUGH, connecting members and driving collaborative initiatives.",
     "linkedin": "http://www.linkedin.com/in/anusha-gonda",
     "github": "https://github.com/Anusha-Gonda"
   },
@@ -22,6 +25,7 @@
     "role": "Editorial Board",
     "category": "core",
     "image": "images/team/abhi.jpg",
+    "bio": "Content strategist ensuring high-quality editorial standards and meaningful narratives across MFUGH publications.",
     "linkedin": "https://www.linkedin.com/in/abhiram-pandena-52bb24313/"
   },
   {
@@ -29,6 +33,7 @@
     "role": "Social Media",
     "category": "core",
     "image": "images/team/aditya sai.jpg",
+    "bio": "Social media expert amplifying MFUGH's reach and engaging the community across digital platforms.",
     "linkedin": "https://www.linkedin.com/in/aditya-sai-3317702a6/"
   },
   {
@@ -36,6 +41,7 @@
     "role": "Social Media",
     "category": "core",
     "image": "images/team/chakradeep.jpg",
+    "bio": "Dedicated to creating engaging content and building meaningful connections with community members online.",
     "linkedin": "https://www.linkedin.com/in/akonkar-chakradeep/"
   },
   {
@@ -43,6 +49,7 @@
     "role": "Editorial Board",
     "category": "core",
     "image": "images/team/saicharan.jpg",
+    "bio": "Editorial contributor focused on delivering insightful content and maintaining quality standards for community communications.",
     "linkedin": "https://www.linkedin.com/in/sai-charan-reddy-kondakindi/"
   },
   {
@@ -50,6 +57,7 @@
     "role": "Social Media",
     "category": "core",
     "image": "images/team/vamshi.jpg",
+    "bio": "Social media lead crafting compelling stories and fostering community engagement across all digital channels.",
     "linkedin": "https://www.linkedin.com/in/vamsi-adithya/"
   },
   {
@@ -57,6 +65,7 @@
     "role": "Web Development",
     "category": "core",
     "image": "images/team/shriya.jpg",
+    "bio": "Full-stack developer building and maintaining MFUGH's digital presence and web infrastructure.",
     "linkedin": "https://www.linkedin.com/in/shriya-pachunuri/"
   },
   {
@@ -64,6 +73,7 @@
     "role": "Social Media",
     "category": "core",
     "image": "images/team/sricharan.jpg",
+    "bio": "Content creator and social media strategist helping amplify MFUGH's message to broader audiences.",
     "linkedin": "https://www.linkedin.com/in/sricharan-achaarya-862714212/"
   },
   {
@@ -71,6 +81,7 @@
     "role": "Photography and Media",
     "category": "core",
     "image": "images/team/rk.jpg",
+    "bio": "Visual storyteller capturing key moments from MFUGH events and creating compelling visual content.",
     "linkedin": "https://www.linkedin.com/in/maridi-ramakrishna-43a013334/"
   },
   {
@@ -78,6 +89,7 @@
     "role": "Photography and Media",
     "category": "core",
     "image": "images/team/hemanth.jpg",
+    "bio": "Photographer and media specialist documenting MFUGH events and creating visual narratives for the community.",
     "linkedin": "https://www.linkedin.com/in/sai-hemanth-reddy-kaki-039402357/"
   },
   {
@@ -85,6 +97,7 @@
     "role": "Outreach & Program",
     "category": "core",
     "image": "images/team/mahima.jpg",
+    "bio": "Program coordinator driving outreach initiatives and designing impactful learning experiences for community members.",
     "linkedin": "https://www.linkedin.com/in/mahima-tiwari-62313634a/"
   },
   {
@@ -92,6 +105,7 @@
     "role": "Logistics and Partnerships",
     "category": "core",
     "image": "images/team/raashad.jpg",
+    "bio": "Operations specialist managing logistics and building strategic partnerships to sustain MFUGH's growth.",
     "linkedin": "https://www.linkedin.com/in/mohammed-raashad/"
   },
   {
@@ -99,6 +113,7 @@
     "role": "Content & Communication",
     "category": "core",
     "image": "images/team/suchi.jpg",
+    "bio": "Communications specialist crafting clear, compelling messages that resonate with the MFUGH community.",
     "linkedin": "https://www.linkedin.com/in/sucharitha-sadula-02a2b2272"
   },
   {
@@ -106,6 +121,7 @@
     "role": "Core Team",
     "category": "core",
     "image": "images/team/ekshith.jpg",
+    "bio": "Core team member contributing expertise and passion to advance MFUGH's mission and community goals.",
     "linkedin": "https://www.linkedin.com/in/ekshith/"
   }
 ]
