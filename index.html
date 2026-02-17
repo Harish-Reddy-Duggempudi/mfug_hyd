@@ -114,8 +114,8 @@
   position:absolute;
   bottom:10px;
   left:10px;
-  padding:4px 12px;
-  font-size:0.7rem;
+  padding:3px 10px;
+  font-size:0.65rem;
   font-weight:600;
   color:#ffffff;
   border-radius:999px;
@@ -1939,6 +1939,7 @@ Promise.all([
 let speakerData = [];
 let currentList = [];
 let visibleCount = getInitialCount();
+let eventDateByTitle = new Map();
 
 const spBox = document.getElementById("speakers-container");
 const searchBox = document.getElementById("sp-search");
@@ -2130,6 +2131,15 @@ function renderSpeakersLimited(list){
   const visibleItems = currentList.slice(0, visibleCount);
 
   visibleItems.forEach(p => {
+    const spokeAtArray = Array.isArray(p.spokeAt) ? p.spokeAt.slice() : [];
+    spokeAtArray.sort((a, b) => {
+      const aTime = eventDateByTitle.get(a) || 0;
+      const bTime = eventDateByTitle.get(b) || 0;
+      return bTime - aTime;
+    });
+
+    const recentSpokeAt = spokeAtArray.slice(0, 2);
+    const remainingCount = spokeAtArray.length - recentSpokeAt.length;
 
     const card = document.createElement("div");
     card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom cursor-pointer";
@@ -2180,27 +2190,27 @@ function renderSpeakersLimited(list){
 
   }).join("")}
 
-  ${p.spokeAt && p.spokeAt.length > 0 ? `
+  ${spokeAtArray.length > 0 ? `
     <span class="px-2 py-0.5 text-[10px] rounded-full 
                  bg-purple-500/20 text-purple-400 border border-purple-400/30">
-      🎤 ${p.spokeAt.length} Sessions
+      🎤 ${spokeAtArray.length} Sessions
     </span>
   ` : ""}
 
 </div>
 
-${p.spokeAt && p.spokeAt.length > 0 ? `
+${spokeAtArray.length > 0 ? `
   <div class="mt-2 space-y-1">
-    ${p.spokeAt.slice(-2).map(event => `
-      <div class="flex items-center gap-2 text-[10px] text-gray-300">
+    ${recentSpokeAt.map(event => `
+      <div class="flex items-center gap-2 text-[10px] text-gray-300 min-w-0">
         <i class="fas fa-calendar text-gray-400"></i>
-        <span class="break-words">Spoke at: ${event}</span>
+        <span class="truncate">${event}</span>
       </div>
     `).join("")}
-    ${p.spokeAt.length > 2 ? `
+    ${remainingCount > 0 ? `
       <div class="flex items-center gap-2 text-[10px] text-cyan-300 font-medium">
         <i class="fas fa-star text-cyan-400"></i>
-        <span>+${p.spokeAt.length - 2} more events</span>
+        <span>+${remainingCount} more events</span>
       </div>
     ` : ""}
   </div>
@@ -2226,10 +2236,19 @@ ${p.spokeAt && p.spokeAt.length > 0 ? `
 }
 
 /* LOAD JSON */
-fetch('data/speakers.json')
-  .then(r => r.json())
-  .then(data => {
-    speakerData = data;
+Promise.all([
+  fetch('data/events.json').then(r => r.json()),
+  fetch('data/speakers.json').then(r => r.json())
+])
+  .then(([events, speakers]) => {
+    eventDateByTitle = new Map(
+      events.map(event => {
+        const dateValue = event.endDate || event.date || "";
+        const timeValue = Date.parse(dateValue);
+        return [event.title, Number.isNaN(timeValue) ? 0 : timeValue];
+      })
+    );
+    speakerData = speakers;
     applyFilters();
   });
 
