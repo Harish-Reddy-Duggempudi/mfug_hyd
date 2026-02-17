@@ -3,6 +3,7 @@
     "name": "Satya Addala",
     "role": "Senior Consultant Azure Data & AI",
     "company": "Microsoft",
+    "bio": "Consults on Azure data platforms and AI adoption, focused on modern analytics and Fabric.",
     "linkedin": "https://www.linkedin.com/in/satya-addala/",
     "type": [
       "speaker",
@@ -21,6 +22,7 @@
     "name": "Purushotham Chanda (PC)",
     "role": "Sr Staff Data Architect",
     "company": "Warner Bros. Discovery",
+    "bio": "Data architect designing scalable analytics stacks for media and streaming workloads.",
     "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
     "type": [
       "speaker",
@@ -36,6 +38,7 @@
     "name": "Manish K.",
     "role": "Lead Data Engineer",
     "company": "Chubb",
+    "bio": "Builds data platforms and pipelines for enterprise risk and analytics.",
     "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
     "type": [
       "speaker"
@@ -50,6 +53,7 @@
     "name": "Harish Reddy Duggempudi",
     "role": "Microsoft Student Ambassador",
     "company": "Microsoft",
+    "bio": "Student ambassador passionate about community learning in data and AI.",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "type": [
       "speaker"
@@ -66,6 +70,7 @@
     "name": "Inturi Suparna Babu",
     "role": "Super User",
     "company": "Microsoft Fabric Community",
+    "bio": "Fabric community super user sharing practical tips and real-world demos.",
     "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
     "type": [
       "speaker"
@@ -80,6 +85,7 @@
     "name": "Sumana Pandranki",
     "role": "Consultant Data & AI",
     "company": "Microsoft",
+    "bio": "Data and AI consultant delivering analytics solutions and mentoring teams.",
     "linkedin": "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
     "type": [
       "speaker"
@@ -94,6 +100,7 @@
     "name": "Surya Teja Josyula",
     "role": "Senior Product Manager",
     "company": "Microsoft",
+    "bio": "Product manager shaping data experiences and roadmap strategy.",
     "linkedin": "https://www.linkedin.com/in/surya-teja-josyula/",
     "type": [
       "speaker"
@@ -108,6 +115,7 @@
     "name": "Nethra K",
     "role": "Senior Consultant",
     "company": "Microsoft",
+    "bio": "Senior consultant specializing in Azure data engineering and solution design.",
     "linkedin": "https://www.linkedin.com/in/nethrak/",
     "type": [
       "mentor"
@@ -120,6 +128,7 @@
     "name": "Srikanth Rai",
     "role": "Senior Consultant Azure Data & AI",
     "company": "Microsoft",
+    "bio": "Azure data and AI consultant focused on enterprise migrations and performance.",
     "linkedin": "https://www.linkedin.com/in/raisrikanth/",
     "type": [
       "speaker"
@@ -134,6 +143,7 @@
     "name": "Krishna Veni",
     "role": "Azure Cloud and AI Senior Consultant",
     "company": "Microsoft",
+    "bio": "Cloud and AI consultant helping teams operationalize analytics.",
     "linkedin": "https://www.linkedin.com/in/krishna-veni-972a4b99/",
     "type": [
       "speaker"
@@ -148,6 +158,7 @@
     "name": "Tarun Kanikicharla",
     "role": "Data and AI Engineer",
     "company": "Microsoft",
+    "bio": "Data and AI engineer building scalable data platforms and automation.",
     "linkedin": "https://www.linkedin.com/in/tarun-kanikicharla/",
     "type": [
       "speaker"
@@ -163,6 +174,7 @@
     "name": "M V Aditya Kumar Akella",
     "role": "Lead Azure SQL DBA",
     "company": "CGI",
+    "bio": "Lead SQL DBA focused on reliability, performance, and governance.",
     "linkedin": "https://www.linkedin.com/in/adityakumarakella/",
     "type": [
       "speaker"
@@ -177,6 +189,7 @@
     "name": "Rajendra Ongole",
     "role": "BI Lead",
     "company": "Bosch",
+    "bio": "BI lead driving insights, reporting modernization, and self-service analytics.",
     "linkedin": "https://www.linkedin.com/in/rajendra-ongole/",
     "type": [
       "speaker"
@@ -192,6 +205,7 @@
     "name": "Monica Annapurna Nutulapati",
     "role": "Senior Consultant",
     "company": "Microsoft",
+    "bio": "Senior consultant guiding data engineering and analytics adoption.",
     "linkedin": "https://www.linkedin.com/in/monica-annapurna-nutulapati-b3493597/",
     "type": [
       "speaker"

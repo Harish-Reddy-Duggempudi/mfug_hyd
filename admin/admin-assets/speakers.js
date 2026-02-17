@@ -44,6 +44,7 @@ const table = document.getElementById("speakerTable");
 const nameInput = document.getElementById("name");
 const roleInput = document.getElementById("role");
 const companyInput = document.getElementById("company");
+const bioInput = document.getElementById("bio");
 const linkedinInput = document.getElementById("linkedin");
 const spokeAtInput = document.getElementById("spokeAt");
 const featuredBox = document.getElementById("featured");
@@ -338,6 +339,7 @@ form.addEventListener("submit", async e=>{
       name: nameInput.value,
       role: roleInput.value,
       company: companyInput.value || "",
+      bio: bioInput.value || "",
       type: types,
       linkedin: linkedinInput.value,
       spokeAt: selectedEvents.length > 0 ? selectedEvents : [],
@@ -400,7 +402,7 @@ function renderSpeakers(){
   if(!speakerData.length){
     table.innerHTML=`
       <tr>
-        <td colspan="9" class="py-4 text-center text-gray-400">
+        <td colspan="10" class="py-4 text-center text-gray-400">
           No speakers added yet
         </td>
       </tr>`;
@@ -423,6 +425,9 @@ function renderSpeakers(){
         </td>
         <td class="align-top">
           <input class="border p-2 rounded w-full text-xs" data-field="company" value="${s.company || ""}">
+        </td>
+        <td class="align-top">
+          <textarea class="border p-2 rounded w-full text-xs" rows="3" data-field="bio">${s.bio || ""}</textarea>
         </td>
         <td class="align-top">
           <div class="relative">
@@ -523,6 +528,7 @@ window.editSpeaker = i =>{
   nameInput.value = s.name;
   roleInput.value = s.role;
   companyInput.value = s.company || "";
+  bioInput.value = s.bio || "";
   linkedinInput.value = s.linkedin;
   
   // Load selected events
@@ -580,6 +586,7 @@ saveAllBtn.addEventListener("click", async () => {
     const name = row.querySelector("[data-field='name']")?.value.trim() || "";
     const role = row.querySelector("[data-field='role']")?.value.trim() || "";
     const company = row.querySelector("[data-field='company']")?.value.trim() || "";
+    const bio = row.querySelector("[data-field='bio']")?.value.trim() || "";
     const linkedin = row.querySelector("[data-field='linkedin']")?.value.trim() || "";
     const imageInput = row.querySelector("[data-field='image']");
     const fileInput = row.querySelector("[data-image-file]");
@@ -608,6 +615,7 @@ saveAllBtn.addEventListener("click", async () => {
       name,
       role,
       company,
+      bio,
       linkedin,
       type: selectedTypes.length ? selectedTypes : (speakerData[idx]?.type || []),
       spokeAt: selectedEvents,
