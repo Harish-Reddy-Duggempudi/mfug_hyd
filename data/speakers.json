@@ -6,7 +6,6 @@
     "image": "images/speakers/Satya Addala.jpg",
     "linkedin": "https://www.linkedin.com/in/satya-addala/",
     "event": "Fabrix Inside",
-    "spokeAt": [],
     "type": [
       "speaker",
       "mentor"
@@ -23,7 +22,6 @@
     ],
     "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
     "image": "images/speakers/Purushotham Chanda (PC).jpeg",
-    "spokeAt": [],
     "featured": true
   },
   {
@@ -33,7 +31,6 @@
     "image": "images/speakers/Manish K.jpg",
     "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
     "event": "Fabrix Inside",
-    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -46,7 +43,6 @@
     "image": "images/speakers/Harish Reddy Duggempudi.jpeg",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "event": "Fabrix Inside",
-    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -59,7 +55,6 @@
     "image": "images/speakers/Inturi Suparna Babu.jpeg",
     "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
     "event": "Fabrix Live",
-    "spokeAt": [],
     "type": [
       "speaker"
     ],
