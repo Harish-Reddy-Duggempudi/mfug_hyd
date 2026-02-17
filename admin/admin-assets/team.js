@@ -47,6 +47,8 @@ const categorySelect = document.getElementById("category");
 const linkedinInput = document.getElementById("linkedin");
 const githubInput = document.getElementById("github");
 const instagramInput = document.getElementById("instagram");
+const bioInput = document.getElementById("bio");
+const badgeInput = document.getElementById("badge");
 
 const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
@@ -184,6 +186,8 @@ form.addEventListener("submit", async e=>{
     name: nameInput.value.trim(),
     role: roleInput.value.trim(),
     category: categorySelect.value,
+    bio: bioInput.value.trim() || "",
+    badge: badgeInput.value.trim() || "",
     linkedin: linkedinInput.value || "",
     github: githubInput.value || "",
     instagram: instagramInput.value || "",
@@ -270,6 +274,12 @@ function renderTeam(){
         </select>
       </td>
       <td class="align-top">
+        <textarea class="border p-2 rounded w-full text-xs h-20" data-field="bio">${m.bio || ""}</textarea>
+      </td>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="badge" value="${m.badge || ""}">
+      </td>
+      <td class="align-top">
         <input class="border p-2 rounded w-full text-xs" data-field="linkedin" value="${m.linkedin || ""}">
       </td>
       <td class="align-top">
@@ -296,6 +306,8 @@ window.editMember = i =>{
   nameInput.value = m.name;
   roleInput.value = m.role;
   categorySelect.value = m.category;
+  bioInput.value = m.bio || "";
+  badgeInput.value = m.badge || "";
   linkedinInput.value = m.linkedin;
   githubInput.value = m.github;
   instagramInput.value = m.instagram;
@@ -345,6 +357,8 @@ saveAllBtn.addEventListener("click", async () => {
     const nameValue = row.querySelector("[data-field='name']")?.value.trim() || "";
     const roleValue = row.querySelector("[data-field='role']")?.value.trim() || "";
     const categoryValue = row.querySelector("[data-field='category']")?.value || "";
+    const bioValue = row.querySelector("[data-field='bio']")?.value.trim() || "";
+    const badgeValue = row.querySelector("[data-field='badge']")?.value.trim() || "";
     const linkedinValue = row.querySelector("[data-field='linkedin']")?.value.trim() || "";
     const githubValue = row.querySelector("[data-field='github']")?.value.trim() || "";
     const instagramValue = row.querySelector("[data-field='instagram']")?.value.trim() || "";
@@ -369,6 +383,8 @@ saveAllBtn.addEventListener("click", async () => {
       name: nameValue,
       role: roleValue,
       category: categoryValue,
+      bio: bioValue,
+      badge: badgeValue,
       linkedin: linkedinValue,
       github: githubValue,
       instagram: instagramValue,
