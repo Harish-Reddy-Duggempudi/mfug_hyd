@@ -1,9 +1,16 @@
 [
   {
     "name": "Microsoft",
-    "image": "images/Sponsers/microsoft.png",
     "link": "https://www.microsoft.com",
-    "events": [],
+    "image": "images/Sponsers/microsoft.png",
+    "events": [
+      "Fabric Futures - Data & AI Career Launchpad",
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE",
+      "Fabrix Inside 2.0",
+      "Microsoft Fabric: Replacement or Revolution?",
+      "Fabrix Inside"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/microsoft/",
       "twitter": "https://twitter.com/Microsoft",
@@ -12,9 +19,16 @@
   },
   {
     "name": "Microsoft Fabric Community",
-    "image": "images/Sponsers/images.jpg",
     "link": "https://community.fabric.microsoft.com/",
-    "events": [],
+    "image": "images/Sponsers/images.jpg",
+    "events": [
+      "Fabric Futures - Data & AI Career Launchpad",
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE",
+      "Fabrix Inside 2.0",
+      "Microsoft Fabric: Replacement or Revolution?",
+      "Fabrix Inside"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/microsoft/",
       "website": "https://community.fabric.microsoft.com/"
@@ -22,9 +36,11 @@
   },
   {
     "name": "Brain O Vision",
-    "image": "images/Sponsers/brain-o-vision logo.jpg",
     "link": "https://www.linkedin.com/company/brainovision/",
-    "events": [],
+    "image": "images/Sponsers/brain-o-vision logo.jpg",
+    "events": [
+      "Fabrix Inside"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/brainovision/",
       "website": "https://www.linkedin.com/company/brainovision/"
@@ -32,9 +48,11 @@
   },
   {
     "name": "SDC India",
-    "image": "images/Sponsers/sdc-Couqu3pt.png",
     "link": "https://www.linkedin.com/company/sdcindia01/",
-    "events": [],
+    "image": "images/Sponsers/sdc-Couqu3pt.png",
+    "events": [
+      "Fabrix Inside"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/sdcindia01/",
       "website": "https://www.linkedin.com/company/sdcindia01/"
@@ -42,9 +60,12 @@
   },
   {
     "name": "Inshoot",
-    "image": "images/Sponsers/inshoot.jpg",
     "link": "https://www.instagram.com/inshoot.co",
-    "events": [],
+    "image": "images/Sponsers/inshoot.jpg",
+    "events": [
+      "Fabrix Inside 2.0",
+      "Fabrix Inside"
+    ],
     "social": {
       "instagram": "https://www.instagram.com/inshoot.co",
       "website": "https://www.inshoot.co"
@@ -52,9 +73,11 @@
   },
   {
     "name": "Commudle",
-    "image": "images/Sponsers/Commudle.webp",
     "link": "https://www.commudle.com/",
-    "events": [],
+    "image": "images/Sponsers/Commudle.webp",
+    "events": [
+      "Microsoft Fabric: Replacement or Revolution?"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/commudle/",
       "website": "https://www.commudle.com/"
@@ -62,28 +85,34 @@
   },
   {
     "name": "Chitralai",
-    "image": "images/Sponsers/chitralai.webp",
     "link": "https://chitralai.in/",
-    "events": [],
+    "image": "images/Sponsers/chitralai.webp",
+    "events": [
+      "Fabrix Inside 2.0"
+    ],
     "social": {
       "website": "https://chitralai.in/"
     }
   },
   {
     "name": "Canam Consultants",
-    "image": "images/Sponsers/canam.jpg",
     "link": "https://www.instagram.com/canam.consultants",
-    "events": [],
+    "image": "images/Sponsers/canam.jpg",
+    "events": [
+      "Fabrix Inside 2.0"
+    ],
     "social": {
-      "instagram": "https://www.instagram.com/canam.consultants",
-      "linkedin": "https://www.linkedin.com/company/canam-consultants/"
+      "linkedin": "https://www.linkedin.com/company/canam-consultants/",
+      "instagram": "https://www.instagram.com/canam.consultants"
     }
   },
   {
     "name": "MM Creative Space",
-    "image": "images/Sponsers/MM Creative Space LOGO.png",
     "link": "https://www.instagram.com/creativespace.mm",
-    "events": [],
+    "image": "images/Sponsers/MM Creative Space LOGO.png",
+    "events": [
+      "Fabrix Inside 2.0"
+    ],
     "social": {
       "instagram": "https://www.instagram.com/creativespace.mm",
       "website": "https://www.instagram.com/creativespace.mm"
@@ -91,9 +120,11 @@
   },
   {
     "name": "Risk Guard",
-    "image": "images/Sponsers/riskguard.jpg",
     "link": "https://www.linkedin.com/company/rgesindia/",
-    "events": [],
+    "image": "images/Sponsers/riskguard.jpg",
+    "events": [
+      "Fabrix Inside 2.0"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/rgesindia/",
       "website": "https://www.linkedin.com/company/rgesindia/"
@@ -101,9 +132,11 @@
   },
   {
     "name": "Kodryx AI",
-    "image": "images/Sponsers/kodryxai.jpg",
     "link": "https://www.linkedin.com/company/kodryx-ai/",
-    "events": [],
+    "image": "images/Sponsers/kodryxai.jpg",
+    "events": [
+      "Fabrix Inside 2.0"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/kodryx-ai/",
       "website": "https://www.linkedin.com/company/kodryx-ai/"
@@ -111,19 +144,24 @@
   },
   {
     "name": "Roy’s Educational Consultancy",
-    "image": "images/Sponsers/REC.jpeg",
     "link": "https://www.instagram.com/royseducational.consultancy/",
-    "events": [],
+    "image": "images/Sponsers/REC.jpeg",
+    "events": [
+      "Getting Started with Fabric Data Agents"
+    ],
     "social": {
-      "instagram": "https://www.instagram.com/royseducational.consultancy/",
-      "linkedin": "https://www.linkedin.com/company/roys-educational/"
+      "linkedin": "https://www.linkedin.com/company/roys-educational/",
+      "instagram": "https://www.instagram.com/royseducational.consultancy/"
     }
   },
   {
     "name": "Coding Couture",
-    "image": "images/Sponsers/cc.jpeg",
     "link": "https://www.linkedin.com/company/coding-couture/",
-    "events": [],
+    "image": "images/Sponsers/cc.jpeg",
+    "events": [
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE"
+    ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/coding-couture/",
       "website": "https://www.linkedin.com/company/coding-couture/"
@@ -131,9 +169,11 @@
   },
   {
     "name": "vighnaharta real estates",
-    "image": "images/Sponsers/vh.jpeg",
     "link": "https://www.instagram.com/vignahartha_groups/",
-    "events": [],
+    "image": "images/Sponsers/vh.jpeg",
+    "events": [
+      "Getting Started with Fabric Data Agents"
+    ],
     "social": {
       "instagram": "https://www.instagram.com/vignahartha_groups/",
       "website": "https://www.instagram.com/vignahartha_groups/"
@@ -141,9 +181,12 @@
   },
   {
     "name": "Openshoot",
-    "image": "images/Sponsers/openshoot.jpg",
     "link": "https://www.instagram.com/openshoot.co/",
-    "events": [],
+    "image": "images/Sponsers/openshoot.jpg",
+    "events": [
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE"
+    ],
     "social": {
       "instagram": "https://www.instagram.com/openshoot.co/",
       "website": "https://www.openshoot.co"
@@ -151,13 +194,14 @@
   },
   {
     "name": "Kelvornex",
-    "image": "images/Sponsers/kelvornex.jpeg",
     "link": "https://www.instagram.com/kelvornex?igsh=MWxocHZqeWRuM3Vlag==",
-    "events": [],
+    "image": "images/Sponsers/kelvornex.jpeg",
+    "events": [
+      "Fabric Futures - Data & AI Career Launchpad"
+    ],
     "social": {
       "instagram": "https://www.instagram.com/kelvornex?igsh=MWxocHZqeWRuM3Vlag==",
       "website": "https://www.instagram.com/kelvornex"
     }
   }
-
 ]
