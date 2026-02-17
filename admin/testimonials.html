@@ -111,7 +111,7 @@ class="mt-2 border p-3 rounded w-full text-gray-400"
 placeholder="Auto image path">
 
 <img id="preview" 
-class="hidden mt-4 w-32 h-32 object-cover rounded-full shadow">
+class="hidden mt-4 w-full h-56 rounded-lg object-cover shadow-lg border border-gray-200">
 
 </div>
 
@@ -127,9 +127,19 @@ Save Testimonial
 <!-- TABLE -->
 <section class="card p-6">
 
-<h2 class="text-lg font-semibold mb-4">
-📋 Testimonials List
-</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">
+  📋 Testimonials List
+  </h2>
+  <button id="saveAllTestimonials"
+  class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+    Save All Changes
+  </button>
+</div>
+
+<p class="text-xs text-gray-500 mb-4">
+Edit directly in the table and click Save All to update all testimonials at once.
+</p>
 
 <div class="overflow-x-auto">
 

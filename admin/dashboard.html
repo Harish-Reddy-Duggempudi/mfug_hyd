@@ -7,25 +7,36 @@
 <title>MFUGH Admin - Dashboard</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-body{background:#f3f6fb;}
+body{
+  background:radial-gradient(900px 520px at 85% -10%, #dbeafe 0%, rgba(219,234,254,0) 60%),
+             radial-gradient(900px 520px at -10% 10%, #dcfce7 0%, rgba(220,252,231,0) 55%),
+             #f1f5f9;
+  font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:#0f172a;
+}
+
+.title-font{font-family:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
 
 .sidebar{
-  background:linear-gradient(180deg,#1e3a8a,#2563eb);
+  background:linear-gradient(180deg,#0b1f3a,#123c7b 55%, #0b1f3a 100%);
 }
 
 .card{
   background:#fff;
   border-radius:18px;
-  box-shadow:0 14px 30px rgba(0,0,0,.08);
-  transition:.3s;
+  box-shadow:0 14px 30px rgba(15,23,42,.08);
+  border:1px solid rgba(148,163,184,.25);
+  transition:transform .25s ease, box-shadow .25s ease;
   position:relative;
   overflow:hidden;
 }
 .card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 18px 38px rgba(0,0,0,.12);
+  transform:translateY(-4px);
+  box-shadow:0 18px 38px rgba(15,23,42,.12);
 }
 
 .nav-item{
@@ -57,6 +68,15 @@ body{background:#f3f6fb;}
   font-size:3rem;
   opacity:.15;
 }
+
+.chart-wrap{
+  height:280px;
+}
+
+.metric-label{color:#64748b;font-size:.8rem;}
+.metric-value{font-size:1.8rem;font-weight:700;}
+.metric-meta{font-size:.75rem;color:#0f766e;}
+</style>
 </style>
 </head>
 
@@ -86,10 +106,17 @@ body{background:#f3f6fb;}
 <!-- MAIN -->
 <main class="flex-1 ml-64 min-h-screen">
 
-<header class="bg-white shadow px-8 py-4 sticky top-0 z-40 flex justify-between">
+<header class="bg-white/80 backdrop-blur shadow px-8 py-5 sticky top-0 z-40 flex justify-between items-center">
 
-<h1 class="text-xl font-semibold text-gray-700">Dashboard</h1>
-<p class="text-gray-500 text-sm">MFUGH Admin Panel</p>
+<div>
+  <h1 class="text-2xl font-semibold title-font">Dashboard</h1>
+  <p class="text-gray-500 text-sm">MFUGH Admin Panel</p>
+</div>
+
+<div class="flex items-center gap-3">
+  <span class="text-xs text-gray-500">Live</span>
+  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+</div>
 
 </header>
 
@@ -100,53 +127,97 @@ body{background:#f3f6fb;}
 
 <div class="card p-6">
 <div class="icon-bg">📅</div>
-<p class="text-gray-500 text-sm">Events</p>
-<h3 id="eventsCount" class="text-3xl font-bold mt-1">0</h3>
-<p class="text-xs text-green-600 mt-1">Growing</p>
+<p class="metric-label">Events</p>
+<h3 id="eventsCount" class="metric-value title-font">0</h3>
+<p class="metric-meta">Growing</p>
 <div class="progress mt-3">
-<div class="bg-blue-600 w-[70%]"></div>
+<div class="bg-sky-500 w-[70%]"></div>
 </div>
 </div>
 
 <div class="card p-6">
 <div class="icon-bg">🖼</div>
-<p class="text-gray-500 text-sm">Gallery</p>
-<h3 id="galleryCount" class="text-3xl font-bold mt-1">0</h3>
-<p class="text-xs text-green-600 mt-1">Active</p>
+<p class="metric-label">Gallery</p>
+<h3 id="galleryCount" class="metric-value title-font">0</h3>
+<p class="metric-meta">Active</p>
 <div class="progress mt-3">
-<div class="bg-purple-600 w-[80%]"></div>
+<div class="bg-violet-500 w-[80%]"></div>
 </div>
 </div>
 
 <div class="card p-6">
 <div class="icon-bg">🎤</div>
-<p class="text-gray-500 text-sm">Speakers</p>
-<h3 id="speakersCount" class="text-3xl font-bold mt-1">0</h3>
-<p class="text-xs text-blue-600 mt-1">Stable</p>
+<p class="metric-label">Speakers</p>
+<h3 id="speakersCount" class="metric-value title-font">0</h3>
+<p class="metric-meta" style="color:#0284c7;">Stable</p>
 <div class="progress mt-3">
-<div class="bg-indigo-600 w-[60%]"></div>
+<div class="bg-indigo-500 w-[60%]"></div>
 </div>
 </div>
 
 <div class="card p-6">
 <div class="icon-bg">👥</div>
-<p class="text-gray-500 text-sm">Team</p>
-<h3 id="teamCount" class="text-3xl font-bold mt-1">0</h3>
-<p class="text-xs text-green-600 mt-1">Strong</p>
+<p class="metric-label">Team</p>
+<h3 id="teamCount" class="metric-value title-font">0</h3>
+<p class="metric-meta">Strong</p>
 <div class="progress mt-3">
-<div class="bg-pink-600 w-[75%]"></div>
+<div class="bg-rose-500 w-[75%]"></div>
 </div>
 </div>
 
 </div>
 
-<!-- ACTIVITY -->
-<div class="card p-6">
+<!-- CHARTS -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="card p-6 lg:col-span-2">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold title-font">Events Over Time</h2>
+      <span class="text-xs text-gray-500">Monthly count</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="eventsTrendChart"></canvas>
+    </div>
+  </div>
 
-<h2 class="text-lg font-semibold mb-4">⚡ Recent Activity</h2>
+  <div class="card p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold title-font">Event Types</h2>
+      <span class="text-xs text-gray-500">Distribution</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="eventTypeChart"></canvas>
+    </div>
+  </div>
+</div>
 
-<div id="activityTimeline" class="space-y-4"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="card p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold title-font">Content Breakdown</h2>
+      <span class="text-xs text-gray-500">Current totals</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="contentBarChart"></canvas>
+    </div>
+  </div>
 
+  <div class="card p-6">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-lg font-semibold title-font">Sync Data</h2>
+      <span class="text-xs text-gray-500">Local to GitHub</span>
+    </div>
+    <p class="text-sm text-gray-600 mb-4">
+      Push local JSON data to GitHub so admin previews update immediately.
+    </p>
+    <button id="syncAllData"
+      class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+      Sync Local Data to GitHub
+    </button>
+    <div class="mt-6">
+      <div class="text-xs text-gray-500 mb-2">Recent Activity</div>
+      <div id="activityTimeline" class="space-y-3"></div>
+    </div>
+  </div>
 </div>
 
 </div>
@@ -202,8 +273,147 @@ async function loadJSON(path){
   return JSON.parse(atob(data.content));
 }
 
+async function syncFile(path){
+  const localRes = await fetch(`../${path}`);
+  if(!localRes.ok){
+    throw new Error(`Failed to load local ${path}`);
+  }
+  const localJson = await localRes.json();
+
+  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+  const remote = await github(`${url}?ref=${BRANCH}`);
+  const payload = {
+    message: `Sync ${path}`,
+    content: btoa(JSON.stringify(localJson, null, 2)),
+    branch: BRANCH
+  };
+
+  if(remote?.sha){
+    payload.sha = remote.sha;
+  }
+
+  await fetch(url, {
+    method: "PUT",
+    headers: {
+      Authorization:`token ${GITHUB_TOKEN}`,
+      "Content-Type":"application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+}
+
 
 // ================= LOAD DASHBOARD =================
+
+let eventsTrendChart;
+let eventTypeChart;
+let contentBarChart;
+
+function buildCharts({events, gallery, speakers, team, blogs, sponsors, partners, testimonials}){
+  const monthlyMap = new Map();
+  events.forEach(e => {
+    if(!e.date) return;
+    const d = new Date(e.date);
+    if(Number.isNaN(d.getTime())) return;
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+    monthlyMap.set(key, (monthlyMap.get(key) || 0) + 1);
+  });
+
+  const monthlyLabels = Array.from(monthlyMap.keys()).sort();
+  const monthlyValues = monthlyLabels.map(k => monthlyMap.get(k));
+
+  const typeMap = new Map();
+  events.forEach(e => {
+    const key = e.type || "Unknown";
+    typeMap.set(key, (typeMap.get(key) || 0) + 1);
+  });
+
+  const typeLabels = Array.from(typeMap.keys());
+  const typeValues = typeLabels.map(k => typeMap.get(k));
+
+  const contentLabels = ["Gallery", "Speakers", "Team", "Blogs", "Sponsors", "Partners", "Testimonials"];
+  const contentValues = [
+    gallery.length,
+    speakers.length,
+    team.length,
+    blogs.length,
+    sponsors.length,
+    partners.length,
+    testimonials.length
+  ];
+
+  if(eventsTrendChart) eventsTrendChart.destroy();
+  if(eventTypeChart) eventTypeChart.destroy();
+  if(contentBarChart) contentBarChart.destroy();
+
+  eventsTrendChart = new Chart(document.getElementById("eventsTrendChart"), {
+    type: "line",
+    data: {
+      labels: monthlyLabels,
+      datasets: [{
+        label: "Events",
+        data: monthlyValues,
+        borderColor: "#0ea5e9",
+        backgroundColor: "rgba(14,165,233,0.18)",
+        fill: true,
+        tension: 0.35
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      }
+    }
+  });
+
+  eventTypeChart = new Chart(document.getElementById("eventTypeChart"), {
+    type: "doughnut",
+    data: {
+      labels: typeLabels,
+      datasets: [{
+        data: typeValues,
+        backgroundColor: ["#0ea5e9", "#22c55e", "#f59e0b", "#6366f1", "#f97316", "#94a3b8"]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" }
+      }
+    }
+  });
+
+  contentBarChart = new Chart(document.getElementById("contentBarChart"), {
+    type: "bar",
+    data: {
+      labels: contentLabels,
+      datasets: [{
+        label: "Count",
+        data: contentValues,
+        backgroundColor: "rgba(15,118,110,0.7)",
+        borderColor: "#0f766e"
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      }
+    }
+  });
+}
 
 async function loadDashboard(){
 
@@ -212,6 +422,9 @@ async function loadDashboard(){
   const speakers = await loadJSON("data/speakers.json");
   const team = await loadJSON("data/team.json");
   const blogs = await loadJSON("data/blogs.json");
+  const sponsors = await loadJSON("data/sponsors.json");
+  const partners = await loadJSON("data/college-partners.json");
+  const testimonials = await loadJSON("data/testimonials.json");
 
   eventsCount.textContent = events.length;
   galleryCount.textContent = gallery.length;
@@ -249,9 +462,54 @@ async function loadDashboard(){
       </div>
     `;
   });
+
+  buildCharts({
+    events,
+    gallery,
+    speakers,
+    team,
+    blogs,
+    sponsors,
+    partners,
+    testimonials
+  });
 }
 
 loadDashboard();
+
+const syncAllBtn = document.getElementById("syncAllData");
+
+syncAllBtn?.addEventListener("click", async () => {
+  try {
+    syncAllBtn.disabled = true;
+    syncAllBtn.textContent = "Syncing...";
+
+    const files = [
+      "data/events.json",
+      "data/gallery.json",
+      "data/speakers.json",
+      "data/team.json",
+      "data/blogs.json",
+      "data/sponsors.json",
+      "data/college-partners.json",
+      "data/testimonials.json",
+      "data/stats.json"
+    ];
+
+    for(const file of files){
+      await syncFile(file);
+    }
+
+    await loadDashboard();
+    alert("✅ Synced all local data to GitHub.");
+  } catch (e) {
+    console.error(e);
+    alert("❌ Sync failed. Check console for details.");
+  } finally {
+    syncAllBtn.disabled = false;
+    syncAllBtn.textContent = "Sync Local Data to GitHub";
+  }
+});
 
 </script>
 

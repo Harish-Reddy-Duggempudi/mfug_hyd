@@ -135,7 +135,7 @@ input,select{ outline:none; }
     class="mt-2 border p-3 rounded w-full text-gray-400"
     placeholder="Auto image path">
 
-  <img id="preview" class="hidden mt-4 w-full h-44 object-cover rounded-md">
+  <img id="preview" class="hidden mt-4 w-full h-56 rounded-lg object-cover shadow-lg border border-gray-200">
 </div>
 
 <div class="md:col-span-2 flex gap-4 pt-4">
@@ -155,21 +155,19 @@ input,select{ outline:none; }
 
 <!-- EVENTS TABLE -->
 <section class="card p-6">
-<h2 class="text-lg font-semibold mb-4">📋 Event List</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">📋 Event List</h2>
+  <button id="saveAllEvents"
+    class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+    Save All Changes
+  </button>
+</div>
 
-<table class="w-full text-sm">
-<thead class="bg-gray-100">
-<tr>
-  <th class="p-3 text-left">Image</th>
-  <th>Title</th>
-  <th>Date</th>
-  <th>Type</th>
-  <th>Status</th>
-  <th class="p-3 text-right">Actions</th>
-</tr>
-</thead>
-<tbody id="eventTable"></tbody>
-</table>
+<p class="text-xs text-gray-500 mb-4">
+Edit directly in the cards and click Save All to update all events at once.
+</p>
+
+<div id="eventTable" class="grid grid-cols-1 gap-4"></div>
 
 </section>
 

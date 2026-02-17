@@ -2,82 +2,162 @@
   {
     "name": "Microsoft",
     "image": "images/Sponsers/microsoft.png",
-    "link": "https://www.microsoft.com"
+    "link": "https://www.microsoft.com",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/microsoft/",
+      "twitter": "https://twitter.com/Microsoft",
+      "website": "https://www.microsoft.com"
+    }
   },
   {
     "name": "Microsoft Fabric Community",
     "image": "images/Sponsers/images.jpg",
-    "link": "https://community.fabric.microsoft.com/"
+    "link": "https://community.fabric.microsoft.com/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/microsoft/",
+      "website": "https://community.fabric.microsoft.com/"
+    }
   },
   {
     "name": "Brain O Vision",
     "image": "images/Sponsers/brain-o-vision logo.jpg",
-    "link": "https://www.linkedin.com/company/brainovision/"
+    "link": "https://www.linkedin.com/company/brainovision/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/brainovision/",
+      "website": "https://www.linkedin.com/company/brainovision/"
+    }
   },
   {
     "name": "SDC India",
     "image": "images/Sponsers/sdc-Couqu3pt.png",
-    "link": "https://www.linkedin.com/company/sdcindia01/"
+    "link": "https://www.linkedin.com/company/sdcindia01/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/sdcindia01/",
+      "website": "https://www.linkedin.com/company/sdcindia01/"
+    }
   },
   {
     "name": "Inshoot",
     "image": "images/Sponsers/inshoot.jpg",
-    "link": "https://www.instagram.com/inshoot.co"
+    "link": "https://www.instagram.com/inshoot.co",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/inshoot.co",
+      "website": "https://www.inshoot.co"
+    }
   },
   {
     "name": "Commudle",
     "image": "images/Sponsers/Commudle.webp",
-    "link": "https://www.commudle.com/"
+    "link": "https://www.commudle.com/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/commudle/",
+      "website": "https://www.commudle.com/"
+    }
   },
   {
     "name": "Chitralai",
     "image": "images/Sponsers/chitralai.webp",
-    "link": "https://chitralai.in/"
+    "link": "https://chitralai.in/",
+    "events": [],
+    "social": {
+      "website": "https://chitralai.in/"
+    }
   },
   {
     "name": "Canam Consultants",
     "image": "images/Sponsers/canam.jpg",
-    "link": "https://www.instagram.com/canam.consultants"
+    "link": "https://www.instagram.com/canam.consultants",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/canam.consultants",
+      "linkedin": "https://www.linkedin.com/company/canam-consultants/"
+    }
   },
   {
     "name": "MM Creative Space",
     "image": "images/Sponsers/MM Creative Space LOGO.png",
-    "link": "https://www.instagram.com/creativespace.mm"
+    "link": "https://www.instagram.com/creativespace.mm",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/creativespace.mm",
+      "website": "https://www.instagram.com/creativespace.mm"
+    }
   },
   {
     "name": "Risk Guard",
     "image": "images/Sponsers/riskguard.jpg",
-    "link": "https://www.linkedin.com/company/rgesindia/"
+    "link": "https://www.linkedin.com/company/rgesindia/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/rgesindia/",
+      "website": "https://www.linkedin.com/company/rgesindia/"
+    }
   },
   {
     "name": "Kodryx AI",
     "image": "images/Sponsers/kodryxai.jpg",
-    "link": "https://www.linkedin.com/company/kodryx-ai/"
+    "link": "https://www.linkedin.com/company/kodryx-ai/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/kodryx-ai/",
+      "website": "https://www.linkedin.com/company/kodryx-ai/"
+    }
   },
   {
     "name": "Roy’s Educational Consultancy",
     "image": "images/Sponsers/REC.jpeg",
-    "link": "https://www.instagram.com/royseducational.consultancy/"
+    "link": "https://www.instagram.com/royseducational.consultancy/",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/royseducational.consultancy/",
+      "linkedin": "https://www.linkedin.com/company/roys-educational/"
+    }
   },
   {
     "name": "Coding Couture",
     "image": "images/Sponsers/cc.jpeg",
-    "link": "https://www.linkedin.com/company/coding-couture/"
+    "link": "https://www.linkedin.com/company/coding-couture/",
+    "events": [],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/coding-couture/",
+      "website": "https://www.linkedin.com/company/coding-couture/"
+    }
   },
   {
     "name": "vighnaharta real estates",
     "image": "images/Sponsers/vh.jpeg",
-    "link": "https://www.instagram.com/vignahartha_groups/"
+    "link": "https://www.instagram.com/vignahartha_groups/",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/vignahartha_groups/",
+      "website": "https://www.instagram.com/vignahartha_groups/"
+    }
   },
   {
     "name": "Openshoot",
     "image": "images/Sponsers/openshoot.jpg",
-    "link": "https://www.instagram.com/openshoot.co/"
+    "link": "https://www.instagram.com/openshoot.co/",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/openshoot.co/",
+      "website": "https://www.openshoot.co"
+    }
   },
   {
     "name": "Kelvornex",
     "image": "images/Sponsers/kelvornex.jpeg",
-    "link": "https://www.instagram.com/kelvornex?igsh=MWxocHZqeWRuM3Vlag=="
+    "link": "https://www.instagram.com/kelvornex?igsh=MWxocHZqeWRuM3Vlag==",
+    "events": [],
+    "social": {
+      "instagram": "https://www.instagram.com/kelvornex?igsh=MWxocHZqeWRuM3Vlag==",
+      "website": "https://www.instagram.com/kelvornex"
+    }
   }
 
 ]

@@ -41,6 +41,7 @@ onAuthStateChanged(auth, user => {
 const membersInput = document.getElementById("members");
 const plusBox = document.getElementById("membersPlus");
 const form = document.getElementById("statsForm");
+const saveAllBtn = document.getElementById("saveAllStats");
 
 const FILE = "data/stats.json";
 
@@ -127,6 +128,10 @@ form.addEventListener("submit", async e => {
   alert("✅ Community members updated successfully!");
 
   loadStats(); // reload latest sha
+});
+
+saveAllBtn.addEventListener("click", () => {
+  form.requestSubmit();
 });
 
 /* ================= Init ================= */

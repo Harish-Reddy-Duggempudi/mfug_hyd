@@ -117,7 +117,34 @@ class="border p-3 rounded md:col-span-2">
 <input id="linkedin" placeholder="LinkedIn URL"
 class="border p-3 rounded md:col-span-2">
 
-<!-- IMAGE UPLOAD -->
+<input id="spokeAt" placeholder="Spoke at (Comma-separated: Event 1, Event 2, Event 3)"
+class="border p-3 rounded md:col-span-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent hidden">
+
+<!-- Event Selector -->
+<div class="md:col-span-2">
+  <label class="block mb-2 text-gray-600 font-medium">Select Speaking Events</label>
+  <div class="relative">
+    <button type="button" id="eventDropdownBtn" class="w-full border p-3 rounded text-left bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 flex justify-between items-center hover:bg-gray-50 transition">
+      <span id="eventDropdownText" class="text-gray-500">Click to select events...</span>
+      <i class="fas fa-chevron-down text-gray-400"></i>
+    </button>
+    
+    <div id="eventDropdown" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border rounded shadow-lg z-10 max-h-48 overflow-y-auto">
+      <div id="eventsList" class="p-2">
+        <!-- Events will be loaded here -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Selected Events Display -->
+  <div id="selectedEventsContainer" class="mt-3 flex flex-wrap gap-2">
+  </div>
+</div>
+
+<!-- NOTE -->
+<div class="md:col-span-2 text-xs text-blue-600 bg-blue-50 border border-blue-200 rounded p-3">
+<strong>💡 Tip:</strong> Click "Select Speaking Events" above to choose from available events. Selected events will show as tags below. You can remove any by clicking the X.
+</div>
 <div class="md:col-span-2">
 
 <label class="block mb-2 text-gray-600 font-medium">
@@ -139,7 +166,7 @@ class="mt-2 border p-3 rounded w-full text-gray-400"
 placeholder="Auto image path">
 
 <img id="preview"
-class="hidden mt-4 w-full h-[220px] object-cover rounded-[14px] shadow">
+class="hidden mt-4 w-full h-56 rounded-lg object-cover shadow-lg border border-gray-200">
 
 </div>
 
@@ -149,11 +176,16 @@ class="hidden mt-4 w-full h-[220px] object-cover rounded-[14px] shadow">
 <span class="text-gray-600 font-medium">Featured ⭐</span>
 </div>
 
-<div class="md:col-span-2 pt-4">
+<div class="md:col-span-2 pt-4 flex gap-3">
 
 <button type="submit"
-class="w-full bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition">
-Save Speaker
+class="flex-1 bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition font-medium">
+💾 Save Speaker
+</button>
+
+<button type="button" id="clearForm"
+class="flex-1 bg-gray-300 text-gray-700 py-3 rounded hover:bg-gray-400 transition font-medium">
+🗑️ Clear Form
 </button>
 
 </div>
@@ -165,9 +197,19 @@ Save Speaker
 <!-- SPEAKERS TABLE -->
 <section class="card p-6">
 
-<h2 class="text-lg font-semibold mb-4">
-🎤 Speakers List
-</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">
+  🎤 Speakers List
+  </h2>
+  <button id="saveAllSpeakers"
+  class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+    Save All Changes
+  </button>
+</div>
+
+<p class="text-xs text-gray-500 mb-4">
+Edit directly in the table and click Save All to update all speakers at once.
+</p>
 
 <div class="overflow-x-auto">
 
@@ -180,6 +222,8 @@ Save Speaker
 <th>Role</th>
 <th>Company</th>
 <th>Type</th>
+<th>Events</th>
+<th>LinkedIn</th>
 <th>Featured</th>
 <th class="text-right p-3">Actions</th>
 </tr>

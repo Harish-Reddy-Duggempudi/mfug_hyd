@@ -6,6 +6,7 @@
     "image": "images/speakers/Satya Addala.jpg",
     "linkedin": "https://www.linkedin.com/in/satya-addala/",
     "event": "Fabrix Inside",
+    "spokeAt": [],
     "type": [
       "speaker",
       "mentor"
@@ -22,6 +23,7 @@
     ],
     "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
     "image": "images/speakers/Purushotham Chanda (PC).jpeg",
+    "spokeAt": [],
     "featured": true
   },
   {
@@ -31,6 +33,7 @@
     "image": "images/speakers/Manish K.jpg",
     "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
     "event": "Fabrix Inside",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -43,6 +46,7 @@
     "image": "images/speakers/Harish Reddy Duggempudi.jpeg",
     "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
     "event": "Fabrix Inside",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -55,6 +59,7 @@
     "image": "images/speakers/Inturi Suparna Babu.jpeg",
     "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
     "event": "Fabrix Live",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -67,6 +72,7 @@
     "image": "images/speakers/Sumana Pandranki.jpg",
     "linkedin": "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -79,6 +85,7 @@
     "image": "images/speakers/Surya Teja Josyula.jpeg",
     "linkedin": "https://www.linkedin.com/in/surya-teja-josyula/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -91,6 +98,7 @@
     "image": "images/speakers/Nethra K.jpg",
     "linkedin": "https://www.linkedin.com/in/nethrak/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "mentor"
     ],
@@ -103,6 +111,7 @@
     "image": "images/speakers/Srikanth Rai.jpg",
     "linkedin": "https://www.linkedin.com/in/raisrikanth/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -115,6 +124,7 @@
     "image": "images/speakers/Krishna Veni.jpg",
     "linkedin": "https://www.linkedin.com/in/krishna-veni-972a4b99/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -127,6 +137,7 @@
     "image": "images/speakers/Tarun Kanikicharla.jpg",
     "linkedin": "https://www.linkedin.com/in/tarun-kanikicharla/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -139,6 +150,7 @@
     "image": "images/speakers/M V Aditya Kumar Akella.jpeg",
     "linkedin": "https://www.linkedin.com/in/adityakumarakella/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -151,6 +163,7 @@
     "image": "images/speakers/Rajendra Ongole.jpg",
     "linkedin": "https://www.linkedin.com/in/rajendra-ongole/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],
@@ -163,6 +176,7 @@
     "image": "images/speakers/monica.jpeg",
     "linkedin": "https://www.linkedin.com/in/monica-annapurna-nutulapati-b3493597/",
     "event": "",
+    "spokeAt": [],
     "type": [
       "speaker"
     ],

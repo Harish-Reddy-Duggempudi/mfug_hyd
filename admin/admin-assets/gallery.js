@@ -34,7 +34,9 @@ const table = document.getElementById("galleryTable");
 const imageFile = document.getElementById("imageFile");
 const previewBox = document.getElementById("previewBox");
 const eventSelect = document.getElementById("eventSelect");
+const typeSelect = document.getElementById("typeSelect");
 const dropZone = document.getElementById("dropZone");
+const saveAllBtn = document.getElementById("saveAllGallery");
 
 let galleryData = [];
 let eventsData = [];
@@ -43,6 +45,7 @@ let uploading = false;
 
 const GALLERY_FILE = "data/gallery.json";
 const EVENTS_FILE = "data/events.json";
+const TYPE_OPTIONS = ["Workshop", "Meetup", "Hands-on", "Webinar", "Hackathon"];
 
 /* ================= GITHUB ================= */
 
@@ -91,6 +94,30 @@ async function loadEvents(){
     opt.textContent = e.title;
     eventSelect.appendChild(opt);
   });
+}
+
+function renderEventOptions(selected){
+  const selectedSet = new Set([selected].filter(Boolean));
+  const options = eventsData.map(event => `
+    <option value="${event.title}" ${selectedSet.has(event.title) ? "selected" : ""}>
+      ${event.title}
+    </option>
+  `);
+
+  if(selected && !eventsData.find(e => e.title === selected)){
+    options.unshift(`<option value="${selected}" selected>${selected}</option>`);
+  }
+
+  return options.join("");
+}
+
+function renderTypeOptions(selected){
+  const selectedValue = selected || "";
+  const options = TYPE_OPTIONS.map(type => `
+    <option value="${type}" ${type === selectedValue ? "selected" : ""}>${type}</option>
+  `).join("");
+
+  return `<option value="">Select Type (optional)</option>${options}`;
 }
 
 /* ================= LOAD GALLERY ================= */
@@ -156,6 +183,10 @@ imageFile.onchange = ()=>{
 eventSelect.onchange = ()=>{
   selectedFiles = [];
   previewBox.innerHTML = "";
+  const ev = eventsData.find(x=>x.title===eventSelect.value);
+  if(typeSelect){
+    typeSelect.value = ev?.type || "";
+  }
 };
 
 /* ================= PREVIEW ================= */
@@ -196,6 +227,7 @@ form.addEventListener("submit", async e=>{
   uploading = true;
 
   const ev = eventsData.find(x=>x.title===eventSelect.value);
+  const selectedType = typeSelect?.value || ev?.type || "";
 
   for(const file of selectedFiles){
 
@@ -214,7 +246,7 @@ form.addEventListener("submit", async e=>{
     galleryData.unshift({
       image: path,
       event: eventSelect.value,
-      type: ev?.type || "",
+      type: selectedType,
       year: ev?.year || "",
       featured: false
     });
@@ -245,20 +277,34 @@ function renderGallery(){
   }
 
   galleryData.forEach((g,i)=>{
-
     table.innerHTML += `
-      <tr>
-        <td><img src="/${g.image}" class="w-20 h-12 rounded object-cover"></td>
-        <td>${g.event}</td>
-        <td>${g.type}</td>
-        <td>${g.year}</td>
-        <td>
-          <span onclick="toggleFeatured(${i})"
-            class="cursor-pointer text-xl ${g.featured?"text-yellow-400":"text-gray-300"}">
-            ${g.featured ? "⭐":"☆"}
-          </span>
+      <tr data-gallery-row data-index="${i}">
+        <td class="p-3 align-top">
+          <img src="/${g.image}" class="w-full max-w-xs h-40 rounded-lg object-cover shadow">
+          <input class="mt-2 border p-2 rounded w-full text-xs" data-field="image" value="${g.image}">
+          <input type="file" class="mt-2 text-xs w-full" data-image-file accept="image/*">
         </td>
-        <td>
+        <td class="align-top">
+          <select class="border p-2 rounded w-full text-xs" data-field="event">
+            <option value="">Select Event</option>
+            ${renderEventOptions(g.event)}
+          </select>
+        </td>
+        <td class="align-top">
+          <select class="border p-2 rounded w-full text-xs" data-field="type">
+            ${renderTypeOptions(g.type)}
+          </select>
+        </td>
+        <td class="align-top">
+          <input class="border p-2 rounded w-full text-xs" data-field="year" value="${g.year || ""}">
+        </td>
+        <td class="align-top">
+          <select class="border p-2 rounded w-full text-xs" data-field="featured">
+            <option value="yes" ${g.featured ? "selected" : ""}>Yes</option>
+            <option value="no" ${!g.featured ? "selected" : ""}>No</option>
+          </select>
+        </td>
+        <td class="align-top">
           <button onclick="deleteImage(${i})" class="text-red-500">Delete</button>
         </td>
       </tr>
@@ -300,5 +346,78 @@ window.deleteImage = async i=>{
 
 /* ================= INIT ================= */
 
-loadEvents();
-loadGallery();
+saveAllBtn.addEventListener("click", async () => {
+  if(!confirm("Save all gallery changes?")) return;
+
+  const rows = Array.from(document.querySelectorAll("[data-gallery-row]"));
+  const updated = [];
+  const uploads = [];
+
+  rows.forEach((row, idx) => {
+    const eventValue = row.querySelector("[data-field='event']")?.value || "";
+    const typeValue = row.querySelector("[data-field='type']")?.value || "";
+    const yearValue = row.querySelector("[data-field='year']")?.value.trim() || "";
+    const featuredValue = row.querySelector("[data-field='featured']")?.value === "yes";
+
+    const imageInput = row.querySelector("[data-field='image']");
+    const fileInput = row.querySelector("[data-image-file]");
+
+    let imagePathValue = imageInput?.value.trim() || galleryData[idx]?.image || "";
+    const file = fileInput?.files?.[0];
+
+    if(file){
+      const safeName = file.name.replace(/\s+/g, "-");
+      imagePathValue = `images/gallery/${uid()}-${safeName}`;
+      uploads.push({
+        file,
+        path: imagePathValue,
+        oldPath: galleryData[idx]?.image
+      });
+    }
+
+    const eventData = eventsData.find(x => x.title === eventValue);
+    updated.push({
+      image: imagePathValue,
+      event: eventValue,
+      type: typeValue || eventData?.type || "",
+      year: yearValue || eventData?.year || "",
+      featured: featuredValue
+    });
+  });
+
+  for(const task of uploads){
+    const base64 = await toBase64(task.file);
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${task.path}`;
+    await github(url,"PUT",{
+      message:"Upload gallery image",
+      content: base64.split(",")[1],
+      branch: BRANCH
+    });
+
+    if(task.oldPath && task.oldPath !== task.path){
+      try{
+        const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${task.oldPath}`;
+        const data = await github(url);
+        if(data?.sha){
+          await github(url,"DELETE",{
+            message:"Delete gallery image",
+            sha:data.sha,
+            branch:BRANCH
+          });
+        }
+      }catch{
+        console.warn("Image already deleted");
+      }
+    }
+  }
+
+  galleryData = updated;
+  await saveGallery();
+});
+
+async function init(){
+  await loadEvents();
+  await loadGallery();
+}
+
+init();

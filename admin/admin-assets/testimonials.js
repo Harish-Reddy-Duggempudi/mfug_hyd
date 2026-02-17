@@ -38,6 +38,7 @@ const msgInput = document.getElementById("message");
 const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
 const preview = document.getElementById("preview");
+const saveAllBtn = document.getElementById("saveAllTestimonials");
 
 let testimonialData = [];
 let editIndex = null;
@@ -134,37 +135,42 @@ async function save(){
 
 /* ================= IMAGE UPLOAD ================= */
 
-imageFile.onchange = async ()=>{
+  imageFile.onchange = async ()=>{
 
-  const file = imageFile.files[0];
-  if(!file) return;
+    const file = imageFile.files[0];
+    if(!file) return;
 
-  if(editIndex !== null) oldImagePath = imagePath.value;
+    try {
+      if(editIndex !== null) oldImagePath = imagePath.value;
 
-  const objectUrl = URL.createObjectURL(file);
-  preview.src = objectUrl;
-  preview.classList.remove("hidden");
-  preview.onload = ()=> URL.revokeObjectURL(objectUrl);
+      const objectUrl = URL.createObjectURL(file);
+      preview.src = objectUrl;
+      preview.classList.remove("hidden");
+      preview.onload = ()=> URL.revokeObjectURL(objectUrl);
 
-  const name = uid()+"-"+file.name.replace(/\s+/g,"-");
-  const path = `images/testimonials/${name}`;
-  imagePath.value = path;
+      const name = uid()+"-"+file.name.replace(/\s+/g,"-");
+      const path = `images/testimonials/${name}`;
+      imagePath.value = path;
 
-  const base64 = await toBase64(file);
+      const base64 = await toBase64(file);
 
-  const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+      const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
 
-  await github(url,"PUT",{
-    message:"Upload testimonial image",
-    content: base64.split(",")[1],
-    branch: BRANCH
-  });
+      await github(url,"PUT",{
+        message:"Upload testimonial image",
+        content: base64.split(",")[1],
+        branch: BRANCH
+      });
 
-  if(oldImagePath){
-    await safeDeleteImage(oldImagePath);
-    oldImagePath = null;
-  }
-};
+      if(oldImagePath){
+        await safeDeleteImage(oldImagePath);
+        oldImagePath = null;
+      }
+    } catch(error){
+      console.error("Error uploading image:", error);
+      alert("❌ Error uploading image");
+    }
+  };
 
 /* ================= SUBMIT ================= */
 
@@ -172,26 +178,33 @@ form.onsubmit = async e=>{
 
   e.preventDefault();
 
-  if(!nameInput.value.trim()) return alert("Enter name");
-  if(!msgInput.value.trim()) return alert("Enter message");
+  try {
+    if(!nameInput.value.trim()) return alert("❌ Enter name");
+    if(!msgInput.value.trim()) return alert("❌ Enter message");
 
-  const item = {
-    name: nameInput.value.trim(),
-    role: roleInput.value.trim(),
-    message: msgInput.value.trim(),
-    image: imagePath.value || ""
-  };
+    const item = {
+      name: nameInput.value.trim(),
+      role: roleInput.value.trim(),
+      message: msgInput.value.trim(),
+      image: imagePath.value || ""
+    };
 
-  editIndex === null
-    ? testimonialData.unshift(item)
-    : testimonialData[editIndex] = item;
+    editIndex === null
+      ? testimonialData.unshift(item)
+      : testimonialData[editIndex] = item;
 
-  editIndex = null;
-  await save();
+    editIndex = null;
+    await save();
 
-  form.reset();
-  imagePath.value="";
-  preview.classList.add("hidden");
+    form.reset();
+    imagePath.value="";
+    imageFile.value="";
+    preview.classList.add("hidden");
+    alert("✅ Testimonial saved successfully!");
+  } catch(error){
+    console.error("Error saving testimonial:", error);
+    alert("❌ Error saving testimonial: " + error.message);
+  }
 };
 
 /* ================= RENDER ================= */
@@ -212,17 +225,24 @@ function render(){
 
   testimonialData.forEach((t,i)=>{
     table.innerHTML += `
-      <tr>
-        <td class="p-2">
+      <tr data-testimonial-row data-index="${i}">
+        <td class="p-2 align-top">
           ${t.image
-            ? `<img src="../${t.image}" class="w-12 h-12 rounded-full object-cover">`
-            : ""}
+            ? `<img src="../${t.image}" class="w-full max-w-xs h-40 rounded-lg object-cover shadow">`
+            : "<span class='text-gray-400'>No image</span>"}
+          <input class="mt-2 border p-2 rounded w-full text-xs" data-field="image" value="${t.image || ""}">
+          <input type="file" class="mt-2 text-xs w-full" data-image-file accept="image/*">
         </td>
-        <td>${t.name}</td>
-        <td>${t.role}</td>
-        <td class="max-w-xs truncate">${t.message}</td>
-        <td class="text-right space-x-3">
-          <button onclick="editItem(${i})" class="text-cyan-600">Edit</button>
+        <td class="align-top">
+          <input class="border p-2 rounded w-full text-xs" data-field="name" value="${t.name}">
+        </td>
+        <td class="align-top">
+          <input class="border p-2 rounded w-full text-xs" data-field="role" value="${t.role}">
+        </td>
+        <td class="align-top">
+          <textarea class="border p-2 rounded w-full text-xs min-h-[100px]" data-field="message">${t.message}</textarea>
+        </td>
+        <td class="text-right space-x-3 align-top">
           <button onclick="deleteItem(${i})" class="text-red-600">Delete</button>
         </td>
       </tr>`;
@@ -248,13 +268,73 @@ window.editItem = i=>{
   window.scrollTo({top:0,behavior:"smooth"});
 };
 
+saveAllBtn.addEventListener("click", async () => {
+  if(!confirm("Save all testimonial changes?")) return;
+
+  const rows = Array.from(document.querySelectorAll("[data-testimonial-row]"));
+  const updated = [];
+  const uploads = [];
+
+  rows.forEach((row, idx) => {
+    const nameValue = row.querySelector("[data-field='name']")?.value.trim() || "";
+    const roleValue = row.querySelector("[data-field='role']")?.value.trim() || "";
+    const messageValue = row.querySelector("[data-field='message']")?.value.trim() || "";
+
+    const imageInput = row.querySelector("[data-field='image']");
+    const fileInput = row.querySelector("[data-image-file]");
+
+    let imagePathValue = imageInput?.value.trim() || testimonialData[idx]?.image || "";
+    const file = fileInput?.files?.[0];
+
+    if(file){
+      const safeName = file.name.replace(/\s+/g, "-");
+      imagePathValue = `images/testimonials/${uid()}-${safeName}`;
+      uploads.push({
+        file,
+        path: imagePathValue,
+        oldPath: testimonialData[idx]?.image
+      });
+    }
+
+    updated.push({
+      name: nameValue,
+      role: roleValue,
+      message: messageValue,
+      image: imagePathValue
+    });
+  });
+
+  for(const task of uploads){
+    const base64 = await toBase64(task.file);
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${task.path}`;
+    await github(url,"PUT",{
+      message:"Upload testimonial image",
+      content: base64.split(",")[1],
+      branch: BRANCH
+    });
+
+    if(task.oldPath && task.oldPath !== task.path){
+      await safeDeleteImage(task.oldPath);
+    }
+  }
+
+  testimonialData = updated;
+  await save();
+});
+
 window.deleteItem = async i=>{
 
-  if(!confirm("Delete testimonial and image?")) return;
+  if(!confirm("🗑️ Delete this testimonial permanently?")) return;
 
-  await safeDeleteImage(testimonialData[i].image);
-  testimonialData.splice(i,1);
-  await save();
+  try {
+    await safeDeleteImage(testimonialData[i].image);
+    testimonialData.splice(i,1);
+    await save();
+    alert("✅ Testimonial deleted successfully!");
+  } catch(error){
+    console.error("Error deleting testimonial:", error);
+    alert("❌ Error deleting testimonial");
+  }
 };
 
 /* ================= INIT ================= */

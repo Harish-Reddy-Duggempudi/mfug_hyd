@@ -118,7 +118,7 @@ class="mt-2 border p-3 rounded w-full text-gray-400"
 placeholder="Auto image path">
 
 <img id="preview"
-class="hidden mt-4 w-full h-[220px] object-cover rounded-[14px] shadow">
+class="hidden mt-4 w-full h-56 rounded-lg object-cover shadow-lg border border-gray-200">
 
 </div>
 
@@ -144,9 +144,19 @@ Save Blog
 <!-- BLOGS TABLE -->
 <section class="card p-6">
 
-<h2 class="text-lg font-semibold mb-4">
-📚 Blogs List
-</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">
+  📚 Blogs List
+  </h2>
+  <button id="saveAllBlogs"
+  class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+    Save All Changes
+  </button>
+</div>
+
+<p class="text-xs text-gray-500 mb-4">
+Edit directly in the table and click Save All to update all blogs at once.
+</p>
 
 <div class="overflow-x-auto">
 

@@ -94,7 +94,19 @@ MFUGH Admin Panel
 <option value="">Select Event</option>
 </select>
 
-<div id="dropZone"
+<select id="typeSelect" class="md:col-span-2 border p-3 rounded">
+  <option value="">Select Type (optional)</option>
+  <option>Workshop</option>
+  <option>Meetup</option>
+  <option>Hands-on</option>
+  <option>Webinar</option>
+  <option>Hackathon</option>
+</select>
+
+<div class="md:col-span-2">
+  <label class="block mb-2 text-gray-600 font-medium">Upload Gallery Images</label>
+
+  <div id="dropZone"
 class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:bg-gray-50 transition md:col-span-2">
 
   <p class="text-gray-500 text-sm">
@@ -111,12 +123,13 @@ class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-
 
 <div id="previewBox" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4"></div>
 
+</div>
 
 <input id="imagePath" readonly
 class="md:col-span-2 border p-3 rounded text-gray-400"
 placeholder="Auto image path">
 
-<img id="preview" class="hidden md:col-span-2 w-full h-[220px] object-cover rounded-[14px] shadow">
+<img id="preview" class="hidden md:col-span-2 w-full h-56 rounded-lg object-cover shadow-lg border border-gray-200">
 
 <label class="flex items-center gap-2 md:col-span-2 text-gray-700">
 <input type="checkbox" id="featured">
@@ -134,9 +147,19 @@ Save Image
 <!-- GALLERY TABLE -->
 <section class="card p-6">
 
-<h2 class="text-lg font-semibold mb-4">
-📸 Gallery List
-</h2>
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold">
+  📸 Gallery List
+  </h2>
+  <button id="saveAllGallery"
+  class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition text-sm">
+    Save All Changes
+  </button>
+</div>
+
+<p class="text-xs text-gray-500 mb-4">
+Edit directly in the table and click Save All to update all gallery items at once.
+</p>
 
 <div class="overflow-x-auto">
 

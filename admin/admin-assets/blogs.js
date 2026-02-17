@@ -42,6 +42,7 @@ const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
 const preview = document.getElementById("preview");
 const dropZone = document.getElementById("dropZone");
+const saveAllBtn = document.getElementById("saveAllBlogs");
 
 let blogData = [];
 let editIndex = null;
@@ -209,13 +210,25 @@ function renderBlogs(){
 
   blogData.forEach((b,i)=>{
     table.innerHTML+=`
-      <tr>
-        <td class="p-3"><img src="/${b.image}" class="w-20 h-12 rounded"></td>
-        <td>${b.title}</td>
-        <td><a href="${b.link}" target="_blank" class="text-blue-600 underline">Open</a></td>
-        <td class="text-center">${b.featured ? "⭐" : ""}</td>
-        <td class="text-right space-x-2 p-3">
-          <button onclick="editBlog(${i})" class="text-cyan-600">Edit</button>
+      <tr data-blog-row data-index="${i}">
+        <td class="p-3 align-top">
+          <img src="/${b.image}" class="w-full max-w-xs h-40 rounded-lg object-cover shadow">
+          <input class="mt-2 border p-2 rounded w-full text-xs" data-field="image" value="${b.image}">
+          <input type="file" class="mt-2 text-xs w-full" data-image-file accept="image/*">
+        </td>
+        <td class="align-top">
+          <input class="border p-2 rounded w-full text-xs" data-field="title" value="${b.title}">
+        </td>
+        <td class="align-top">
+          <input class="border p-2 rounded w-full text-xs" data-field="link" value="${b.link}">
+        </td>
+        <td class="align-top">
+          <select class="border p-2 rounded w-full text-xs" data-field="featured">
+            <option value="yes" ${b.featured ? "selected" : ""}>Yes</option>
+            <option value="no" ${!b.featured ? "selected" : ""}>No</option>
+          </select>
+        </td>
+        <td class="text-right space-x-2 p-3 align-top">
           <button onclick="deleteBlog(${i})" class="text-red-600">Delete</button>
         </td>
       </tr>
@@ -261,6 +274,55 @@ window.deleteBlog = async i =>{
   blogData.splice(i,1);
   await saveBlogs();
 };
+
+saveAllBtn.addEventListener("click", async () => {
+  if(!confirm("Save all blog changes?")) return;
+
+  const rows = Array.from(document.querySelectorAll("[data-blog-row]"));
+  const updated = [];
+  const uploads = [];
+
+  rows.forEach((row, idx) => {
+    const titleValue = row.querySelector("[data-field='title']")?.value.trim() || "";
+    const linkValue = row.querySelector("[data-field='link']")?.value.trim() || "";
+    const featuredValue = row.querySelector("[data-field='featured']")?.value === "yes";
+
+    const imageInput = row.querySelector("[data-field='image']");
+    const fileInput = row.querySelector("[data-image-file]");
+
+    let imagePathValue = imageInput?.value.trim() || blogData[idx]?.image || "";
+    const file = fileInput?.files?.[0];
+
+    if(file){
+      const safeName = file.name.replace(/\s+/g, "-");
+      imagePathValue = `images/blogs/${Date.now()}-${idx}-${safeName}`;
+      uploads.push({
+        file,
+        path: imagePathValue,
+        oldPath: blogData[idx]?.image
+      });
+    }
+
+    updated.push({
+      title: titleValue,
+      link: linkValue,
+      image: imagePathValue,
+      featured: featuredValue
+    });
+  });
+
+  for(const task of uploads){
+    const resized = await resizeImage(task.file);
+    await uploadImage(resized, task.path);
+
+    if(task.oldPath && task.oldPath !== task.path){
+      await safeDeleteImage(task.oldPath);
+    }
+  }
+
+  blogData = updated;
+  await saveBlogs();
+});
 
 /* ================= INIT ================= */
 

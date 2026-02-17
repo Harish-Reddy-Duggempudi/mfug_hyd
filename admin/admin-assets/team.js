@@ -51,6 +51,7 @@ const instagramInput = document.getElementById("instagram");
 const imageFile = document.getElementById("imageFile");
 const imagePath = document.getElementById("imagePath");
 const preview = document.getElementById("preview");
+const saveAllBtn = document.getElementById("saveAllTeam");
 
 let teamData = [];
 let editIndex = null;
@@ -151,6 +152,28 @@ function toBase64(file){
   });
 }
 
+function renderCategoryOptions(selected){
+  const options = ["lead", "core", "member"];
+  return options.map(opt => `
+    <option value="${opt}" ${opt === selected ? "selected" : ""}>${opt}</option>
+  `).join("");
+}
+
+async function deleteImageByPath(path){
+  if(!path) return;
+
+  const imgURL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${path}`;
+  const imgData = await github(imgURL);
+
+  if(imgData){
+    await github(imgURL,"DELETE",{
+      message:"Delete team image",
+      sha: imgData.sha,
+      branch: BRANCH
+    });
+  }
+}
+
 /* ================= Add / Edit ================= */
 
 form.addEventListener("submit", async e=>{
@@ -215,7 +238,7 @@ function renderTeam(){
   if(!teamData.length){
     table.innerHTML = `
       <tr>
-        <td colspan="5" class="py-6 text-gray-400 text-center">
+        <td colspan="8" class="py-6 text-gray-400 text-center">
           No team members added yet
         </td>
       </tr>`;
@@ -226,16 +249,36 @@ function renderTeam(){
 
     const row = document.createElement("tr");
     row.className="border-b border-white/5";
+    row.setAttribute("data-team-row", "");
+    row.setAttribute("data-index", i);
 
     row.innerHTML=`
-      <td class="py-2">
-        <img src="../${m.image}" class="w-16 h-16 rounded object-cover">
+      <td class="py-2 align-top">
+        <img src="../${m.image}" class="w-full max-w-xs h-40 rounded-lg object-cover shadow">
+        <input class="mt-2 border p-2 rounded w-full text-xs" data-field="image" value="${m.image}">
+        <input type="file" class="mt-2 text-xs w-full" data-image-file accept="image/*">
       </td>
-      <td>${m.name}</td>
-      <td>${m.role}</td>
-      <td>${m.category}</td>
-      <td class="space-x-3">
-        <button onclick="editMember(${i})" class="text-cyan-400">Edit</button>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="name" value="${m.name}">
+      </td>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="role" value="${m.role}">
+      </td>
+      <td class="align-top">
+        <select class="border p-2 rounded w-full text-xs" data-field="category">
+          ${renderCategoryOptions(m.category)}
+        </select>
+      </td>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="linkedin" value="${m.linkedin || ""}">
+      </td>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="github" value="${m.github || ""}">
+      </td>
+      <td class="align-top">
+        <input class="border p-2 rounded w-full text-xs" data-field="instagram" value="${m.instagram || ""}">
+      </td>
+      <td class="space-x-3 align-top">
         <button onclick="deleteMember(${i})" class="text-red-400">Delete</button>
       </td>
     `;
@@ -290,5 +333,65 @@ window.deleteMember = async i =>{
 };
 
 /* ================= Init ================= */
+
+saveAllBtn.addEventListener("click", async () => {
+  if(!confirm("Save all team changes?")) return;
+
+  const rows = Array.from(document.querySelectorAll("[data-team-row]"));
+  const updated = [];
+  const uploads = [];
+
+  rows.forEach((row, idx) => {
+    const nameValue = row.querySelector("[data-field='name']")?.value.trim() || "";
+    const roleValue = row.querySelector("[data-field='role']")?.value.trim() || "";
+    const categoryValue = row.querySelector("[data-field='category']")?.value || "";
+    const linkedinValue = row.querySelector("[data-field='linkedin']")?.value.trim() || "";
+    const githubValue = row.querySelector("[data-field='github']")?.value.trim() || "";
+    const instagramValue = row.querySelector("[data-field='instagram']")?.value.trim() || "";
+
+    const imageInput = row.querySelector("[data-field='image']");
+    const fileInput = row.querySelector("[data-image-file]");
+
+    let imagePathValue = imageInput?.value.trim() || teamData[idx]?.image || "";
+    const file = fileInput?.files?.[0];
+
+    if(file){
+      const safeName = file.name.replace(/\s+/g, "-");
+      imagePathValue = `images/team/${Date.now()}-${idx}-${safeName}`;
+      uploads.push({
+        file,
+        path: imagePathValue,
+        oldPath: teamData[idx]?.image
+      });
+    }
+
+    updated.push({
+      name: nameValue,
+      role: roleValue,
+      category: categoryValue,
+      linkedin: linkedinValue,
+      github: githubValue,
+      instagram: instagramValue,
+      image: imagePathValue
+    });
+  });
+
+  for(const task of uploads){
+    const base64 = await toBase64(task.file);
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${task.path}`;
+    await github(url,"PUT",{
+      message:"Upload team image",
+      content: base64.split(",")[1],
+      branch: BRANCH
+    });
+
+    if(task.oldPath && task.oldPath !== task.path){
+      await deleteImageByPath(task.oldPath);
+    }
+  }
+
+  teamData = updated;
+  await saveTeam();
+});
 
 loadTeam();

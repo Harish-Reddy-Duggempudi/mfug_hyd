@@ -37,6 +37,7 @@ const preview = document.getElementById("preview");
 
 const saveDraftBtn = document.getElementById("saveDraft");
 const publishBtn = document.getElementById("publishEvent");
+const saveAllBtn = document.getElementById("saveAllEvents");
 
 const title = document.getElementById("title");
 const date = document.getElementById("date");
@@ -229,6 +230,22 @@ function getTypeBadge(type){
   return `<span class="px-2 py-1 text-xs rounded ${map[type]||"bg-gray-100"}">${type}</span>`;
 }
 
+function renderTypeOptions(selected){
+  const types = ["Workshop", "Meetup", "Hands-on", "Webinar", "Hackathon"];
+  return types.map(t => `
+    <option value="${t}" ${t === selected ? "selected" : ""}>${t}</option>
+  `).join("");
+}
+
+function buildDisplayDate(startValue, endValue){
+  const start = new Date(startValue);
+  const end = endValue ? new Date(endValue) : null;
+
+  return end
+    ? `${start.toDateString()} – ${end.toDateString()}`
+    : start.toDateString();
+}
+
 /* ================= RENDER ================= */
 
 function render(){
@@ -236,33 +253,75 @@ function render(){
 
   if(!events.length){
     table.innerHTML = `
-      <tr>
-        <td colspan="6" class="py-6 text-gray-400 text-center">
-          No events added yet
-        </td>
-      </tr>`;
+      <div class="py-6 text-gray-400 text-center">
+        No events added yet
+      </div>`;
     return;
   }
 
   events.forEach((e,i)=>{
     table.innerHTML += `
-      <tr>
-        <td class="p-3"><img src="/${e.image}" class="w-20 h-12 rounded object-cover"></td>
-        <td class="p-3 font-semibold">${e.title}</td>
-        <td class="p-3 text-gray-600">${e.displayDate}</td>
-        <td class="p-3">${getTypeBadge(e.type)}</td>
-        <td class="p-3">
-          <span class="px-2 py-1 text-xs rounded ${
-            e.status==="published"
-              ? "bg-green-100 text-green-600"
-              : "bg-yellow-100 text-yellow-600"
-          }">${e.status}</span>
-        </td>
-        <td class="p-3 text-right space-x-3">
-          <button onclick="editEvent(${i})" class="text-cyan-600">Edit</button>
+      <div class="border rounded-lg p-4 bg-white shadow-sm" data-event-row data-index="${i}">
+        <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4">
+          <div>
+            <img src="/${e.image}" class="w-full h-48 rounded-lg object-cover shadow">
+            <input class="mt-2 border p-2 rounded w-full text-xs" data-field="image" value="${e.image}">
+            <input type="file" class="mt-2 text-xs w-full" data-image-file accept="image/*">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-500">Title</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="title" value="${e.title}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Location</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="location" value="${e.location || ""}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Start Date</label>
+              <input type="date" class="border p-2 rounded w-full text-xs" data-field="date" value="${e.date}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">End Date</label>
+              <input type="date" class="border p-2 rounded w-full text-xs" data-field="endDate" value="${e.endDate || ""}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Type</label>
+              <select class="border p-2 rounded w-full text-xs" data-field="type">
+                ${renderTypeOptions(e.type)}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Status</label>
+              <select class="border p-2 rounded w-full text-xs" data-field="status">
+                <option value="published" ${e.status === "published" ? "selected" : ""}>published</option>
+                <option value="draft" ${e.status === "draft" ? "selected" : ""}>draft</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Register</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="register" value="${e.register || ""}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Know More</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="knowMore" value="${e.knowMore || ""}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Photos</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="photos" value="${e.photos || ""}">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Recording</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="recording" value="${e.recording || ""}">
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-end">
           <button onclick="deleteEvent(${i})" class="text-red-600">Delete</button>
-        </td>
-      </tr>`;
+        </div>
+      </div>`;
   });
 }
 
@@ -297,5 +356,83 @@ window.deleteEvent = async i =>{
 };
 
 /* ================= INIT ================= */
+
+saveAllBtn.addEventListener("click", async () => {
+  if(!confirm("Save all event changes?")) return;
+
+  const rows = Array.from(document.querySelectorAll("[data-event-row]"));
+  const updated = [];
+  const uploads = [];
+
+  rows.forEach((row, idx) => {
+    const titleValue = row.querySelector("[data-field='title']")?.value.trim() || "";
+    const dateValue = row.querySelector("[data-field='date']")?.value || "";
+    const endDateValue = row.querySelector("[data-field='endDate']")?.value || "";
+    const locationValue = row.querySelector("[data-field='location']")?.value.trim() || "";
+    const typeValue = row.querySelector("[data-field='type']")?.value || "";
+    const statusValue = row.querySelector("[data-field='status']")?.value || "draft";
+    const registerValue = row.querySelector("[data-field='register']")?.value.trim() || "";
+    const knowMoreValue = row.querySelector("[data-field='knowMore']")?.value.trim() || "";
+    const photosValue = row.querySelector("[data-field='photos']")?.value.trim() || "";
+    const recordingValue = row.querySelector("[data-field='recording']")?.value.trim() || "";
+
+    const imageInput = row.querySelector("[data-field='image']");
+    const fileInput = row.querySelector("[data-image-file]");
+
+    let imagePathValue = imageInput?.value.trim() || events[idx]?.image || DEFAULT_IMAGE;
+    const file = fileInput?.files?.[0];
+
+    if(file){
+      const safeName = file.name.replace(/\s+/g, "-");
+      imagePathValue = `images/events/${Date.now()}-${idx}-${safeName}`;
+      uploads.push({
+        file,
+        path: imagePathValue,
+        oldPath: events[idx]?.image
+      });
+    }
+
+    const displayDate = dateValue
+      ? buildDisplayDate(dateValue, endDateValue)
+      : (events[idx]?.displayDate || "");
+
+    const yearValue = dateValue
+      ? new Date(dateValue).getFullYear().toString()
+      : (events[idx]?.year || "");
+
+    updated.push({
+      title: titleValue,
+      date: dateValue,
+      endDate: endDateValue || null,
+      displayDate,
+      location: locationValue || "TBA",
+      type: typeValue,
+      register: registerValue,
+      knowMore: knowMoreValue,
+      photos: photosValue,
+      recording: recordingValue,
+      year: yearValue,
+      image: imagePathValue,
+      status: statusValue
+    });
+  });
+
+  for(const task of uploads){
+    const base64 = await toBase64(task.file);
+    const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${task.path}`;
+    await github(url,"PUT",{
+      message:"Upload event image",
+      content: base64.split(",")[1],
+      branch: BRANCH
+    });
+
+    if(task.oldPath && task.oldPath !== task.path){
+      await safeDeleteImage(task.oldPath);
+    }
+  }
+
+  events = updated;
+  await saveEvents();
+});
 
 loadEvents();

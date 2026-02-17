@@ -626,6 +626,220 @@
 
 </section>
 
+<!-- ========== SPEAKER EVENTS MODAL ========== -->
+<div id="speakerModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-4">
+  <div class="bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-2xl w-full border border-cyan-500/20 flex flex-col max-h-[95vh] md:max-h-[90vh]">
+    
+    <!-- HEADER WITH GRADIENT - FIXED -->
+    <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border-b border-cyan-500/20 p-4 md:p-8 flex-shrink-0">
+      <div class="flex gap-3 md:gap-6 items-start">
+        <img id="modalSpeakerImage" class="w-20 h-20 md:w-32 md:h-32 rounded-2xl object-cover ring-2 ring-cyan-400/30 shadow-lg flex-shrink-0" src="">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1 md:mb-2 flex-wrap">
+            <h2 id="modalSpeakerName" class="text-lg md:text-3xl font-bold bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent break-words"></h2>
+          </div>
+          <p id="modalSpeakerRole" class="text-sm md:text-lg text-cyan-400 font-semibold mb-0.5 md:mb-1 truncate"></p>
+          <p id="modalSpeakerCompany" class="text-xs md:text-sm text-gray-400 mb-2 md:mb-4 truncate"></p>
+          
+          <div class="flex flex-wrap gap-1 md:gap-2" id="modalBadges">
+          </div>
+        </div>
+        <button onclick="document.getElementById('speakerModal').classList.add('hidden')" 
+                class="text-gray-400 hover:text-white hover:bg-white/10 w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center transition duration-200 text-lg md:text-2xl flex-shrink-0">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT - SCROLLABLE -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
+      <h3 class="text-sm md:text-lg font-bold text-cyan-400 mb-3 md:mb-6 flex items-center gap-2">
+        <i class="fas fa-calendar-check text-cyan-500 text-xs md:text-base"></i>
+        <span id="modalEventsTitle">All Speaking Events</span>
+      </h3>
+      <div id="modalEventsList" class="space-y-2 md:space-y-3">
+      </div>
+    </div>
+
+    <!-- FOOTER BUTTONS - FIXED -->
+    <div class="border-t border-white/10 p-3 md:p-8 bg-white/5 rounded-b-2xl flex flex-col md:flex-row gap-2 md:gap-3 flex-shrink-0">
+      <a id="modalLinkedin" href="#" target="_blank" 
+         class="flex-1 py-2.5 md:py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white rounded-lg font-semibold text-center transition duration-300 shadow-lg hover:shadow-blue-500/50 text-sm md:text-base">
+        <i class="fab fa-linkedin mr-1 md:mr-2"></i>View LinkedIn
+      </a>
+      <button onclick="document.getElementById('speakerModal').classList.add('hidden')" 
+              class="flex-1 py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm md:text-base">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SPONSOR MODAL ========== -->
+<div id="sponsorModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-4">
+  <div class="bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-md w-full border border-cyan-500/15 flex flex-col max-h-[95vh] md:max-h-[90vh]">
+    
+    <!-- HEADER WITH GRADIENT - FIXED -->
+    <div class="bg-gradient-to-r from-cyan-500/5 to-blue-500/5 border-b border-cyan-500/15 p-6 md:p-8 flex-shrink-0">
+      <div class="flex gap-3 md:gap-6 items-start justify-between">
+        <div class="flex-1 flex items-center justify-center">
+          <img id="modalSponsorImage" class="h-24 md:h-32 object-contain rounded-lg" src="">
+        </div>
+        <button onclick="document.getElementById('sponsorModal').classList.add('hidden')" 
+                class="text-gray-400 hover:text-white hover:bg-white/10 w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center transition duration-200 text-lg md:text-2xl flex-shrink-0">
+          ✕
+        </button>
+      </div>
+      <h2 id="modalSponsorName" class="text-lg md:text-2xl font-bold bg-gradient-to-r from-cyan-200 to-blue-200 bg-clip-text text-transparent break-words text-center mt-3 md:mt-4"></h2>
+    </div>
+
+    <!-- CONTENT - SCROLLABLE -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
+      <!-- Sponsored Events -->
+      <div class="mb-6">
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-calendar-check text-cyan-400 text-xs md:text-base"></i>
+          <span>Sponsored Events</span>
+        </h3>
+        <div id="modalSponsorEvents" class="space-y-2">
+          <p class="text-xs md:text-sm text-gray-400">Loading events...</p>
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-share-alt text-cyan-400 text-xs md:text-base"></i>
+          <span>Connect With Us</span>
+        </h3>
+        <div id="modalSponsorSocial" class="flex flex-wrap gap-2 md:gap-3">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-xs md:text-sm transition hidden" id="socialLinkedin">
+            <i class="fab fa-linkedin mr-1"></i>LinkedIn
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 rounded-lg text-xs md:text-sm transition hidden" id="socialInstagram">
+            <i class="fab fa-instagram mr-1"></i>Instagram
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-sky-400/10 hover:bg-sky-400/20 text-sky-200 rounded-lg text-xs md:text-sm transition hidden" id="socialTwitter">
+            <i class="fab fa-twitter mr-1"></i>Twitter
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-slate-400/10 hover:bg-slate-400/20 text-slate-200 rounded-lg text-xs md:text-sm transition hidden" id="socialWebsite">
+            <i class="fas fa-globe mr-1"></i>Website
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER BUTTONS - FIXED -->
+    <div class="border-t border-white/10 p-3 md:p-8 bg-white/5 rounded-b-2xl flex flex-col gap-2 md:gap-3 flex-shrink-0">
+      <button onclick="document.getElementById('sponsorModal').classList.add('hidden')" 
+              class="w-full py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm md:text-base">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== COLLEGE PARTNER MODAL ========== -->
+<div id="partnerModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-4">
+  <div class="bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-md w-full border border-cyan-500/15 flex flex-col max-h-[95vh] md:max-h-[90vh]">
+    
+    <!-- HEADER WITH GRADIENT - FIXED -->
+    <div class="bg-gradient-to-r from-cyan-500/5 to-blue-500/5 border-b border-cyan-500/15 p-6 md:p-8 flex-shrink-0">
+      <div class="flex gap-3 md:gap-6 items-start justify-between">
+        <div class="flex-1 flex items-center justify-center">
+          <img id="modalPartnerImage" class="h-24 md:h-32 object-contain rounded-lg" src="">
+        </div>
+        <button onclick="document.getElementById('partnerModal').classList.add('hidden')" 
+                class="text-gray-400 hover:text-white hover:bg-white/10 w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center transition duration-200 text-lg md:text-2xl flex-shrink-0">
+          ✕
+        </button>
+      </div>
+      <h2 id="modalPartnerName" class="text-lg md:text-2xl font-bold bg-gradient-to-r from-cyan-200 to-blue-200 bg-clip-text text-transparent break-words text-center mt-3 md:mt-4"></h2>
+    </div>
+
+    <!-- CONTENT - SCROLLABLE -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
+      <!-- Partnered Events -->
+      <div class="mb-6">
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-calendar-check text-cyan-400 text-xs md:text-base"></i>
+          <span>Partnered Events</span>
+        </h3>
+        <div id="modalPartnerEvents" class="space-y-2">
+          <p class="text-xs md:text-sm text-gray-400">Loading events...</p>
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-share-alt text-cyan-400 text-xs md:text-base"></i>
+          <span>Connect With Us</span>
+        </h3>
+        <div id="modalPartnerSocial" class="flex flex-wrap gap-2 md:gap-3">
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-xs md:text-sm transition hidden" id="partnerLinkedin">
+            <i class="fab fa-linkedin mr-1"></i>LinkedIn
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 rounded-lg text-xs md:text-sm transition hidden" id="partnerInstagram">
+            <i class="fab fa-instagram mr-1"></i>Instagram
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-sky-400/10 hover:bg-sky-400/20 text-sky-200 rounded-lg text-xs md:text-sm transition hidden" id="partnerTwitter">
+            <i class="fab fa-twitter mr-1"></i>Twitter
+          </a>
+          <a href="#" class="px-3 md:px-4 py-2 md:py-2.5 bg-slate-400/10 hover:bg-slate-400/20 text-slate-200 rounded-lg text-xs md:text-sm transition hidden" id="partnerWebsite">
+            <i class="fas fa-globe mr-1"></i>Website
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER BUTTONS - FIXED -->
+    <div class="border-t border-white/10 p-3 md:p-8 bg-white/5 rounded-b-2xl flex flex-col gap-2 md:gap-3 flex-shrink-0">
+      <button onclick="document.getElementById('partnerModal').classList.add('hidden')" 
+              class="w-full py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm md:text-base">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Hide scrollbar but keep scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+</style>
+</style>
+
     <!-- ========== MICROSOFT FABRIC COMMUNITY SECTION ========== -->
     <section class="max-w-6xl mx-auto px-4 py-6">
         <div class="bg-[var(--card-bg)] rounded-2xl p-6 flex flex-col items-center gap-4 text-center">
@@ -1556,11 +1770,9 @@ fetch('data/sponsors.json')
 
     sponsors.forEach(s => {
 
-      const a = document.createElement("a");
-      a.href = s.link;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.className = "flex items-center justify-center p-3 bg-white/5 rounded-lg transition hover:bg-white/10";
+      const btn = document.createElement("button");
+      btn.className = "flex items-center justify-center p-3 bg-white/10 border border-white/10 rounded-lg transition hover:bg-white/20 hover:border-white/30 cursor-pointer";
+      btn.onclick = () => showSponsorModal(s);
 
       const img = document.createElement("img");
       img.src = s.image;
@@ -1568,8 +1780,8 @@ fetch('data/sponsors.json')
       img.className = "h-16 object-contain";
       img.loading = "lazy";
 
-      a.appendChild(img);
-      box.appendChild(a);
+      btn.appendChild(img);
+      box.appendChild(btn);
 
     });
 
@@ -1737,6 +1949,165 @@ function getInitialCount(){
   return window.innerWidth >= 768 ? 9 : 6;
 }
 
+/* SHOW SPEAKER MODAL */
+function showSpeakerModal(speaker){
+  const modal = document.getElementById("speakerModal");
+  
+  document.getElementById("modalSpeakerImage").src = speaker.image;
+  document.getElementById("modalSpeakerName").textContent = speaker.name;
+  document.getElementById("modalSpeakerRole").textContent = speaker.role;
+  document.getElementById("modalSpeakerCompany").textContent = speaker.company;
+  document.getElementById("modalLinkedin").href = speaker.linkedin;
+  
+  // Set title with count
+  document.getElementById("modalEventsTitle").textContent = `All Speaking Events (${speaker.spokeAt.length} total)`;
+  
+  // Add badges
+  const badgesHtml = speaker.type.map(t => {
+    if(t === "speaker"){
+      return `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-blue-500/20 text-blue-400 border border-blue-400/30 font-medium whitespace-nowrap">Speaker</span>`;
+    }
+    if(t === "mentor"){
+      return `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-green-500/20 text-green-400 border border-green-400/30 font-medium whitespace-nowrap">Mentor</span>`;
+    }
+    return "";
+  }).join("");
+  
+  // Add sessions count badge next to speaker/mentor badges
+  const sessionsBadge = speaker.spokeAt && speaker.spokeAt.length > 0 
+    ? `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-purple-500/20 text-purple-400 border border-purple-400/30 font-medium whitespace-nowrap"><i class="fas fa-microphone mr-1"></i>${speaker.spokeAt.length} Sessions</span>`
+    : "";
+  
+  document.getElementById("modalBadges").innerHTML = badgesHtml + sessionsBadge;
+  
+  const eventsList = document.getElementById("modalEventsList");
+  eventsList.innerHTML = speaker.spokeAt.map((event, idx) => `
+    <div class="flex items-start gap-2 md:gap-4 p-3 md:p-4 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 rounded-lg md:rounded-xl border border-cyan-500/20 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition duration-300 group">
+      <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 text-white text-xs md:text-sm font-bold flex-shrink-0 shadow-lg">
+        ${idx + 1}
+      </div>
+      <div class="flex-1 pt-0.5 min-w-0">
+        <div class="text-sm md:text-base text-gray-200 font-medium group-hover:text-cyan-300 transition break-words">${event}</div>
+      </div>
+      <i class="fas fa-calendar-check text-cyan-400/50 group-hover:text-cyan-400 transition mt-1 text-xs md:text-sm flex-shrink-0"></i>
+    </div>
+  `).join("");
+  
+  modal.classList.remove("hidden");
+}
+
+/* CLOSE MODAL ON BACKGROUND CLICK */
+document.getElementById("speakerModal")?.addEventListener("click", (e) => {
+  if(e.target.id === "speakerModal"){
+    document.getElementById("speakerModal").classList.add("hidden");
+  }
+});
+
+/* SPONSOR MODAL */
+function showSponsorModal(sponsor){
+  const modal = document.getElementById("sponsorModal");
+  
+  document.getElementById("modalSponsorImage").src = sponsor.image;
+  document.getElementById("modalSponsorName").textContent = sponsor.name;
+  
+  const eventsEl = document.getElementById("modalSponsorEvents");
+  if(sponsor.events && sponsor.events.length > 0){
+    eventsEl.innerHTML = sponsor.events.map((event, idx) => `
+      <div class="flex items-start gap-2 p-2 bg-white/10 hover:bg-white/20 rounded-lg border border-white/10 transition">
+        <div class="w-6 h-6 flex items-center justify-center rounded-full bg-cyan-500/80 text-white text-[10px] font-semibold flex-shrink-0">
+          ${idx + 1}
+        </div>
+        <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+      </div>
+    `).join("");
+  } else {
+    eventsEl.innerHTML = `<p class="text-xs md:text-sm text-gray-400">No sponsored events listed yet.</p>`;
+  }
+  
+  const social = sponsor.social || {};
+  const linkedinEl = document.getElementById("socialLinkedin");
+  const instagramEl = document.getElementById("socialInstagram");
+  const twitterEl = document.getElementById("socialTwitter");
+  const websiteEl = document.getElementById("socialWebsite");
+  
+  const resetSocial = (el, href) => {
+    if(href){
+      el.href = href;
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.classList.remove("hidden");
+    } else {
+      el.classList.add("hidden");
+    }
+  };
+  
+  resetSocial(linkedinEl, social.linkedin);
+  resetSocial(instagramEl, social.instagram);
+  resetSocial(twitterEl, social.twitter);
+  resetSocial(websiteEl, social.website || sponsor.link);
+  
+  modal.classList.remove("hidden");
+}
+
+/* CLOSE SPONSOR MODAL ON BACKGROUND CLICK */
+document.getElementById("sponsorModal")?.addEventListener("click", (e) => {
+  if(e.target.id === "sponsorModal"){
+    document.getElementById("sponsorModal").classList.add("hidden");
+  }
+});
+
+/* COLLEGE PARTNER MODAL */
+function showPartnerModal(partner){
+  const modal = document.getElementById("partnerModal");
+
+  document.getElementById("modalPartnerImage").src = partner.image;
+  document.getElementById("modalPartnerName").textContent = partner.name;
+
+  const eventsEl = document.getElementById("modalPartnerEvents");
+  if(partner.events && partner.events.length > 0){
+    eventsEl.innerHTML = partner.events.map((event, idx) => `
+      <div class="flex items-start gap-2 p-2 bg-white/10 hover:bg-white/20 rounded-lg border border-white/10 transition">
+        <div class="w-6 h-6 flex items-center justify-center rounded-full bg-cyan-500/80 text-white text-[10px] font-semibold flex-shrink-0">
+          ${idx + 1}
+        </div>
+        <div class="text-xs md:text-sm text-gray-200 break-words">${event}</div>
+      </div>
+    `).join("");
+  } else {
+    eventsEl.innerHTML = `<p class="text-xs md:text-sm text-gray-400">No partnered events listed yet.</p>`;
+  }
+
+  const social = partner.social || {};
+  const linkedinEl = document.getElementById("partnerLinkedin");
+  const instagramEl = document.getElementById("partnerInstagram");
+  const twitterEl = document.getElementById("partnerTwitter");
+  const websiteEl = document.getElementById("partnerWebsite");
+
+  const resetSocial = (el, href) => {
+    if(href){
+      el.href = href;
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.classList.remove("hidden");
+    } else {
+      el.classList.add("hidden");
+    }
+  };
+
+  resetSocial(linkedinEl, social.linkedin);
+  resetSocial(instagramEl, social.instagram);
+  resetSocial(twitterEl, social.twitter);
+  resetSocial(websiteEl, social.website || partner.link);
+
+  modal.classList.remove("hidden");
+}
+
+/* CLOSE PARTNER MODAL ON BACKGROUND CLICK */
+document.getElementById("partnerModal")?.addEventListener("click", (e) => {
+  if(e.target.id === "partnerModal"){
+    document.getElementById("partnerModal").classList.add("hidden");
+  }
+});
 
 function renderSpeakersLimited(list){
 
@@ -1758,7 +2129,8 @@ function renderSpeakersLimited(list){
   visibleItems.forEach(p => {
 
     const card = document.createElement("div");
-    card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom";
+    card.className = "bg-[var(--card-bg)] rounded-xl p-4 flex items-center gap-4 hover-zoom cursor-pointer";
+    card.onclick = () => showSpeakerModal(p);
 
     card.innerHTML = `
       <img src="${p.image}" 
@@ -1805,8 +2177,31 @@ function renderSpeakersLimited(list){
 
   }).join("")}
 
+  ${p.spokeAt && p.spokeAt.length > 0 ? `
+    <span class="px-2 py-0.5 text-[10px] rounded-full 
+                 bg-purple-500/20 text-purple-400 border border-purple-400/30">
+      🎤 ${p.spokeAt.length} Sessions
+    </span>
+  ` : ""}
+
 </div>
 
+${p.spokeAt && p.spokeAt.length > 0 ? `
+  <div class="mt-2 space-y-1">
+    ${p.spokeAt.slice(-2).map(event => `
+      <div class="flex items-center gap-2 text-[10px] text-gray-300">
+        <i class="fas fa-calendar text-gray-400"></i>
+        <span class="break-words">Spoke at: ${event}</span>
+      </div>
+    `).join("")}
+    ${p.spokeAt.length > 2 ? `
+      <div class="flex items-center gap-2 text-[10px] text-cyan-300 font-medium">
+        <i class="fas fa-star text-cyan-400"></i>
+        <span>+${p.spokeAt.length - 2} more events</span>
+      </div>
+    ` : ""}
+  </div>
+` : ""}
 
       </div>
 
@@ -2293,22 +2688,20 @@ fetch('data/college-partners.json')
 
     partners.forEach(p => {
 
-  const a = document.createElement("a");
-  a.href = p.link;          // website opens on click
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.className = "flex items-center justify-center p-3 bg-white/5 rounded-lg transition hover:bg-white/10";
+  const btn = document.createElement("button");
+  btn.className = "flex items-center justify-center p-3 bg-white/10 border border-white/10 rounded-lg transition hover:bg-white/20 hover:border-white/30 cursor-pointer";
+  btn.onclick = () => showPartnerModal(p);
 
 
   const img = document.createElement("img");
-img.src = p.image;
-img.alt = p.name;
-img.className = "h-16 object-contain";   // 👈 EXACT same as sponsors
-img.loading = "lazy";
+  img.src = p.image;
+  img.alt = p.name;
+  img.className = "h-16 object-contain";   // 👈 EXACT same as sponsors
+  img.loading = "lazy";
 
 
-  a.appendChild(img);
-  box.appendChild(a);
+  btn.appendChild(img);
+  box.appendChild(btn);
 
 });
 
