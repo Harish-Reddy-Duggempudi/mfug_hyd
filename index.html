@@ -1959,8 +1959,11 @@ function showSpeakerModal(speaker){
   document.getElementById("modalSpeakerCompany").textContent = speaker.company;
   document.getElementById("modalLinkedin").href = speaker.linkedin;
   
+  // Ensure spokeAt is an array
+  const spokeAtArray = speaker.spokeAt && Array.isArray(speaker.spokeAt) ? speaker.spokeAt : [];
+  
   // Set title with count
-  document.getElementById("modalEventsTitle").textContent = `All Speaking Events (${speaker.spokeAt.length} total)`;
+  document.getElementById("modalEventsTitle").textContent = `All Speaking Events (${spokeAtArray.length} total)`;
   
   // Add badges
   const badgesHtml = speaker.type.map(t => {
@@ -1974,14 +1977,14 @@ function showSpeakerModal(speaker){
   }).join("");
   
   // Add sessions count badge next to speaker/mentor badges
-  const sessionsBadge = speaker.spokeAt && speaker.spokeAt.length > 0 
-    ? `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-purple-500/20 text-purple-400 border border-purple-400/30 font-medium whitespace-nowrap"><i class="fas fa-microphone mr-1"></i>${speaker.spokeAt.length} Sessions</span>`
+  const sessionsBadge = spokeAtArray.length > 0 
+    ? `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-purple-500/20 text-purple-400 border border-purple-400/30 font-medium whitespace-nowrap"><i class="fas fa-microphone mr-1"></i>${spokeAtArray.length} Sessions</span>`
     : "";
   
   document.getElementById("modalBadges").innerHTML = badgesHtml + sessionsBadge;
   
   const eventsList = document.getElementById("modalEventsList");
-  eventsList.innerHTML = speaker.spokeAt.map((event, idx) => `
+  eventsList.innerHTML = spokeAtArray.map((event, idx) => `
     <div class="flex items-start gap-2 md:gap-4 p-3 md:p-4 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 rounded-lg md:rounded-xl border border-cyan-500/20 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition duration-300 group">
       <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 text-white text-xs md:text-sm font-bold flex-shrink-0 shadow-lg">
         ${idx + 1}
@@ -2205,7 +2208,7 @@ ${p.spokeAt && p.spokeAt.length > 0 ? `
 
       </div>
 
-      <a href="${p.linkedin}" target="_blank"
+      <a href="${p.linkedin}" target="_blank" onclick="event.stopPropagation()"
          class="text-gray-400 social-link linkedin text-gray-400 transition">
         <i class="fab fa-linkedin text-lg"></i>
       </a>
