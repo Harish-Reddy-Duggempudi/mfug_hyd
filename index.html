@@ -1578,32 +1578,56 @@ if(!isUpcoming){
       let actions = "";
 
       if (isUpcoming) {
-        actions = `
-          <div class="mt-3 flex items-center justify-between">
-            <div>
-              <div class="text-[10px] text-gray-400">Starts In</div>
-              <div id="countdown-${i}" class="mono text-white font-medium text-sm"></div>
+        const actionLinks = [];
+        if (e.register) {
+          actionLinks.push(`
+            <a href="${e.register}" target="_blank"
+              class="text-sm px-3 py-1 rounded bg-cyan-400 text-black font-medium">
+              Register
+            </a>
+          `);
+        }
+        if (e.knowMore) {
+          actionLinks.push(`
+            <a href="${e.knowMore}" target="_blank"
+              class="text-sm text-cyan-300 hover:underline">
+              Know More
+            </a>
+          `);
+        }
+
+        actions = actionLinks.length
+          ? `
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-gray-400">Starts In</div>
+                <div id="countdown-${i}" class="mono text-white font-medium text-sm"></div>
+              </div>
+              <div class="flex gap-3">
+                ${actionLinks.join("")}
+              </div>
             </div>
-            <div class="flex gap-3">
-              <a href="${e.register || e.knowMore}" target="_blank"
-                class="text-sm px-3 py-1 rounded bg-cyan-400 text-black font-medium">
-                Register
-              </a>
-              <a href="${e.knowMore}" target="_blank"
-                class="text-sm text-cyan-300 hover:underline">
-                Know More
-              </a>
-            </div>
-          </div>
-        `;
+          `
+          : "";
       } else {
-        actions = `
-          <div class="mt-2 flex gap-3">
-            <a href="${e.knowMore}" target="_blank" class="text-sm text-cyan-300 hover:underline">Know More</a>
-            ${e.photos ? `<a href="${e.photos}" target="_blank" class="text-sm text-gray-300 hover:underline">Photos</a>` : ""}
-            ${e.recording ? `<a href="${e.recording}" target="_blank" class="text-sm text-gray-300 hover:underline">Recording</a>` : ""}
-          </div>
-        `;
+        const actionLinks = [];
+        if (e.knowMore) {
+          actionLinks.push(`<a href="${e.knowMore}" target="_blank" class="text-sm text-cyan-300 hover:underline">Know More</a>`);
+        }
+        if (e.photos) {
+          actionLinks.push(`<a href="${e.photos}" target="_blank" class="text-sm text-gray-300 hover:underline">Photos</a>`);
+        }
+        if (e.recording) {
+          actionLinks.push(`<a href="${e.recording}" target="_blank" class="text-sm text-gray-300 hover:underline">Recording</a>`);
+        }
+
+        actions = actionLinks.length
+          ? `
+            <div class="mt-2 flex gap-3">
+              ${actionLinks.join("")}
+            </div>
+          `
+          : "";
       }
 
 card.innerHTML = `
@@ -2664,11 +2688,11 @@ coreTrack.innerHTML = "";
     cores.forEach(m => {
 
       const card = document.createElement("div");
-      card.className = "core-card bg-[var(--card-bg)] p-4 rounded-lg text-center min-w-[200px]";
+      card.className = "core-card bg-[var(--card-bg)] p-3 rounded-lg text-center w-full";
       card.onclick = () => showTeamModal(m);
 
       card.innerHTML = `
-        <img class="mx-auto w-28 h-28 rounded-full object-cover" 
+        <img class="mx-auto w-24 h-24 rounded-full object-cover" 
              src="${m.image}" loading="lazy" alt="${m.name}">
 
         <div class="mt-3 text-base font-medium text-white">${m.name}</div>

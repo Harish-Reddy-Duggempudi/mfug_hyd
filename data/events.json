@@ -1,5 +1,21 @@
 [
   {
+  "title": "Fabrix On Tour - JBREC",
+  "date": "2026-02-21",
+  "endDate": "2026-02-21",
+  "displayDate": "Sat Feb 21 2026",
+  "location": "Joginpally B.R. Engineering College, Hyderabad",
+  "image": "images/events/fabrix-on-tour-jbrec.png",
+  "year": "2026",
+  "type": "Meetup",
+  "register": "https://www.commudle.com/fill-form/4473",
+  "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/fabrix-on-tour-jbrec",
+  "photos": "",
+  "recording": "",
+  "status": "published"
+},
+
+  {
     "title": "Fabric Futures - Data & AI Career Launchpad",
     "date": "2026-02-07",
     "endDate": "2026-02-08",
