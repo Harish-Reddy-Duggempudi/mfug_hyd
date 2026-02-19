@@ -78,6 +78,34 @@ function toBase64(file){
   });
 }
 
+function toDateInputValue(value){
+  if(!value) return "";
+  const str = String(value).trim();
+  const match = str.match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : "";
+}
+
+function parseDateSafe(value){
+  const dateValue = toDateInputValue(value);
+  if(!dateValue) return null;
+
+  const [year, month, day] = dateValue.split("-").map(Number);
+  if(!year || !month || !day) return null;
+
+  return new Date(year, month - 1, day);
+}
+
+function getDisplayDate(startValue, endValue){
+  const start = parseDateSafe(startValue);
+  const end = parseDateSafe(endValue);
+
+  if(!start) return "";
+
+  return end
+    ? `${start.toDateString()} – ${end.toDateString()}`
+    : start.toDateString();
+}
+
 /* ================= SAFE IMAGE DELETE ================= */
 
 async function safeDeleteImage(path){
@@ -162,16 +190,19 @@ imageFile.addEventListener("change", async ()=>{
 /* ================= BUILD EVENT ================= */
 
 function buildEvent(status){
-  const start = new Date(date.value);
-  const end = endDate.value ? new Date(endDate.value) : null;
+  const startDateValue = toDateInputValue(date.value);
+  const endDateValue = toDateInputValue(endDate.value);
+  const start = parseDateSafe(startDateValue);
+
+  if(!start){
+    return null;
+  }
 
   return {
     title: title.value.trim(),
-    date: date.value,
-    endDate: endDate.value || null,
-    displayDate: end
-      ? `${start.toDateString()} – ${end.toDateString()}`
-      : start.toDateString(),
+    date: startDateValue,
+    endDate: endDateValue || null,
+    displayDate: getDisplayDate(startDateValue, endDateValue),
     location: location.value.trim() || "TBA",
     type: type.value,
     register: register.value || "",
@@ -196,12 +227,18 @@ async function saveWithStatus(status){
     return alert("End date cannot be before start date");
   }
 
+  const built = buildEvent(status);
+
+  if(!built){
+    return alert("Select a valid start date");
+  }
+
   if(editIndex === null){
-    events.unshift(buildEvent(status));
+    events.unshift(built);
   } else {
     events[editIndex] = {
       ...events[editIndex],
-      ...buildEvent(status),
+      ...built,
       status
     };
     editIndex = null;
@@ -238,12 +275,7 @@ function renderTypeOptions(selected){
 }
 
 function buildDisplayDate(startValue, endValue){
-  const start = new Date(startValue);
-  const end = endValue ? new Date(endValue) : null;
-
-  return end
-    ? `${start.toDateString()} – ${end.toDateString()}`
-    : start.toDateString();
+  return getDisplayDate(startValue, endValue);
 }
 
 /* ================= RENDER ================= */
@@ -280,11 +312,11 @@ function render(){
             </div>
             <div>
               <label class="text-xs text-gray-500">Start Date</label>
-              <input type="date" class="border p-2 rounded w-full text-xs" data-field="date" value="${e.date}">
+              <input type="date" class="border p-2 rounded w-full text-xs" data-field="date" value="${toDateInputValue(e.date)}">
             </div>
             <div>
               <label class="text-xs text-gray-500">End Date</label>
-              <input type="date" class="border p-2 rounded w-full text-xs" data-field="endDate" value="${e.endDate || ""}">
+              <input type="date" class="border p-2 rounded w-full text-xs" data-field="endDate" value="${toDateInputValue(e.endDate)}">
             </div>
             <div>
               <label class="text-xs text-gray-500">Type</label>
@@ -331,8 +363,8 @@ window.editEvent = i =>{
   const e = events[i];
 
   title.value = e.title;
-  date.value = e.date;
-  endDate.value = e.endDate || "";
+  date.value = toDateInputValue(e.date);
+  endDate.value = toDateInputValue(e.endDate);
   location.value = e.location;
   type.value = e.type;
   register.value = e.register;
@@ -366,8 +398,8 @@ saveAllBtn.addEventListener("click", async () => {
 
   rows.forEach((row, idx) => {
     const titleValue = row.querySelector("[data-field='title']")?.value.trim() || "";
-    const dateValue = row.querySelector("[data-field='date']")?.value || "";
-    const endDateValue = row.querySelector("[data-field='endDate']")?.value || "";
+    const dateValue = toDateInputValue(row.querySelector("[data-field='date']")?.value || "");
+    const endDateValue = toDateInputValue(row.querySelector("[data-field='endDate']")?.value || "");
     const locationValue = row.querySelector("[data-field='location']")?.value.trim() || "";
     const typeValue = row.querySelector("[data-field='type']")?.value || "";
     const statusValue = row.querySelector("[data-field='status']")?.value || "draft";
@@ -397,7 +429,7 @@ saveAllBtn.addEventListener("click", async () => {
       : (events[idx]?.displayDate || "");
 
     const yearValue = dateValue
-      ? new Date(dateValue).getFullYear().toString()
+      ? (parseDateSafe(dateValue)?.getFullYear().toString() || "")
       : (events[idx]?.year || "");
 
     updated.push({

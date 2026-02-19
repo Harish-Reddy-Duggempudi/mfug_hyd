@@ -6,124 +6,204 @@
 <title>MFUGH Admin Login</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  font-family: "Segoe UI", Arial, sans-serif;
+*{box-sizing:border-box}
+
+:root{
+  --bg:#020617;
+  --card:#0f172a;
+  --muted:#94a3b8;
+  --line:#1e293b;
+  --text:#e2e8f0;
+  --text-soft:#cbd5e1;
+  --primary:#3b82f6;
+  --primary-2:#2563eb;
+  --danger:#f87171;
 }
 
 body{
-  background:linear-gradient(135deg,#0f172a,#1e293b);
-  height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(37,99,235,.22) 0%, rgba(37,99,235,0) 58%),
+    radial-gradient(900px 520px at -10% 110%, rgba(14,165,233,.18) 0%, rgba(14,165,233,0) 58%),
+    var(--bg);
+  padding:20px;
 }
 
-/* CARD */
+.login-shell{
+  width:min(980px,100%);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  border:1px solid rgba(148,163,184,.2);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(2,6,23,.65);
+  background:rgba(2,6,23,.75);
+  backdrop-filter:blur(10px);
+}
+
+.login-side{
+  padding:46px 42px;
+  background:linear-gradient(155deg, rgba(59,130,246,.18), rgba(30,41,59,.55));
+}
+
+.login-side h1{
+  margin:0 0 14px;
+  font-size:34px;
+  line-height:1.1;
+  color:#f8fafc;
+}
+
+.login-side p{
+  margin:0;
+  color:var(--text-soft);
+  max-width:34ch;
+  line-height:1.55;
+  font-size:14px;
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(15,23,42,.45);
+  border:1px solid rgba(148,163,184,.28);
+  color:#dbeafe;
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:#22c55e;
+}
 
 .login-card{
-  background:#0b1220;
-  width:350px;
-  padding:35px;
-  border-radius:16px;
-  box-shadow:0 20px 50px rgba(0,0,0,.6);
-  text-align:center;
-  animation:fade .5s ease;
-}
-
-@keyframes fade{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
+  background:var(--card);
+  padding:42px 34px;
 }
 
 .login-card h2{
-  margin-bottom:8px;
-  font-size:26px;
-  color:#fff;
+  margin:0;
+  font-size:27px;
+  color:#f8fafc;
 }
 
-.login-card p{
+.sub{
+  margin:8px 0 26px;
+  color:var(--muted);
   font-size:13px;
-  color:#94a3b8;
-  margin-bottom:25px;
 }
 
-/* INPUT */
+.input-group{margin-bottom:16px}
 
-.input-box{
-  margin-bottom:16px;
+label{
+  display:block;
+  font-size:12px;
+  color:#cbd5e1;
+  margin-bottom:7px;
 }
 
 input{
   width:100%;
+  border:1px solid var(--line);
+  border-radius:11px;
   padding:12px 14px;
-  background:#111827;
-  border:1px solid #1f2937;
-  border-radius:8px;
-  color:white;
-  outline:none;
+  background:#0b1220;
+  color:var(--text);
   font-size:14px;
-  transition:.2s;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
 }
+
+input::placeholder{color:#64748b}
 
 input:focus{
-  border-color:#2563eb;
-  box-shadow:0 0 0 2px rgba(37,99,235,.3);
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(59,130,246,.2);
 }
-
-/* BUTTON */
 
 button{
   width:100%;
-  padding:13px;
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  margin-top:6px;
   border:none;
-  border-radius:10px;
-  color:white;
-  font-size:15px;
+  border-radius:11px;
+  padding:13px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
   cursor:pointer;
-  transition:.2s;
+  transition:transform .15s ease, opacity .2s ease;
 }
 
 button:hover{
-  opacity:.9;
+  opacity:.92;
   transform:translateY(-1px);
 }
 
-/* ERROR */
-
 #msg{
-  margin-top:14px;
+  min-height:19px;
+  margin:12px 0 0;
   font-size:13px;
-  color:#f87171;
+  color:var(--danger);
 }
-
-/* FOOTER */
 
 .brand{
   margin-top:20px;
-  font-size:12px;
+  text-align:center;
   color:#64748b;
+  font-size:12px;
+}
+
+@media (max-width:860px){
+  .login-shell{grid-template-columns:1fr}
+  .login-side{display:none}
+  .login-card{padding:34px 24px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-card">
+<div class="login-shell">
 
-<h2>MFUGH Admin 🔐</h2>
-<p>Login to manage dashboard</p>
+  <section class="login-side">
+    <div class="pill"><span class="dot"></span>Admin Access</div>
+    <h1>Welcome back to MFUGH Admin</h1>
+    <p>
+      Manage events, speakers, blogs, media and community data from one secure panel.
+    </p>
+  </section>
 
-<div class="input-box">
-  <input id="email" type="email" placeholder="Enter email">
+  <section class="login-card">
+
+<h2>Sign In 🔐</h2>
+<p class="sub">Use your admin credentials to continue</p>
+
+<form id="loginForm" novalidate>
+
+<div class="input-group">
+  <label for="email">Email</label>
+  <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
 </div>
 
-<div class="input-box">
-  <input id="password" type="password" placeholder="Enter password">
+<div class="input-group">
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
 </div>
 
-<button onclick="login()">Login</button>
+<button type="submit">Login</button>
+
+</form>
 
 <p id="msg"></p>
 
@@ -131,10 +211,19 @@ button:hover{
   © MFUGH Admin Panel
 </div>
 
+  </section>
+
 </div>
 
-<!-- Firebase Auth -->
 <script type="module" src="firebase.js"></script>
+<script>
+document.getElementById("loginForm")?.addEventListener("submit", function(e){
+  e.preventDefault();
+  if(typeof window.login === "function"){
+    window.login();
+  }
+});
+</script>
 
 </body>
 </html>
