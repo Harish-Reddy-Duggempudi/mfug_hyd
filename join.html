@@ -7,6 +7,11 @@
   
   <title>Join MFUGH Community - Microsoft Fabric User Group Hyderabad</title>
   <meta name="description" content="Join the Microsoft Fabric User Group Hyderabad community. Connect with us on WhatsApp, LinkedIn, Instagram, and more." />
+  <meta property="og:title" content="Join MFUGH - Microsoft Fabric User Group Hyderabad">
+  <meta property="og:description" content="Connect with Hyderabad’s fastest growing Data & AI community.">
+  <meta property="og:image" content="https://www.mfughyd.in/images/mfugh-logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mfughyd.in/join.html">
   
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -55,11 +60,14 @@
     .social-link.twitter:hover { color: #1DA1F2; }
     
     .social-card {
-      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      transition: all 0.35s cubic-bezier(.4,2,.6,1);
     }
     .social-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+      transform: translateY(-6px);
+    }
+
+    .social-card:hover > div {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 
     /* Individual card glow colors */
@@ -146,17 +154,46 @@
     }
 
     .social-card > div {
-      overflow: visible;
+      overflow: hidden;
+      border-radius: 1.5rem;
     }
 
-    .social-card > div > .absolute {
-      overflow: hidden;
-      border-radius: inherit;
+    .gradient-title {
+      background-image: linear-gradient(to right, #22d3ee, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .gradient-title .emoji {
+      background: none;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
     }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Microsoft Fabric User Group Hyderabad",
+    "url": "https://www.mfughyd.in",
+    "logo": "https://www.mfughyd.in/images/mfugh-logo.png",
+    "sameAs": [
+      "https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/",
+      "https://www.instagram.com/msftfabricughyd/",
+      "https://www.youtube.com/@msftfabricughyd"
+    ]
+  }
+  </script>
 </head>
 
 <body class="text-gray-200 font-sans leading-relaxed">
+
+  <div id="loader" class="fixed inset-0 bg-black flex items-center justify-center z-[100]">
+    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-cyan-500"></div>
+  </div>
 
   <header id="site-header" class="sticky top-0 z-50 glass shadow-sm border-b border-white/5">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -178,8 +215,8 @@
   <main class="py-12 md:py-20">
     <!-- Hero Section -->
     <section class="max-w-6xl mx-auto px-4 mb-16 text-center">
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
-        Join MFUGH Community 🚀
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold gradient-title leading-tight mb-6">
+        Join MFUGH Community <span class="emoji">🚀</span>
       </h1>
       <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
         Connect with thousands of Data & AI enthusiasts in Hyderabad. Choose your preferred platform and start engaging with our vibrant community today.
@@ -192,7 +229,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- WhatsApp Community -->
-        <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T" target="_blank" class="social-card">
+        <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-green-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
@@ -208,7 +245,7 @@
         </a>
 
         <!-- LinkedIn Page -->
-        <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/" target="_blank" class="social-card">
+        <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-blue-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
@@ -224,7 +261,7 @@
         </a>
 
         <!-- Instagram -->
-        <a href="https://www.instagram.com/msftfabricughyd/" target="_blank" class="social-card">
+        <a href="https://www.instagram.com/msftfabricughyd/" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-pink-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
@@ -240,7 +277,7 @@
         </a>
 
         <!-- YouTube -->
-        <a href="https://www.youtube.com/@msftfabricughyd" target="_blank" class="social-card">
+        <a href="https://www.youtube.com/@msftfabricughyd" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-red-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
@@ -261,7 +298,9 @@
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-orange-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
-              <div class="text-6xl mb-4"><i class="fas fa-users text-orange-500"></i></div>
+              <div class="mb-4 flex justify-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Meetup_Logo.png" alt="Meetup Logo" class="h-12 w-auto object-contain">
+              </div>
               <h3 class="text-2xl font-bold text-white mb-2">Meetup</h3>
               <p class="text-gray-400 mb-6">Join our community meetups, attend exclusive events & connect with members in person.</p>
               <div class="w-full py-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl transition transform hover:scale-105 cursor-pointer">
@@ -273,7 +312,7 @@
         </button>
 
         <!-- Email Newsletter -->
-        <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7379930544895090688" target="_blank" class="social-card">
+        <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7379930544895090688" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-cyan-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
@@ -305,11 +344,13 @@
         </a>
 
         <!-- Commudle -->
-        <a href="https://www.commudle.com/communities/mfug-hyderabad" target="_blank" class="social-card">
+        <a href="https://www.commudle.com/communities/mfug-hyderabad" target="_blank" rel="noopener noreferrer" class="social-card">
           <div class="bg-[var(--card-bg)] rounded-3xl p-8 border border-white/10 hover:border-teal-500/50 text-center relative group">
             <div class="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-transparent opacity-0 group-hover:opacity-100 transition rounded-3xl"></div>
             <div class="relative z-10">
-              <div class="text-6xl mb-4"><i class="fas fa-network-wired text-teal-500"></i></div>
+              <div class="mb-4 flex justify-center">
+                <img src="/images/Sponsers/Commudle.webp" alt="Commudle Logo" class="h-12 w-auto object-contain rounded-md">
+              </div>
               <h3 class="text-2xl font-bold text-white mb-2">Commudle</h3>
               <p class="text-gray-400 mb-6">Join our community platform for events, discussions & learning resources.</p>
               <button class="w-full py-3 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold rounded-xl transition transform hover:scale-105">
@@ -432,7 +473,7 @@
             </div>
             <a href="https://wa.me/917386558683?text=Hello%20MFUGH%20Team%2C%20I%20would%20like%20to%20contact%20you%20regarding%20your%20community%20events%20and%20collaborations."
                target="_blank" 
-               rel="noopener"
+              rel="noopener noreferrer"
                class="text-white block mt-1 hover:underline">
               +91 73865 58683
             </a>
@@ -443,16 +484,19 @@
             <div class="flex gap-4 mt-2 text-xl">
               <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/"
                  target="_blank" 
+                  rel="noopener noreferrer"
                  class="social-link linkedin text-gray-400 transition-colors hover:text-blue-400">
                 <i class="fab fa-linkedin"></i>
               </a>
               <a href="https://www.instagram.com/msftfabricughyd/"
                  target="_blank" 
+                  rel="noopener noreferrer"
                  class="text-gray-400 social-link instagram transition-colors hover:text-pink-400">
                 <i class="fab fa-instagram"></i>
               </a>
               <a href="https://www.youtube.com/@msftfabricughyd"
                  target="_blank" 
+                  rel="noopener noreferrer"
                  class="social-link youtube text-gray-400 transition-colors hover:text-red-400">
                 <i class="fab fa-youtube"></i>
               </a>
@@ -550,10 +594,10 @@
         </div>
 
         <div class="space-y-2 mb-6">
-          <a href="https://www.meetup.com/microsoft-fabric-user-group-hyderabad/" target="_blank" class="block w-full py-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl transition transform hover:scale-105">
+          <a href="https://www.meetup.com/microsoft-fabric-user-group-hyderabad/" target="_blank" rel="noopener noreferrer" class="block w-full py-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl transition transform hover:scale-105">
             <i class="fas fa-calendar mr-2"></i>View All Events
           </a>
-          <a href="https://www.meetup.com/microsoft-fabric-user-group-hyderabad/events/" target="_blank" class="block w-full py-2 bg-white/10 hover:bg-white/20 text-gray-300 font-semibold rounded-xl transition">
+          <a href="https://www.meetup.com/microsoft-fabric-user-group-hyderabad/events/" target="_blank" rel="noopener noreferrer" class="block w-full py-2 bg-white/10 hover:bg-white/20 text-gray-300 font-semibold rounded-xl transition">
             <i class="fas fa-list mr-2"></i>Browse Events
           </a>
         </div>
@@ -587,8 +631,20 @@
     </div>
   </footer>
 
+  <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-full shadow-lg z-50 transition transform hover:scale-110">
+     Join WhatsApp 🚀
+  </a>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
   <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      if(loader) loader.style.display = "none";
+    });
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Counter animation
@@ -655,6 +711,24 @@
         });
       });
     }
+
+    const revealElements = document.querySelectorAll("section");
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = "translateY(30px)";
+      el.style.transition = "all 0.6s ease";
+      revealObserver.observe(el);
+    });
   </script>
 
 </body>
