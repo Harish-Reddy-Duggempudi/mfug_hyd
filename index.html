@@ -33,6 +33,11 @@
   <meta name="twitter:title" content="Microsoft Fabric User Group Hyderabad (MFUGH)" />
   <meta name="twitter:description" content="Join MFUGH to explore Microsoft Fabric, Data Engineering, and AI tools through meetups, webinars, and workshops." />
   <meta name="twitter:image" content="https://www.mfughyd.in/logo.png" />
+  <meta name="author" content="MFUGH Team" />
+  <link rel="canonical" href="https://www.mfughyd.in/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   
   <script type="application/ld+json">
   {
@@ -601,11 +606,17 @@
     
 
     <style>
-    .core-card {
-      transition: transform .3s ease;
+    .core-card-premium {
+      transition: all .3s cubic-bezier(.2,.8,.2,1);
     }
-    .core-card:hover {
-      transform: translateY(-5px);
+    .core-card-premium:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.15), inset 0 0 20px rgba(6, 182, 212, 0.05);
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+      border-color: rgba(6, 182, 212, 0.6);
+    }
+    .core-card-premium:hover img {
+      filter: brightness(1.05) saturate(1.1);
     }
     </style>
 
@@ -998,64 +1009,6 @@
             </div>
         </div>
     </section>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const slider = document.getElementById('testimonial-slider');
-            if (!slider) return;
-            
-            const cards = slider.children;
-            let currentIndex = 0;
-            let itemsPerPage = getItemsPerPage();
-            let intervalId;
-
-            function getItemsPerPage() {
-                if (window.innerWidth >= 768) return 3; // desktop
-                if (window.innerWidth >= 640) return 2; // tablet
-                return 1; // mobile
-            }
-
-            function updateSlider() {
-                const gap = parseFloat(getComputedStyle(slider).gap) || 24; // 1.5rem
-                const cardWidth = cards[0].offsetWidth;
-                const totalMove = (cardWidth + gap) * currentIndex;
-                slider.style.transform = `translateX(-${totalMove}px)`;
-            }
-
-            function autoSlide() {
-                currentIndex++;
-                if (currentIndex > cards.length - itemsPerPage) {
-                    // Temporarily disable transition for instant jump
-                    slider.style.transition = 'none';
-                    currentIndex = 0;
-                    updateSlider();
-                    // Force repaint
-                    slider.offsetHeight; 
-                    // Re-enable transition
-                    slider.style.transition = 'transform 0.7s ease-in-out';
-                }
-                updateSlider();
-            }
-
-            function startSlider() {
-                intervalId = setInterval(autoSlide, 5000); // 5s interval
-            }
-            
-            function stopSlider() {
-                clearInterval(intervalId);
-            }
-
-            startSlider();
-            slider.addEventListener('mouseenter', stopSlider);
-            slider.addEventListener('mouseleave', startSlider);
-
-            window.addEventListener('resize', () => {
-                itemsPerPage = getItemsPerPage();
-                currentIndex = 0; // Reset on resize
-                updateSlider();
-            });
-        });
-    </script>
 
 <!-- ========== BLOGS & NEWSLETTERS SECTION ========== -->
 <section id="blogs" class="max-w-6xl mx-auto px-4 py-12">
@@ -1507,6 +1460,10 @@ aosElems.forEach(el => io.observe(el));
  ***********************/
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const eventsDataPromise = fetch('data/events.json')
+  .then(res => res.json())
+  .catch(() => []);
+
 /***********************
  * EVENTS JSON
  ***********************/
@@ -1536,10 +1493,8 @@ function renderPastEvents(){
   }
 }
 
- 
-fetch('data/events.json')
-  .then(res => res.json())
-  .then(events => {
+
+eventsDataPromise.then(events => {
 
     const upcomingBox = document.getElementById("upcoming-events");
 
@@ -1952,7 +1907,7 @@ function startCounters(){
 
 Promise.all([
   fetch('data/stats.json').then(r=>r.json()),
-  fetch('data/events.json').then(r=>r.json()),
+  eventsDataPromise,
   fetch('data/speakers.json').then(r=>r.json()),
   fetch('data/sponsors.json').then(r=>r.json()),
   fetch('data/college-partners.json').then(r=>r.json())
@@ -1982,6 +1937,8 @@ let currentList = [];
 let visibleCount = getInitialCount();
 let eventDateByTitle = new Map();
 let eventMetaByTitle = new Map();
+let topSessionSpeakerNames = new Set();
+let topSpeakerRanks = new Map();
 
 const spBox = document.getElementById("speakers-container");
 const searchBox = document.getElementById("sp-search");
@@ -1990,6 +1947,76 @@ const viewMoreBtn = document.getElementById("view-more-speakers");
 
 function getInitialCount(){
   return window.innerWidth >= 768 ? 9 : 6;
+}
+
+function getSessionCount(speaker){
+  return Array.isArray(speaker?.spokeAt) ? speaker.spokeAt.length : 0;
+}
+
+function computeTopSessionSpeakers(speakers, limit = 3, includeTies = true){
+  const sorted = (speakers || [])
+    .filter(s => getSessionCount(s) > 0)
+    .sort((a, b) => {
+      const diff = getSessionCount(b) - getSessionCount(a);
+      if(diff !== 0) return diff;
+      return (a.name || "").localeCompare(b.name || "");
+    });
+
+  if(!sorted.length) return new Set();
+
+  if(limit <= 0 || sorted.length <= limit){
+    return new Set(sorted.map(s => s.name));
+  }
+
+  if(!includeTies){
+    return new Set(sorted.slice(0, limit).map(s => s.name));
+  }
+
+  const cutoffSpeaker = sorted[limit - 1];
+  const cutoffCount = getSessionCount(cutoffSpeaker);
+
+  return new Set(
+    sorted
+      .filter(s => getSessionCount(s) >= cutoffCount)
+      .map(s => s.name)
+  );
+}
+
+function computeTopSpeakerRanks(speakers, limit = 3, includeTies = true){
+  const sorted = (speakers || [])
+    .filter(s => getSessionCount(s) > 0)
+    .sort((a, b) => {
+      const diff = getSessionCount(b) - getSessionCount(a);
+      if(diff !== 0) return diff;
+      return (a.name || "").localeCompare(b.name || "");
+    });
+
+  if(!sorted.length) return new Map();
+
+  let selected = sorted;
+  if(limit > 0 && sorted.length > limit){
+    if(includeTies){
+      const cutoffCount = getSessionCount(sorted[limit - 1]);
+      selected = sorted.filter(s => getSessionCount(s) >= cutoffCount);
+    } else {
+      selected = sorted.slice(0, limit);
+    }
+  }
+
+  let currentRank = 0;
+  let previousCount = null;
+  const rankMap = new Map();
+
+  selected.forEach((speaker, index) => {
+    const count = getSessionCount(speaker);
+    if(count !== previousCount){
+      currentRank = index + 1;
+      previousCount = count;
+    }
+    rankMap.set(speaker.name, currentRank);
+  });
+
+  return rankMap;
 }
 
 function formatEventDate(e){
@@ -2043,13 +2070,18 @@ function showSpeakerModal(speaker){
     }
     return "";
   }).join("");
+
+  const popupRank = topSpeakerRanks.get(speaker.name);
+  const topSessionsBadge = popupRank
+    ? `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-medium whitespace-nowrap"><i class="fas fa-trophy mr-1"></i>#${popupRank} Top Speaker</span>`
+    : "";
   
   // Add sessions count badge next to speaker/mentor badges
   const sessionsBadge = spokeAtArray.length > 0 
     ? `<span class="px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 font-medium whitespace-nowrap"><i class="fas fa-microphone mr-1"></i>${spokeAtArray.length} Sessions</span>`
     : "";
   
-  document.getElementById("modalBadges").innerHTML = badgesHtml + sessionsBadge;
+  document.getElementById("modalBadges").innerHTML = badgesHtml + topSessionsBadge + sessionsBadge;
   
   const eventsList = document.getElementById("modalEventsList");
   eventsList.innerHTML = spokeAtArray.map((event, idx) => {
@@ -2283,9 +2315,8 @@ function renderSpeakersLimited(list){
   }).join("")}
 
   ${spokeAtArray.length > 0 ? `
-    <span class="px-2 py-0.5 text-[10px] rounded-full 
-                 bg-purple-500/20 text-purple-400 border border-purple-400/30">
-      🎤 ${spokeAtArray.length} Sessions
+    <span class="px-2 py-0.5 text-[10px] rounded-full ${topSessionSpeakerNames.has(p.name) ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-purple-500/20 text-purple-400 border border-purple-400/30'}">
+      ${topSessionSpeakerNames.has(p.name) ? '🏆 Top Speaker' : `🎤 ${spokeAtArray.length} Sessions`}
     </span>
   ` : ""}
 
@@ -2329,7 +2360,7 @@ ${spokeAtArray.length > 0 ? `
 
 /* LOAD JSON */
 Promise.all([
-  fetch('data/events.json').then(r => r.json()),
+  eventsDataPromise,
   fetch('data/speakers.json').then(r => r.json())
 ])
   .then(([events, speakers]) => {
@@ -2342,6 +2373,8 @@ Promise.all([
       })
     );
     speakerData = speakers;
+    topSpeakerRanks = computeTopSpeakerRanks(speakers, 3, true);
+    topSessionSpeakerNames = computeTopSessionSpeakers(speakers, 1, false);
     applyFilters();
   });
 
@@ -2363,9 +2396,13 @@ buttons.forEach(btn => {
 });
 
 /* SEARCH */
+let speakerSearchTimeout;
 searchBox.addEventListener("input", () => {
-  visibleCount = getInitialCount();
-  applyFilters();
+  clearTimeout(speakerSearchTimeout);
+  speakerSearchTimeout = setTimeout(() => {
+    visibleCount = getInitialCount();
+    applyFilters();
+  }, 300);
 });
 
 /* APPLY FILTER + SEARCH */
@@ -2641,40 +2678,46 @@ coreTrack.innerHTML = "";
       modal.classList.remove("hidden");
     }
 
-    // 👉 render lead team
+    // 👉 render lead team (premium)
     leads.forEach(m => {
 
       const card = document.createElement("div");
-      card.className = "bg-[var(--card-bg)] p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-6 hover-zoom";
+      card.className = "bg-gradient-to-br from-white/8 to-white/3 p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-6 hover-zoom border border-cyan-500/20 transition duration-300";
+      card.style.cursor = "pointer";
       card.onclick = () => showTeamModal(m);
+
+      const since = m.since || 2024;
+      const mission = m.mission || '';
 
       card.innerHTML = `
            <img src="${m.image}" alt="${m.name}"  loading="lazy" 
-             class="w-32 h-32 sm:w-48 sm:h-48 rounded-xl object-cover object-top">
+             class="w-32 h-32 sm:w-48 sm:h-48 rounded-2xl object-cover object-center shadow-lg ring-2 ring-cyan-500/30">
 
-        <div>
-          <div class="font-semibold text-white text-lg">${m.name}</div>
-          ${(() => {
-            const roleData = parseRole(m.role);
-            return `
-            <div class="inline-block mt-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold">${roleData.badge}</div>
-            ${roleData.subtitle ? `<div class="text-sm text-gray-400 mt-1">${roleData.subtitle}</div>` : ""}
-            `;
-          })()}
-
-          <div class="mt-3 flex gap-3">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="font-bold text-white text-lg">${m.name}</div>
+            ${m.featured ? `<span class="text-cyan-400 text-sm">⭐</span>` : ""}
+          </div>
+          
+          <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/25 text-cyan-200 text-xs font-bold mb-2">${m.role || 'Team Member'}</div>
+          
+          ${m.since ? `<div class="text-xs text-gray-400 mb-2">🎯 Leading MFUGH since ${since}</div>` : ""}
+          
+          ${mission ? `<div class="text-sm text-gray-300 italic mb-3">"${mission}"</div>` : ""}
+          
+          <div class="flex gap-2 flex-wrap">
             ${m.linkedin ? `
-              <a href="${m.linkedin}" target="_blank" onclick="event.stopPropagation()" class="social-link linkedin text-gray-400">
+              <a href="${m.linkedin}" target="_blank" onclick="event.stopPropagation()" class="social-link linkedin text-gray-400 hover:text-blue-400 transition">
                 <i class="fab fa-linkedin text-lg"></i>
               </a>` : ""}
 
             ${m.github ? `
-              <a href="${m.github}" target="_blank" onclick="event.stopPropagation()" class="social-link github text-gray-400">
+              <a href="${m.github}" target="_blank" onclick="event.stopPropagation()" class="social-link github text-gray-400 hover:text-white transition">
                 <i class="fab fa-github text-lg"></i>
               </a>` : ""}
 
             ${m.instagram ? `
-              <a href="${m.instagram}" target="_blank" onclick="event.stopPropagation()" class="social-link instagram text-gray-400">
+              <a href="${m.instagram}" target="_blank" onclick="event.stopPropagation()" class="social-link instagram text-gray-400 hover:text-pink-400 transition">
                 <i class="fab fa-instagram text-lg"></i>
               </a>` : ""}
           </div>
@@ -2684,25 +2727,26 @@ coreTrack.innerHTML = "";
       leadBox.appendChild(card);
     });
 
-    // 👉 render core team (scroll)
+    // 👉 render core team (premium with hover)
     cores.forEach(m => {
 
       const card = document.createElement("div");
-      card.className = "core-card bg-[var(--card-bg)] p-3 rounded-lg text-center w-full";
+      card.className = "core-card-premium bg-gradient-to-br from-white/6 to-white/2 p-4 rounded-lg text-center w-full border border-cyan-500/15 transition duration-300 hover:border-cyan-400/40";
+      card.style.cursor = "pointer";
       card.onclick = () => showTeamModal(m);
 
       card.innerHTML = `
-        <img class="mx-auto w-24 h-24 rounded-full object-cover" 
+        <img class="mx-auto w-24 h-24 rounded-full object-cover ring-2 ring-cyan-500/20 transition duration-300" 
              src="${m.image}" loading="lazy" alt="${m.name}">
 
-        <div class="mt-3 text-base font-medium text-white">${m.name}</div>
-        <div class="text-sm text-gray-300 mt-1">${m.role}</div>
+        <div class="mt-3 text-sm font-semibold text-white">${m.name}</div>
+        <div class="text-xs text-gray-400 mt-1">${m.role}</div>
 
         ${m.linkedin ? `
           <a href="${m.linkedin}" target="_blank"
              onclick="event.stopPropagation()"
-             class="social-link linkedin text-gray-400 mt-2 inline-block">
-            <i class="fab fa-linkedin text-xl"></i>
+             class="social-link linkedin text-gray-400 hover:text-blue-400 mt-2 inline-block transition">
+            <i class="fab fa-linkedin text-lg"></i>
           </a>` : ""}
       `;
 
@@ -2769,12 +2813,10 @@ let calMonth = new Date().getMonth();
 let calYear = new Date().getFullYear();
 let calEvents = [];
 
-fetch('data/events.json')
-  .then(r=>r.json())
-  .then(data=>{
-    calEvents = data;
-    renderAppleCalendar();
-  });
+eventsDataPromise.then(data => {
+  calEvents = data;
+  renderAppleCalendar();
+});
 
 function renderAppleCalendar(){
 
