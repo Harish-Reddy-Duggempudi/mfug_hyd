@@ -1,10 +1,25 @@
 [
   {
+    "title": "GitHub Copilot Dev Days | Hyd | MFUGH",
+    "date": "2026-03-28",
+    "endDate": "2026-03-28",
+    "displayDate": "Sat Mar 28 2026",
+    "location": "",
+    "image": "images/events/GitHub Copilot Dev Days  Hyderabad  MFUGH.png",
+    "year": "2026",
+    "type": "Workshop",
+    "register": "",
+    "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/github-copilot-dev-days-hyderabad",
+    "photos": "",
+    "recording": "",
+    "status": "published"
+  },
+  {
   "title": "Fabrix On Tour - JBREC",
   "date": "2026-02-28",
   "endDate": "2026-02-28",
   "displayDate": "Sat Feb 28 2026",
-  "location": "Joginpally B.R. Engineering College, Hyderabad",
+  "location": "J.B.R. Engineering College, Hyderabad",
   "image": "images/events/fabrix-on-tour-jbrec.png",
   "year": "2026",
   "type": "Meetup",

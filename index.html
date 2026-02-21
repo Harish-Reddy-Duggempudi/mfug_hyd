@@ -1503,9 +1503,28 @@ eventsDataPromise.then(events => {
     upcomingBox.innerHTML = "";
     pastBox.innerHTML = "";
 
-    events.sort((a,b) => new Date(b.date) - new Date(a.date));
+    allPastEvents = [];
+    filteredPastEvents = [];
 
-    events.forEach((e,i) => {
+    const upcomingEvents = [...events]
+      .filter(e => {
+      const startDate = new Date(e.date);
+      const endDate = e.endDate ? new Date(e.endDate) : startDate;
+      return endDate >= today;
+    })
+      .sort((a,b) => new Date(a.date) - new Date(b.date));
+
+    const pastEvents = [...events]
+      .filter(e => {
+      const startDate = new Date(e.date);
+      const endDate = e.endDate ? new Date(e.endDate) : startDate;
+      return endDate < today;
+    })
+      .sort((a,b) => new Date(b.date) - new Date(a.date));
+
+    const orderedEvents = [...upcomingEvents, ...pastEvents];
+
+    orderedEvents.forEach((e,i) => {
       const typeClass = 
   e.type === "Hands-on" ? "bg-green-500/20 text-green-400 border-green-400/30" :
   e.type === "Workshop" ? "bg-yellow-500/20 text-yellow-400 border-yellow-400/30" :
@@ -1545,7 +1564,8 @@ if(!isUpcoming){
         if (e.knowMore) {
           actionLinks.push(`
             <a href="${e.knowMore}" target="_blank"
-              class="text-sm text-cyan-300 hover:underline">
+              rel="noopener"
+              class="text-sm px-3 py-1 rounded border border-cyan-400/40 text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">
               Know More
             </a>
           `);
@@ -1567,7 +1587,7 @@ if(!isUpcoming){
       } else {
         const actionLinks = [];
         if (e.knowMore) {
-          actionLinks.push(`<a href="${e.knowMore}" target="_blank" class="text-sm text-cyan-300 hover:underline">Know More</a>`);
+          actionLinks.push(`<a href="${e.knowMore}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-cyan-400/40 text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">Know More</a>`);
         }
         if (e.photos) {
           actionLinks.push(`<a href="${e.photos}" target="_blank" class="text-sm text-gray-300 hover:underline">Photos</a>`);
@@ -1604,7 +1624,7 @@ ${e.endDate && e.endDate !== e.date ? `
   <h4 class="mt-1 font-semibold text-white">${e.title}</h4>
 
   <p class="text-xs text-gray-400 mt-1">
-  ${formatEventDate(e)} • ${e.location}
+  ${formatEventDate(e)} • ${e.location || "TBA"}
 </p>
 
 
@@ -1832,23 +1852,20 @@ fetch('data/sponsors.json')
 const popup = document.getElementById("join-popup");
 const closePopupBtn = document.getElementById("close-popup");
 
-// Today's date string
-const today = new Date().toDateString();
+// One-time popup flag
+const popupDismissed = localStorage.getItem("mfugh_popup_dismissed") === "true";
 
-// Last shown date
-const lastShown = localStorage.getItem("mfugh_popup_last_shown");
-
-// Show popup only once per day
-if (lastShown !== today) {
+// Show popup only if user has not dismissed it before
+if (!popupDismissed) {
   setTimeout(() => {
     popup.classList.remove("hidden");
   }, 5000); // show after 5 seconds
 }
 
-// Close popup and save date
+// Close popup and remember dismissal
 function closePopup() {
   popup.classList.add("hidden");
-  localStorage.setItem("mfugh_popup_last_shown", today);
+  localStorage.setItem("mfugh_popup_dismissed", "true");
 }
 
 // Close button
