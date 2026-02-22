@@ -581,7 +581,7 @@
         </div>
         <div class="min-w-0">
           <div id="modalTeamName" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></div>
-          <div id="modalTeamBadge" class="inline-block mt-3 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs md:text-sm font-semibold"></div>
+          <div id="modalTeamBadge" class="text-sm md:text-base text-cyan-300 font-medium mt-2"></div>
           <div id="modalTeamSubtitle" class="text-base md:text-lg text-gray-300 font-medium mt-2 hidden"></div>
         </div>
       </div>
@@ -1884,20 +1884,20 @@ fetch('data/sponsors.json')
 const popup = document.getElementById("join-popup");
 const closePopupBtn = document.getElementById("close-popup");
 
-// One-time popup flag
-const popupDismissed = localStorage.getItem("mfugh_popup_dismissed") === "true";
+const POPUP_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const popupLastDismissedAt = Number(localStorage.getItem("mfugh_popup_last_dismissed_at") || 0);
+const shouldShowPopup = !popupLastDismissedAt || (Date.now() - popupLastDismissedAt) >= POPUP_COOLDOWN_MS;
 
-// Show popup only if user has not dismissed it before
-if (!popupDismissed) {
+if (shouldShowPopup) {
   setTimeout(() => {
     popup.classList.remove("hidden");
-  }, 5000); // show after 5 seconds
+  }, 5000);
 }
 
 // Close popup and remember dismissal
 function closePopup() {
   popup.classList.add("hidden");
-  localStorage.setItem("mfugh_popup_dismissed", "true");
+  localStorage.setItem("mfugh_popup_last_dismissed_at", String(Date.now()));
 }
 
 // Close button
@@ -2709,14 +2709,9 @@ coreTrack.innerHTML = "";
         imageBadgeEl.classList.add("hidden");
       }
 
-      const roleMeta = parseRole(member.role);
-      badgeEl.textContent = roleMeta.badge;
-      if(roleMeta.subtitle){
-        subtitleEl.textContent = roleMeta.subtitle;
-        subtitleEl.classList.remove("hidden");
-      } else {
-        subtitleEl.classList.add("hidden");
-      }
+      badgeEl.textContent = member.role || "Team Member";
+      subtitleEl.classList.add("hidden");
+      subtitleEl.textContent = "";
 
       // Handle bio
       const bio = member.bio || member.about || member.description || "";
