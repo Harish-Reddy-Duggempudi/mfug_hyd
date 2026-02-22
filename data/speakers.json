@@ -59,9 +59,9 @@
       "speaker"
     ],
     "spokeAt": [
+      "GitHub Copilot Dev Days | Hyd | MFUGH",
       "Fabric Futures - Data & AI Career Launchpad",
-      "Fabrix On Tour - MRCE",
-      "Fabrix Inside"
+      "Fabrix On Tour - MRCE"
     ],
     "image": "images/speakers/Harish Reddy Duggempudi.jpeg",
     "featured": false
@@ -118,9 +118,12 @@
     "bio": "Senior consultant specializing in Azure data engineering and solution design.",
     "linkedin": "https://www.linkedin.com/in/nethrak/",
     "type": [
+      "speaker",
       "mentor"
     ],
-    "spokeAt": [],
+    "spokeAt": [
+      "GitHub Copilot Dev Days | Hyd | MFUGH"
+    ],
     "image": "images/speakers/Nethra K.jpg",
     "featured": true
   },
