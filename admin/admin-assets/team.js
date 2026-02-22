@@ -74,8 +74,27 @@ async function github(url, method="GET", body=null){
     body: body ? JSON.stringify(body) : null
   });
 
-  if(!res.ok) return null;
+  if(method === "GET" && res.status === 404) return null;
+
+  if(!res.ok){
+    let message = `GitHub ${method} failed (${res.status})`;
+    try{
+      const err = await res.json();
+      if(err?.message) message += `: ${err.message}`;
+    }catch{}
+    throw new Error(message);
+  }
+
+  if(res.status === 204) return {};
   return res.json();
+}
+
+function toBase64Utf8(value){
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
+function fromBase64Utf8(value){
+  return decodeURIComponent(escape(atob(value)));
 }
 
 /* ================= Load Team ================= */
@@ -93,7 +112,7 @@ async function loadTeam(){
     return;
   }
 
-  teamData = JSON.parse(atob(data.content));
+  teamData = JSON.parse(fromBase64Utf8(data.content));
   teamSha = data.sha;
 
   renderTeam();
@@ -103,7 +122,7 @@ async function loadTeam(){
 
 async function saveTeam(){
 
-  const content = btoa(JSON.stringify(teamData,null,2));
+  const content = toBase64Utf8(JSON.stringify(teamData,null,2));
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${TEAM_FILE}`;
 

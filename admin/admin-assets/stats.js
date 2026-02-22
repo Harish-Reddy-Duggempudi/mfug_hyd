@@ -60,11 +60,27 @@ async function github(url, method="GET", body=null){
     body: body ? JSON.stringify(body) : null
   });
 
+  if(method === "GET" && res.status === 404) return null;
+
   if(!res.ok){
-    return null;
+    let message = `GitHub ${method} failed (${res.status})`;
+    try{
+      const err = await res.json();
+      if(err?.message) message += `: ${err.message}`;
+    }catch{}
+    throw new Error(message);
   }
 
+  if(res.status === 204) return {};
   return res.json();
+}
+
+function toBase64Utf8(value){
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
+function fromBase64Utf8(value){
+  return decodeURIComponent(escape(atob(value)));
 }
 
 /* ================= Load Stats ================= */
@@ -83,7 +99,7 @@ async function loadStats(){
     return;
   }
 
-  const stats = JSON.parse(atob(data.content));
+  const stats = JSON.parse(fromBase64Utf8(data.content));
   fileSha = data.sha;
 
   membersInput.value = stats.members || "";
@@ -108,7 +124,7 @@ form.addEventListener("submit", async e => {
     membersPlus: plusBox.checked
   };
 
-  const content = btoa(JSON.stringify(stats, null, 2));
+  const content = toBase64Utf8(JSON.stringify(stats, null, 2));
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${FILE}`;
 

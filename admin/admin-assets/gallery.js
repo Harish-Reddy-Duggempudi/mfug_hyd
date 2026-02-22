@@ -58,7 +58,28 @@ async function github(url, method="GET", body=null){
     },
     body: body ? JSON.stringify(body) : null
   });
+
+  if(method === "GET" && res.status === 404) return null;
+
+  if(!res.ok){
+    let message = `GitHub ${method} failed (${res.status})`;
+    try{
+      const err = await res.json();
+      if(err?.message) message += `: ${err.message}`;
+    }catch{}
+    throw new Error(message);
+  }
+
+  if(res.status === 204) return {};
   return res.json();
+}
+
+function toBase64Utf8(value){
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
+function fromBase64Utf8(value){
+  return decodeURIComponent(escape(atob(value)));
 }
 
 function toBase64(file){
@@ -83,7 +104,7 @@ async function loadEvents(){
   const data = await github(url);
   if(!data.content) return;
 
-  eventsData = JSON.parse(atob(data.content))
+  eventsData = JSON.parse(fromBase64Utf8(data.content))
     .filter(e=>e.status==="published");
 
   eventSelect.innerHTML = `<option value="">Select Event</option>`;
@@ -133,7 +154,7 @@ async function loadGallery(){
     return;
   }
 
-  galleryData = JSON.parse(atob(data.content));
+  galleryData = JSON.parse(fromBase64Utf8(data.content));
   window.gallerySha = data.sha;
 
   renderGallery();
@@ -147,7 +168,7 @@ async function saveGallery(){
 
   await github(url,"PUT",{
     message:"Update gallery",
-    content: btoa(JSON.stringify(galleryData,null,2)),
+    content: toBase64Utf8(JSON.stringify(galleryData,null,2)),
     sha: window.gallerySha,
     branch: BRANCH
   });

@@ -61,7 +61,28 @@ async function github(url, method="GET", body=null){
     },
     body: body ? JSON.stringify(body) : null
   });
+
+  if(method === "GET" && res.status === 404) return null;
+
+  if(!res.ok){
+    let message = `GitHub ${method} failed (${res.status})`;
+    try{
+      const err = await res.json();
+      if(err?.message) message += `: ${err.message}`;
+    }catch{}
+    throw new Error(message);
+  }
+
+  if(res.status === 204) return {};
   return res.json();
+}
+
+function toBase64Utf8(value){
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
+function fromBase64Utf8(value){
+  return decodeURIComponent(escape(atob(value)));
 }
 
 /* ================= IMAGE RESIZE ================= */
@@ -97,7 +118,7 @@ async function loadBlogs(){
     return;
   }
 
-  blogData = JSON.parse(atob(data.content));
+  blogData = JSON.parse(fromBase64Utf8(data.content));
   window.blogSha = data.sha;
   renderBlogs();
 }
@@ -109,7 +130,7 @@ async function saveBlogs(){
 
   await github(url,"PUT",{
     message:"Update blogs",
-    content: btoa(JSON.stringify(blogData,null,2)),
+    content: toBase64Utf8(JSON.stringify(blogData,null,2)),
     sha: window.blogSha,
     branch: BRANCH
   });

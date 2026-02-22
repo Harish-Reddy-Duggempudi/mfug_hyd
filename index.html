@@ -577,7 +577,7 @@
       <div class="flex items-center gap-6">
         <div class="relative flex-shrink-0">
           <img id="modalTeamImage" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover ring-2 ring-cyan-400/40" src="" alt="">
-          <img id="modalImageBadge" class="absolute -bottom-4 -right-4 w-14 h-14 md:w-20 md:h-20 shadow-lg hidden" src="images/badges/microsoft-student-ambassador-gold.png" alt="Microsoft Student Ambassador Gold" title="Microsoft Student Ambassador Gold">
+          <img id="modalImageBadge" class="absolute -bottom-3 -right-3 w-12 h-12 md:w-16 md:h-16 shadow-lg hidden" src="images/badges/microsoft-student-ambassador-gold.png" alt="Microsoft Student Ambassador Gold" title="Microsoft Student Ambassador Gold">
         </div>
         <div class="min-w-0">
           <div id="modalTeamName" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></div>
@@ -1730,19 +1730,51 @@ renderPastEvents();
 });
 
 
-fetch('data/gallery.json')
-  .then(res => res.json())
-  .then(images => {
+Promise.all([
+  eventsDataPromise,
+  fetch('data/gallery.json').then(res => res.json())
+])
+  .then(([events, images]) => {
 
     const galleryBox = document.getElementById("home-gallery");
     if(!galleryBox) return;
 
     galleryBox.innerHTML="";
 
-    images
-      .filter(img => img.featured)
-      .slice(0,20)
-      .forEach(img => {
+    const eventDateMap = new Map(
+      (events || []).map(event => {
+        const dateValue = event.endDate || event.date || "";
+        const timeValue = Date.parse(dateValue);
+        return [event.title, Number.isNaN(timeValue) ? 0 : timeValue];
+      })
+    );
+
+    const featuredImages = (images || []).filter(img => img.featured);
+
+    const groupedByEvent = new Map();
+    featuredImages.forEach((img, idx) => {
+      const eventName = img.event || "MFUGH Event";
+      if(!groupedByEvent.has(eventName)){
+        groupedByEvent.set(eventName, []);
+      }
+      groupedByEvent.get(eventName).push({ ...img, __idx: idx });
+    });
+
+    const orderedEventNames = Array.from(groupedByEvent.keys()).sort((a, b) => {
+      const bTime = eventDateMap.get(b) || 0;
+      const aTime = eventDateMap.get(a) || 0;
+      if(bTime !== aTime) return bTime - aTime;
+
+      const aFirst = groupedByEvent.get(a)?.[0]?.__idx ?? 0;
+      const bFirst = groupedByEvent.get(b)?.[0]?.__idx ?? 0;
+      return aFirst - bFirst;
+    });
+
+    const orderedFeatured = orderedEventNames
+      .flatMap(eventName => groupedByEvent.get(eventName) || [])
+      .slice(0,20);
+
+    orderedFeatured.forEach(img => {
 
         const card = document.createElement("div");
         card.className = "gallery-card cursor-pointer";
@@ -2629,10 +2661,29 @@ coreTrack.innerHTML = "";
     const leads = team.filter(t => t.category === "lead");
     const cores = team.filter(t => t.category === "core");
 
-    // Helper: parse role into badge and subtitle
+    // Helper: parse role into clean labels
     function parseRole(role){
-      const parts = (role || "").split(" • ");
-      return { badge: parts[0] || "", subtitle: parts[1] || "" };
+      const raw = (role || "").trim();
+      if(!raw) return { badge: "", subtitle: "", labels: [] };
+
+      const normalized = raw
+        .replace(/\s*•\s*/g, "|")
+        .replace(/\s*\|\s*/g, "|")
+        .replace(/\s*\/\s*/g, "|")
+        .replace(/\s*,\s*/g, "|")
+        .replace(/(Lead Organizer)\s+(Microsoft Student Ambassador)/i, "$1|$2")
+        .replace(/(Organizer)\s+(Microsoft Student Ambassador)/i, "$1|$2");
+
+      const labels = normalized
+        .split("|")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+      return {
+        badge: labels[0] || raw,
+        subtitle: labels[1] || "",
+        labels
+      };
     }
 
     function showTeamModal(member){
@@ -2658,11 +2709,10 @@ coreTrack.innerHTML = "";
         imageBadgeEl.classList.add("hidden");
       }
 
-      // Parse role: split by " • "
-      const roleParts = (member.role || "").split(" • ");
-      badgeEl.textContent = roleParts[0] || "";
-      if(roleParts.length > 1){
-        subtitleEl.textContent = roleParts[1];
+      const roleMeta = parseRole(member.role);
+      badgeEl.textContent = roleMeta.badge;
+      if(roleMeta.subtitle){
+        subtitleEl.textContent = roleMeta.subtitle;
         subtitleEl.classList.remove("hidden");
       } else {
         subtitleEl.classList.add("hidden");
@@ -2703,6 +2753,7 @@ coreTrack.innerHTML = "";
       card.style.cursor = "pointer";
       card.onclick = () => showTeamModal(m);
 
+      const roleMeta = parseRole(m.role);
       const since = m.since || 2024;
       const mission = m.mission || '';
 
@@ -2716,7 +2767,9 @@ coreTrack.innerHTML = "";
             ${m.featured ? `<span class="text-cyan-400 text-sm">⭐</span>` : ""}
           </div>
           
-          <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/25 text-cyan-200 text-xs font-bold mb-2">${m.role || 'Team Member'}</div>
+          <div class="text-sm text-cyan-300 font-medium mb-2">
+            ${m.role || 'Team Member'}
+          </div>
           
           ${m.since ? `<div class="text-xs text-gray-400 mb-2">🎯 Leading MFUGH since ${since}</div>` : ""}
           

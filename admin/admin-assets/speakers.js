@@ -200,14 +200,36 @@ document.addEventListener("click", (e) => {
 /* ================= GitHub Helper ================= */
 
 async function github(url, method="GET", body=null){
-  return fetch(url,{
+  const res = await fetch(url,{
     method,
     headers:{
       Authorization:`token ${GITHUB_TOKEN}`,
       "Content-Type":"application/json"
     },
     body: body ? JSON.stringify(body) : null
-  }).then(r=>r.json());
+  });
+
+  if(method === "GET" && res.status === 404) return null;
+
+  if(!res.ok){
+    let message = `GitHub ${method} failed (${res.status})`;
+    try{
+      const err = await res.json();
+      if(err?.message) message += `: ${err.message}`;
+    }catch{}
+    throw new Error(message);
+  }
+
+  if(res.status === 204) return {};
+  return res.json();
+}
+
+function toBase64Utf8(value){
+  return btoa(unescape(encodeURIComponent(value)));
+}
+
+function fromBase64Utf8(value){
+  return decodeURIComponent(escape(atob(value)));
 }
 
 /* ================= Base64 ================= */
@@ -234,7 +256,7 @@ async function loadSpeakers(){
     return;
   }
 
-  speakerData = JSON.parse(atob(data.content));
+  speakerData = JSON.parse(fromBase64Utf8(data.content));
   window.speakerSha = data.sha;
 
   renderSpeakers();
@@ -244,7 +266,7 @@ async function loadSpeakers(){
 
 async function saveSpeakers(){
 
-  const content = btoa(JSON.stringify(speakerData,null,2));
+  const content = toBase64Utf8(JSON.stringify(speakerData,null,2));
 
   const url = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${SPEAKER_FILE}`;
 
