@@ -1,73 +1,82 @@
-# Microsoft Fabric User Group Hyderabad
+# Microsoft Fabric User Group Hyderabad (MFUGH)
 
-[![Website](https://img.shields.io/badge/Website-Live-blue)](https://www.mfughyd.dev/)
+[![Website](https://img.shields.io/badge/Website-Live-blue)](https://www.mfughyd.in/)
 
-**Microsoft Fabric User Group Hyderabad (MFUGHY)** is a community-driven platform for developers, students, and tech enthusiasts to explore, learn, and collaborate on Microsoft Fabric technologies. The website provides event updates, showcases the community, and helps members connect with each other.
+MFUGH is a community website for Microsoft Fabric learners and professionals in Hyderabad. It showcases events, speakers, team members, gallery highlights, sponsors/partners, testimonials, blogs, and community stats.
 
----
+## Live Site
+- https://www.mfughyd.in/
 
-## About
-MFUGHY aims to:
-- Connect students and professionals passionate about Microsoft Fabric.
-- Host workshops, webinars, and technical sessions.
-- Share learning resources and project showcases.
-- Build a collaborative and supportive developer community in Hyderabad.
+## Tech Stack
+- HTML + Tailwind CSS (via CDN)
+- Vanilla JavaScript (data-driven rendering)
+- Firebase Authentication (admin login protection)
+- GitHub Contents API (admin create/edit/delete and JSON updates)
+- Formspree (contact/newsletter forms)
 
-The website is **mobile-responsive**, SEO-friendly, and includes interactive features like event cards, team showcases, and community engagement sections.
+## Project Structure
+- `index.html` — main website page
+- `gallery.html`, `join.html` — additional public pages
+- `data/*.json` — source-of-truth content data
+- `admin/*.html` — admin pages by section
+- `admin/admin-assets/*.js` — admin CRUD logic for each section
+- `events/*/event.html` — event microsite pages
+- `images/*` — all public assets and uploads
+- `config.js` — GitHub repo/token configuration for admin API calls
 
----
+## Data-Driven Sections
+The homepage renders content from JSON files in `data/`:
+- `events.json`
+- `gallery.json`
+- `speakers.json`
+- `team.json`
+- `sponsors.json`
+- `college-partners.json`
+- `testimonials.json`
+- `blogs.json`
+- `stats.json`
 
-## Features
-- **Home Section:** Overview of the user group and mission.
-- **Events Section:** Displays upcoming and past events dynamically.
-- **Gallery Section:** Highlights photos and recordings from events.
-- **Team Section:** Showcases organizers and core members.
-- **Partners Section:** Features sponsors and collaborators.
-- **Community Section:** Showcases active members and achievements.
-- **FAQ Section:** Answers to common questions about the user group.
-- **Footer:** Contact info, social media links, and quick navigation.
+## Admin Panel
+Admin pages allow create, edit, upload, delete, and bulk-save operations.
 
----
+### URLs
+- `admin/login.html`
+- `admin/dashboard.html`
+- Section pages: events, gallery, speakers, team, blogs, sponsors, partners, testimonials, stats
 
-## Technologies Used
-- **Frontend:** HTML, CSS (TailwindCSS), JavaScript
-- **Icons:** [Lucide Icons](https://lucide.dev/)
-- **Analytics:** Google Analytics
-- **Chatbot:** Chatling AI (optional)
-- **SEO Optimization:** Meta tags and Open Graph support
+### How it works
+1. Login is protected by Firebase Auth.
+2. Each admin script reads/writes JSON using GitHub API.
+3. Uploaded images are pushed to relevant `images/*` folders.
+4. JSON updates are committed to the configured branch.
 
----
+## Recent Improvements
+- Fixed admin save reliability across modules:
+	- strict GitHub API error handling
+	- UTF-8 safe JSON encoding/decoding for create/edit/save
+- Updated homepage gallery behavior:
+	- featured images are now ordered event-wise by most recent event first
 
-## Usage
-- Update event, gallery, or team data in `script.js`.
-- Customize styling in `styles.css`.
-- Deploy on GitHub Pages or any preferred hosting platform for live access.
+## Local Development
+Because this is a static site, run it with a local server (recommended).
 
----
+Example using VS Code Live Server:
+1. Open project folder.
+2. Start Live Server on `index.html`.
+3. Open `admin/login.html` for admin testing.
 
-## Contributing
-Contributions are welcome! You can:
-- Add new events, gallery images, or team members.
-- Improve UI/UX and accessibility.
-- Optimize code for performance.
-- Report issues or submit pull requests via GitHub.
+## Deployment
+Deploy to GitHub Pages (or any static hosting provider) with root as site source.
 
----
+## Notes
+- Keep `data/*.json` valid JSON at all times.
+- If admin updates fail, verify:
+	- GitHub token permissions
+	- correct repo/branch in `config.js`
+	- Firebase project config and authorized domain
 
 ## Credits
-- **Website Development:** Harish Reddy Duggempudi  
-- **Community Contributions:** Microsoft Learn Student Ambassadors & MFUGHY members  
-- **Design Inspiration:** Student Nexus Platform  
-- **Icons:** [Lucide Icons](https://lucide.dev/)  
-- **Chatbot Integration:** [Chatling AI](https://chatling.ai/)  
+- Developed by Harish Reddy Duggempudi
+- Managed by Student Nexus
+- Community: Microsoft Fabric User Group Hyderabad
 
----
-
-## Contact
-- **Email:** info@mfughyd.dev  
-- **LinkedIn:** [MFUGHY](https://www.linkedin.com/company/mfughyd/)  
-- **Website:** [https://www.mfughyd.dev](https://www.mfughyd.dev)
-
----
-
-**Website Live:** [https://www.mfughyd.dev](https://www.mfughyd.dev)
