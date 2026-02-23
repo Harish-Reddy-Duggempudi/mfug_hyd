@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+
+  <title>Privacy Policy | MFUGH</title>
+  <meta name="description" content="Privacy Policy for Microsoft Fabric User Group Hyderabad (MFUGH). Learn how we collect, use and protect your information.">
+
+  <meta property="og:title" content="Privacy Policy | MFUGH">
+  <meta property="og:description" content="Learn how MFUGH protects and handles your data responsibly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mfughyd.in/privacy.html">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px);
+    }
+
+    .gradient-title {
+      background-image: linear-gradient(to right, #22d3ee, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="text-gray-200 leading-relaxed">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 glass border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+    <a href="/" class="text-white font-bold text-lg">MFUGH</a>
+    <a href="/" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition">
+      ← Back to Home
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="text-center py-16">
+  <h1 class="text-4xl md:text-5xl font-extrabold gradient-title mb-4">
+    Privacy Policy 🔐
+  </h1>
+  <p class="text-gray-400 max-w-2xl mx-auto">
+    Your trust matters to us. Here's how we protect and handle your data.
+  </p>
+</section>
+
+<!-- Content -->
+<section class="max-w-4xl mx-auto px-4 pb-16">
+  <div class="glass rounded-3xl p-8 md:p-12 border border-white/10 space-y-8">
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">1. Information We Collect</h2>
+      <p class="text-gray-400">
+        We may collect your name, email address, phone number, and other details when you register for events, subscribe to updates, or contact us.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">2. How We Use Your Information</h2>
+      <p class="text-gray-400">
+        Your information is used to send event updates, respond to inquiries, improve community experience, and analyze anonymized data.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">3. Third-Party Services</h2>
+      <p class="text-gray-400">
+        We may use trusted platforms such as Formspree, LinkedIn, Meetup, and analytics services. These services operate under their own privacy policies.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">4. Data Security</h2>
+      <p class="text-gray-400">
+        We implement reasonable safeguards to protect your data. However, no method of online transmission is completely secure.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">5. Cookies</h2>
+      <p class="text-gray-400">
+        Our website may use cookies for analytics and user experience enhancement. You can disable cookies in your browser settings.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">6. Your Rights</h2>
+      <p class="text-gray-400">
+        You may request access, correction, or deletion of your personal data by contacting us at 
+        <span class="text-cyan-400">mfug.hyd@msftcommunity.com</span>.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">7. Policy Updates</h2>
+      <p class="text-gray-400">
+        We may update this policy periodically. Changes will be reflected on this page.
+      </p>
+    </div>
+
+    <div class="pt-6 border-t border-white/10 text-sm text-gray-500">
+      Last Updated: <span id="lastUpdated"></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 py-8 text-center text-sm text-gray-500">
+  © <span id="year"></span> MFUGH — Microsoft Fabric User Group Hyderabad<br>
+  Building Hyderabad’s Data & AI Community
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("lastUpdated").textContent = new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>

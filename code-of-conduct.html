@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth;">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+
+  <title>Code of Conduct | MFUGH</title>
+  <meta name="description" content="MFUGH Code of Conduct. Our commitment to a safe, inclusive and respectful Microsoft Fabric community.">
+
+  <meta property="og:title" content="MFUGH Code of Conduct">
+  <meta property="og:description" content="Learn about the standards that keep our community safe, inclusive and professional.">
+  <meta property="og:type" content="website">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px);
+    }
+
+    .gradient-title {
+      background-image: linear-gradient(to right, #22d3ee, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="text-gray-200 leading-relaxed">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 glass border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+    <a href="/" class="text-white font-bold text-lg">MFUGH</a>
+    <a href="/" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition">
+      ← Back to Home
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="text-center py-16">
+  <h1 class="text-4xl md:text-5xl font-extrabold gradient-title mb-4">
+    Code of Conduct 🤝
+  </h1>
+  <p class="text-gray-400 max-w-2xl mx-auto">
+    Our commitment to building a safe, inclusive and respectful Data & AI community.
+  </p>
+</section>
+
+<!-- Content -->
+<section class="max-w-4xl mx-auto px-4 pb-16">
+  <div class="glass rounded-3xl p-8 md:p-12 border border-white/10 space-y-8">
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">1. Be Respectful</h2>
+      <p class="text-gray-400">
+        Treat everyone with dignity and respect. Harassment, discrimination, hate speech, or offensive behavior will not be tolerated. We value diverse perspectives and constructive dialogue.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">2. Be Inclusive</h2>
+      <p class="text-gray-400">
+        MFUGH welcomes participants regardless of gender, race, religion, nationality, background, or experience level. Help us create an environment where everyone feels welcome.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">3. Be Collaborative</h2>
+      <p class="text-gray-400">
+        Support fellow members, share knowledge generously, and encourage learning. Healthy collaboration strengthens our community.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">4. No Spam or Unsolicited Promotion</h2>
+      <p class="text-gray-400">
+        Avoid irrelevant promotions, spam, or excessive self-promotion. Share resources that are valuable and aligned with the community’s goals.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">5. Reporting Concerns</h2>
+      <p class="text-gray-400">
+        If you experience or witness behavior that violates this Code of Conduct, please contact the organizers at 
+        <span class="text-cyan-400">mfug.hyd@msftcommunity.com</span>. 
+        All reports will be handled respectfully and confidentially.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-white mb-3">6. Consequences of Violations</h2>
+      <p class="text-gray-400">
+        Violations may result in warnings, temporary suspension, removal from events, or permanent exclusion from MFUGH community spaces.
+      </p>
+    </div>
+
+    <div class="pt-6 border-t border-white/10 text-sm text-gray-500">
+      Last Updated: <span id="lastUpdated"></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 py-8 text-center text-sm text-gray-500">
+  © <span id="year"></span> MFUGH — Microsoft Fabric User Group Hyderabad<br>
+  Building Hyderabad’s Data & AI Community
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("lastUpdated").textContent = new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>

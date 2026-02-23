@@ -12,6 +12,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="legal-pages.css">
   
   <title>Microsoft Fabric User Group Hyderabad (MFUGH)</title>
   <meta name="description" content="MFUGH is a vibrant community in Hyderabad focused on Microsoft Fabric, Data Engineering, and AI tools. Join us for meetups, webinars, and workshops." />
@@ -577,7 +578,7 @@
       <div class="flex items-center gap-6">
         <div class="relative flex-shrink-0">
           <img id="modalTeamImage" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover ring-2 ring-cyan-400/40" src="" alt="">
-          <img id="modalImageBadge" class="absolute -bottom-3 -right-3 w-12 h-12 md:w-16 md:h-16 shadow-lg hidden" src="images/badges/microsoft-student-ambassador-gold.png" alt="Microsoft Student Ambassador Gold" title="Microsoft Student Ambassador Gold">
+          <img id="modalImageBadge" class="absolute -bottom-3 -right-3 w-16 h-16 md:w-24 md:h-24 shadow-lg hidden" src="images/badges/microsoft-student-ambassador-gold.png" alt="Microsoft Student Ambassador Gold" title="Microsoft Student Ambassador Gold">
         </div>
         <div class="min-w-0">
           <div id="modalTeamName" class="text-2xl md:text-3xl font-extrabold text-white leading-tight"></div>
@@ -588,7 +589,16 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
-      <!-- Bio -->
+        <style>
+          #teamModal .overflow-y-auto::-webkit-scrollbar {
+            display: none;
+          }
+          #teamModal .overflow-y-auto {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+          }
+        </style>
+        <!-- Bio -->
       <div id="modalTeamBioSection" class="hidden">
         <div class="text-sm text-gray-400 mb-3">About</div>
         <div id="modalTeamBio" class="text-sm md:text-base text-gray-300 leading-relaxed"></div>
@@ -887,6 +897,69 @@
 }
 </style>
 
+<!-- ========== STUDENT NEXUS MODAL ========== -->
+<div id="studentNexusModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-4">
+  <div class="bg-[var(--card-bg)] rounded-2xl shadow-2xl max-w-md w-full border border-cyan-500/15 flex flex-col max-h-[95vh] md:max-h-[90vh]">
+    <!-- HEADER WITH GRADIENT -->
+    <div class="bg-gradient-to-r from-cyan-500/5 to-blue-500/5 border-b border-cyan-500/15 p-6 md:p-8 flex-shrink-0">
+      <div class="flex gap-3 md:gap-6 items-start justify-between">
+        <div class="flex-1 flex items-center justify-center">
+          <img src="images/Student Nexus Logo.png" alt="Student Nexus Logo" class="h-24 md:h-32 object-contain rounded-lg" onerror="this.style.display='none'">
+        </div>
+        <button onclick="document.getElementById('studentNexusModal').classList.add('hidden')" 
+                class="text-gray-400 hover:text-white hover:bg-white/10 w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center transition duration-200 text-lg md:text-2xl flex-shrink-0">
+          ✕
+        </button>
+      </div>
+      <h2 class="text-lg md:text-2xl font-bold bg-gradient-to-r from-cyan-200 to-blue-200 bg-clip-text text-transparent break-words text-center mt-3 md:mt-4">Managed by Student Nexus</h2>
+    </div>
+    <!-- CONTENT - SCROLLABLE -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 scrollbar-hide">
+      <div class="mb-6">
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-users text-cyan-400 text-xs md:text-base"></i>
+          <span>About Student Nexus</span>
+        </h3>
+        <p class="text-xs md:text-sm text-gray-300 mb-2">Student Nexus is a student-driven platform dedicated to empowering campus communities, fostering collaboration, and managing events with excellence. This site is proudly managed by Student Nexus.</p>
+        <h4 class="text-xs md:text-sm font-semibold text-cyan-200 mt-4 mb-2">Our Mission</h4>
+        <p class="text-xs md:text-sm text-gray-300 mb-2">To connect, inspire, and enable students to lead impactful initiatives, build strong networks, and drive innovation across campuses.</p>
+        <h4 class="text-xs md:text-sm font-semibold text-cyan-200 mt-4 mb-2">Key Features</h4>
+        <ul class="list-disc list-inside text-xs md:text-sm text-gray-300 mb-4">
+          <li>Event Management & Promotion</li>
+          <li>Collaboration Tools for Student Leaders</li>
+          <li>Community Building & Networking</li>
+          <li>Resource Sharing & Mentorship</li>
+          <li>Recognition & Badges for Achievements</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm md:text-lg font-bold text-cyan-300 mb-3 md:mb-4 flex items-center gap-2">
+          <i class="fas fa-link text-cyan-400 text-xs md:text-base"></i>
+          <span>Connect With Us</span>
+        </h3>
+        <div class="flex flex-wrap gap-2 md:gap-3">
+          <a href="https://studentnexus.in" target="_blank" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-xs md:text-sm transition">
+            <i class="fas fa-globe mr-1"></i>Website
+          </a>
+          <a href="https://www.linkedin.com/company/studentnexus" target="_blank" class="px-3 md:px-4 py-2 md:py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 rounded-lg text-xs md:text-sm transition">
+            <i class="fab fa-linkedin mr-1"></i>LinkedIn
+          </a>
+          <a href="https://instagram.com/studentnexus" target="_blank" class="px-3 md:px-4 py-2 md:py-2.5 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 rounded-lg text-xs md:text-sm transition">
+            <i class="fab fa-instagram mr-1"></i>Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- FOOTER BUTTONS - FIXED -->
+    <div class="border-t border-white/10 p-3 md:p-8 bg-white/5 rounded-b-2xl flex flex-col gap-2 md:gap-3 flex-shrink-0">
+      <button onclick="document.getElementById('studentNexusModal').classList.add('hidden')" 
+              class="w-full py-2.5 md:py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-semibold transition duration-300 border border-white/20 hover:border-white/40 text-sm md:text-base">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
     <!-- ========== MICROSOFT FABRIC COMMUNITY SECTION ========== -->
     <section class="max-w-6xl mx-auto px-4 py-6">
         <div class="bg-[var(--card-bg)] rounded-2xl p-6 flex flex-col items-center gap-4 text-center">
@@ -905,17 +978,15 @@
 
     <!-- ========== STUDENT NEXUS SECTION ========== -->
     <section class="max-w-6xl mx-auto px-4 py-6">
-        <div class="bg-[var(--card-bg)] rounded-2xl p-6 flex flex-col items-center gap-4 text-center">
-            <img src="images/Student Nexus Logo.png" class="w-32 h-32 rounded-lg object-cover" alt="Student Nexus">
-            
-            <div>
-                <div class="text-white font-semibold text-lg">Managed by Student Nexus</div>
-                <div class="text-sm text-gray-400">Student Nexus - enabling student tech communities</div>
-            </div>
-            
-            <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" class="px-6 py-2 rounded-md bg-white/10 text-white font-medium mt-2 hover:bg-white/20 transition-colors">
-                Learn More
-            </a>
+        <div class="bg-[var(--card-bg)] rounded-2xl p-6 flex flex-col items-center gap-4 text-center cursor-pointer hover:bg-white/5 transition" onclick="document.getElementById('studentNexusModal').classList.remove('hidden')">
+          <img src="images/Student Nexus Logo.png" class="w-32 h-32 rounded-lg object-cover" alt="Student Nexus">
+          <div>
+            <div class="text-white font-semibold text-lg">Managed by Student Nexus</div>
+            <div class="text-sm text-gray-400">Student Nexus - enabling student tech communities</div>
+          </div>
+          <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" class="px-6 py-2 rounded-md bg-white/10 text-white font-medium mt-2 hover:bg-white/20 transition-colors">
+            Learn More
+          </a>
         </div>
     </section>
 
@@ -1396,13 +1467,11 @@ contactForm.addEventListener('submit', function(e){
     </div>
 
     <div class="mt-4 text-center text-xs text-gray-500" id="adminTrigger">
-    © <span id="year"></span> MFUGH — Managed by
-    <a href="https://www.linkedin.com/company/student-nexus-sn/" target="_blank" class="underline">
-        Student Nexus 🚀
-    </a> | Developed by
-        <a href="https://www.linkedin.com/in/harish-reddy-duggempudi" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline">
-            Harish Reddy Duggempudi 🧑‍💻
-        </a>
+    <span id="year"></span> MFUGH - By the community, For the community<br>
+    Made with ❤️ in India by the MFUGH team<br>
+    <a href="code-of-conduct.html" class="text-cyan-300 hover:underline mt-2 inline-block">Code of Conduct</a> |
+    <a href="privacy-policy.html" class="text-cyan-300 hover:underline mt-2 inline-block">Privacy Policy</a> |
+    <a href="accessibility.html" class="text-cyan-300 hover:underline mt-2 inline-block">Accessibility</a>
     </div>
 </footer>
 
@@ -1841,50 +1910,41 @@ fetch('data/sponsors.json')
 </script>
 
 <!-- JOIN COMMUNITY POPUP -->
-<div id="join-popup" class="fixed inset-0 bg-black/70 hidden z-50 flex items-center justify-center p-4">
-  <div class="bg-[#0b1020] rounded-2xl p-6 max-w-sm w-full text-center border border-white/10">
-    
-    <h3 class="text-xl font-semibold text-white">Join MFUGH Community 🚀</h3>
-    <p class="text-gray-400 text-sm mt-2">
-      Stay updated with events, workshops & opportunities.
-    </p>
-
-<div class="flex flex-col gap-3 mt-5">
-
-  <!-- WhatsApp -->
-  <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T" target="_blank"
-     class="bg-green-500 text-black font-medium py-3 rounded-lg hover:opacity-90 transition">
-    Join WhatsApp Community
-  </a>
-
-  <!-- LinkedIn -->
-  <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/"
-     target="_blank"
-     class="bg-[#0A66C2] text-white font-medium py-3 rounded-lg hover:opacity-90 transition">
-    Follow on LinkedIn
-  </a>
-
-  <!-- Instagram -->
-  <a href="https://www.instagram.com/msftfabricughyd/"
-     target="_blank"
-     class="bg-gradient-to-r from-pink-500 to-purple-500 text-white font-medium py-3 rounded-lg hover:opacity-90 transition">
-    Follow on Instagram
-  </a>
-
-</div>
-
-    <button id="close-popup" class="mt-4 text-gray-400 hover:text-white text-sm">
-      Maybe later
-    </button>
+<div id="join-popup" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4">
+  <div class="bg-gradient-to-br from-cyan-900/80 via-blue-900/90 to-purple-900/80 rounded-3xl shadow-2xl max-w-md w-full text-center border border-cyan-400/20 p-8 relative">
+    <div class="absolute top-4 right-4">
+      <button id="close-popup" class="bg-white/10 hover:bg-white/20 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl transition">
+        <span class="sr-only">Close</span>✕
+      </button>
+    </div>
+    <div class="mb-6 flex flex-col items-center">
+      <div class="mb-2 text-4xl">🚀</div>
+      <h3 class="text-2xl font-extrabold text-white mb-2">Join MFUGH Community</h3>
+      <p class="text-gray-300 text-base">Stay updated with events, workshops & opportunities.</p>
+    </div>
+    <div class="flex flex-col gap-4 mb-6">
+      <a href="https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T" target="_blank"
+         class="flex items-center gap-3 bg-green-500/90 hover:bg-green-500 text-black font-semibold py-3 rounded-xl transition text-lg justify-center">
+        <i class="fab fa-whatsapp text-2xl"></i> Join WhatsApp Community
+      </a>
+      <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/" target="_blank"
+         class="flex items-center gap-3 bg-[#0A66C2]/90 hover:bg-[#0A66C2] text-white font-semibold py-3 rounded-xl transition text-lg justify-center">
+        <i class="fab fa-linkedin text-2xl"></i> Follow on LinkedIn
+      </a>
+      <a href="https://www.instagram.com/msftfabricughyd/" target="_blank"
+         class="flex items-center gap-3 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white font-semibold py-3 rounded-xl transition text-lg justify-center">
+        <i class="fab fa-instagram text-2xl"></i> Follow on Instagram
+      </a>
+    </div>
+    <button id="maybe-later-popup" class="w-full py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl font-medium text-base transition mt-2">Maybe later</button>
   </div>
-
 </div>
 
 <script>
 const popup = document.getElementById("join-popup");
 const closePopupBtn = document.getElementById("close-popup");
 
-const POPUP_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const POPUP_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 1 day
 const popupLastDismissedAt = Number(localStorage.getItem("mfugh_popup_last_dismissed_at") || 0);
 const shouldShowPopup = !popupLastDismissedAt || (Date.now() - popupLastDismissedAt) >= POPUP_COOLDOWN_MS;
 
@@ -1901,6 +1961,7 @@ function closePopup() {
 }
 
 // Close button
+document.getElementById("maybe-later-popup").addEventListener("click", closePopup);
 closePopupBtn.addEventListener("click", closePopup);
 
 // Click outside closes popup
@@ -2737,6 +2798,7 @@ coreTrack.innerHTML = "";
         ? links.join("")
         : `<span class="text-sm text-gray-400">No social links available.</span>`;
 
+      // Only open modal on user interaction, not on page load
       modal.classList.remove("hidden");
     }
 
