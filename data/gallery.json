@@ -1,5 +1,12 @@
 [
   {
+    "image": "images/gallery/mfrr.png",
+    "event": "Fabric Futures - Data & AI Career Launchpad",
+    "type": "Workshop",
+    "year": "2026",
+    "featured": true
+  },
+  {
     "image": "images/gallery/Fabric Futures - Data & AI Career Launchpad.jpeg",
     "event": "Fabric Futures - Data & AI Career Launchpad",
     "type": "Workshop",

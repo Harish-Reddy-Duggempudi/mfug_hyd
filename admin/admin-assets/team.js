@@ -296,7 +296,9 @@ function renderTeam(){
         <textarea class="border p-2 rounded w-full text-xs h-20" data-field="bio">${m.bio || ""}</textarea>
       </td>
       <td class="align-top">
-        <input class="border p-2 rounded w-full text-xs" data-field="badge" value="${m.badge || ""}">
+        ${m.badge && m.badge.toLowerCase().includes("gold")
+          ? `<img src='http://127.0.0.1:3000/images/badges/microsoft-student-ambassador-gold.png' alt='Gold Badge' style='height:24px;width:auto;display:inline-block;'>`
+          : `<span style="font-size: 0.85em;">${m.badge || ""}</span>`}
       </td>
       <td class="align-top">
         <input class="border p-2 rounded w-full text-xs" data-field="linkedin" value="${m.linkedin || ""}">
