@@ -1,10 +1,25 @@
 [
   {
+    "title": "The Power of Her - Celebrating Women in Technology 2026",
+    "date": "2026-03-07",
+    "endDate": "2026-03-07",
+    "displayDate": "Sat Mar 07 2026",
+    "location": "Microsoft Office - Hyderabad",
+    "image": "images/events/The Power of Her - Celebrating Women in Technology 2026.png",
+    "year": "2026",
+    "type": "Meetup",
+    "register": "https://www.commudle.com/fill-form/4503",
+    "knowMore": "https://www.commudle.com/communities/mfug-hyderabad/events/the-power-of-her-celebrating-women-in-technology-2026",
+    "photos": "",
+    "recording": "",
+    "status": "published"
+  },
+  {
     "title": "GitHub Copilot Dev Days | Hyd | MFUGH",
     "date": "2026-03-28",
     "endDate": "2026-03-28",
     "displayDate": "Sat Mar 28 2026",
-    "location": "",
+    "location": "Microsoft Office - Hyderabad",
     "image": "images/events/GitHub Copilot Dev Days  Hyderabad  MFUGH.png",
     "year": "2026",
     "type": "Workshop",

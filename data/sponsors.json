@@ -34,6 +34,19 @@
       "website": "https://community.fabric.microsoft.com/"
     }
   },
+   {
+    "name": "Coding Couture",
+    "link": "https://www.linkedin.com/company/coding-couture/",
+    "image": "images/Sponsers/cc.png",
+    "events": [
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE"
+    ],
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/coding-couture/",
+      "website": "https://www.linkedin.com/company/coding-couture/"
+    }
+  },
   {
     "name": "Brain O Vision",
     "link": "https://www.linkedin.com/company/brainovision/",
@@ -154,19 +167,7 @@
       "instagram": "https://www.instagram.com/royseducational.consultancy/"
     }
   },
-  {
-    "name": "Coding Couture",
-    "link": "https://www.linkedin.com/company/coding-couture/",
-    "image": "images/Sponsers/cc.jpeg",
-    "events": [
-      "Getting Started with Fabric Data Agents",
-      "Fabrix On Tour - MRCE"
-    ],
-    "social": {
-      "linkedin": "https://www.linkedin.com/company/coding-couture/",
-      "website": "https://www.linkedin.com/company/coding-couture/"
-    }
-  },
+ 
   {
     "name": "vighnaharta real estates",
     "link": "https://www.instagram.com/vignahartha_groups/",
