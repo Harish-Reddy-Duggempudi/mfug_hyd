@@ -24,6 +24,12 @@
     "message": "From insightful talks to networking opportunities, MFUGH enriched my professional growth."
   },
   {
+    "name": "Hemant Katta",
+    "role": "Data Scientist - Cognizant",
+    "image": "images/testimonials/Hemant Katta.jpg",
+    "message": "The Getting Started with Fabric Data Agents session was clear and practical. The demos made Microsoft Fabric Data Agents easy to understand and apply."
+  },
+  {
     "name": "J Rahul",
     "role": "Student",
     "image": "images/testimonials/Rahul.jpg",

@@ -1,10 +1,39 @@
 [
   {
     "name": "Innovista Hub",
-    "link": "https://www.instagram.com/innovista_hub.ds/",
+    "link": "",
     "image": "images/partners/f4202f61-1e58-41f8-850b-6fa02dd2147f-inno.jpg",
     "events": [
       "Fabrix On Tour - MRCE"
+    ],
+    "social": {}
+  },
+  {
+    "name": "Malla Reddy College Of Engineering",
+    "link": "https://mrce.in/",
+    "image": "images/partners/mrce.png",
+    "events": [
+      "Fabrix On Tour - MRCE"
+    ],
+    "social": {}
+  }
+  ,
+  {
+    "name": "JOGINPALLY B.R. ENGINEERING COLLEGE",
+    "link": "https://mrce.in/",
+    "image": "images/partners/JBREC-Logo-removebg-preview.png",
+    "events": [
+      ""
+    ],
+    "social": {}
+  }
+  ,
+  {
+    "name": "Aspiring Innvotive Minds",
+    "link": "",
+    "image": "images/partners/AIM_LOGO-removebg-preview (1).png",
+    "events": [
+      ""
     ],
     "social": {}
   }
