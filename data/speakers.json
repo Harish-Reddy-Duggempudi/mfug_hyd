@@ -124,7 +124,8 @@
       "mentor"
     ],
     "spokeAt": [
-      "GitHub Copilot Dev Days | Hyd | MFUGH"
+      "GitHub Copilot Dev Days | Hyd | MFUGH",
+      "The Power of Her - Celebrating Women in Technology 2026"
     ],
     "image": "images/speakers/Nethra K.jpg",
     "featured": true
@@ -221,6 +222,21 @@
       "Fabric Futures - Data & AI Career Launchpad"
     ],
     "image": "images/speakers/monica.jpeg",
+    "featured": true
+  },
+  {
+    "name": "Aparna Yerremsetty",
+    "role": "Project Manager II",
+    "company": "EPAM Systems",
+    "bio": "Project manager focused on delivering data and AI solutions.",
+    "linkedin": "https://www.linkedin.com/in/aparna-yerremsetty-74204016/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "The Power of Her - Celebrating Women in Technology 2026"
+    ],
+    "image": "images/speakers/aparna.jpg",
     "featured": false
   }
 ]

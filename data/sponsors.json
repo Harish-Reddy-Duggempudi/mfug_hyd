@@ -13,6 +13,7 @@
     ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/microsoft/",
+      "instagram": "https://www.instagram.com/microsoftidc/",
       "twitter": "https://twitter.com/Microsoft",
       "website": "https://www.microsoft.com"
     }
@@ -36,7 +37,7 @@
   },
   {
     "name": "Coding Couture",
-    "link": "https://www.linkedin.com/company/coding-couture/",
+    "link": "https://codingcouture.in/",
     "image": "images/Sponsers/cc.png",
     "events": [
       "The Power of Her - Celebrating Women in Technology 2026",
@@ -45,19 +46,21 @@
     ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/coding-couture/",
-      "website": "https://www.linkedin.com/company/coding-couture/"
+      "website": "https://codingcouture.in/"
     }
   },
   {
     "name": "Brain O Vision",
-    "link": "https://www.linkedin.com/company/brainovision/",
+    "link": "https://www.brainovision.in/",
     "image": "images/Sponsers/brain-o-vision logo.jpg",
     "events": [
       "Fabrix Inside"
     ],
     "social": {
       "linkedin": "https://www.linkedin.com/company/brainovision/",
-      "website": "https://www.linkedin.com/company/brainovision/"
+      "instagram": "https://www.instagram.com/brainovision",
+      "twitter": "https://twitter.com/brainovision",
+      "website": "https://www.brainovision.in/"
     }
   },
   {
