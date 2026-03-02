@@ -6,7 +6,9 @@
     "events": [
       "Fabrix On Tour - MRCE"
     ],
-    "social": {}
+    "social": {
+      "instagram": "https://www.instagram.com/innovista_hub.ds/"
+    }
   },
   {
     "name": "Malla Reddy College Of Engineering",
@@ -15,26 +17,29 @@
     "events": [
       "Fabrix On Tour - MRCE"
     ],
-    "social": {}
-  }
-  ,
+    "social": {
+      "linkedin": "https://www.linkedin.com/school/malla-reddy-college-of-engineering-hyderabad/",
+      "instagram": "https://www.instagram.com/mrce_official_/"
+    }
+  },
   {
     "name": "JOGINPALLY B.R. ENGINEERING COLLEGE",
-    "link": "https://mrce.in/",
+    "link": "https://jbrec.edu.in/",
     "image": "images/partners/JBREC-Logo-removebg-preview.png",
     "events": [
-      ""
+      "Fabrix On Tour - JBREC"
     ],
     "social": {}
-  }
-  ,
+  },
   {
     "name": "Aspiring Innvotive Minds",
-    "link": "",
+    "link": "https://jbrec.edu.in/",
     "image": "images/partners/AIM_LOGO-removebg-preview (1).png",
     "events": [
-      ""
+      "Fabrix On Tour - JBREC"
     ],
-    "social": {}
+    "social": {
+      "instagram": "https://www.instagram.com/aim_club_official/"
+    }
   }
 ]
