@@ -229,5 +229,124 @@
         "type":  "Meetup",
         "year":  "2025",
         "featured":  true
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-8.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-9.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-10.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-11.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-12.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-13.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-14.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-15.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-16.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-17.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-18.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-19.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-20.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-21.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-22.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-23.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-6.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  false
     }
 ]
