@@ -1,233 +1,233 @@
 [
-  {
-    "image": "images/gallery/mfrr.png",
-    "event": "Microsoft Fabric: Replacement or Revolution?",
-    "type": "Webinar",
-    "year": "2025",
-    "featured": true
-  },
-  {
-    "image": "images/gallery/Fabric Futures - Data & AI Career Launchpad.jpeg",
-    "event": "Fabric Futures - Data & AI Career Launchpad",
-    "type": "Workshop",
-    "year": "2026",
-    "featured": true
-  },
-  {
-    "image": "images/gallery/1769690215307-IMG_2380.JPG",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688733932-IMG_8476.JPG",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688569704-IMG_5155.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688453722-IMG_5116.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688325617-IMG_3647.JPG",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688065062-IMG_5097.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769688931976-IMG_4343.jpg",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769689367320-IMG_6243.jpg",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769687381788-IMG_8521.jpg",
-    "event": "Fabrix On Tour - MRCE",
-    "type": "Meetup",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769687170343-IMG_2427.JPG",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769686824737-IMG_5192.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769686632524-IMG_2391.JPG",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769686070161-IMG_2388.JPG",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769684454049-IMG_5431.heic.png",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769686283792-same.JPG",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769683375309-IMG_20251027_091323.jpg.jpeg",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": true
-  },
-  {
-    "image": "images/gallery/1769683581972-IMG_5109.jpg",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769685694110-IMG_5351-(1)-2.jpg",
-    "event": "Fabrix Inside",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769682794248-IMG_3625.JPG",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769682444607-IMG_2369.jpg",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769682173020-IMG_5206.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769682021611-IMG_5273.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769681898221-IMG_2400-(1).jpg",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": true
-  },
-  {
-    "image": "images/gallery/1769681766108-IMG_5130.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769681468193-IMG_2419.jpg",
-    "event": "Getting Started with Fabric Data Agents",
-    "type": "Hands-on",
-    "year": "2026",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769681185390-IMG_5270.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769680980231-IMG_3794.jpg",
-    "event": "Fabrix Inside 2.0",
-    "type": "Workshop",
-    "year": "2025",
-    "featured": true
-  },
-  {
-    "image": "images/gallery/1769681604873-IMG_0734.jpg",
-    "event": "Fabrix On Tour - MRCE",
-    "type": "Meetup",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769682275099-IMG_8536.jpg",
-    "event": "Fabrix On Tour - MRCE",
-    "type": "Meetup",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769679517684-IMG_0730.jpg",
-    "event": "Fabrix On Tour - MRCE",
-    "type": "Meetup",
-    "year": "2025",
-    "featured": false
-  },
-  {
-    "image": "images/gallery/1769679208479-IMG_0746.jpg",
-    "event": "Fabrix On Tour - MRCE",
-    "type": "Meetup",
-    "year": "2025",
-    "featured": true
-  }
+    {
+        "image":  "images/gallery/microsoft-fabric-replacement-or-revolution-1.png",
+        "event":  "Microsoft Fabric: Replacement or Revolution?",
+        "type":  "Webinar",
+        "year":  "2025",
+        "featured":  true
+    },
+    {
+        "image":  "images/gallery/fabric-futures-data-ai-career-launchpad-1.jpeg",
+        "event":  "Fabric Futures - Data \u0026 AI Career Launchpad",
+        "type":  "Workshop",
+        "year":  "2026",
+        "featured":  true
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-1.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-1.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-1.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-2.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-3.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-4.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-2.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-1.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-3.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-5.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-4.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-5.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-3.png",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-4.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-5.jpeg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  true
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-6.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-7.jpg",
+        "event":  "Fabrix Inside",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-6.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-6.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-7.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-8.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-7.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  true
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-9.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/getting-started-with-fabric-data-agents-8.jpg",
+        "event":  "Getting Started with Fabric Data Agents",
+        "type":  "Hands-on",
+        "year":  "2026",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-10.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-inside-2-0-11.jpg",
+        "event":  "Fabrix Inside 2.0",
+        "type":  "Workshop",
+        "year":  "2025",
+        "featured":  true
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-2.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-3.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-4.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  false
+    },
+    {
+        "image":  "images/gallery/fabrix-on-tour-mrce-5.jpg",
+        "event":  "Fabrix On Tour - MRCE",
+        "type":  "Meetup",
+        "year":  "2025",
+        "featured":  true
+    }
 ]

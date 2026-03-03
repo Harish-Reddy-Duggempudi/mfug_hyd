@@ -3,36 +3,37 @@
     "name": "SADULA SUCHARITHA",
     "role": "Student",
     "message": "MFUGH has been an excellent platform to enhance my knowledge of Microsoft Fabric and engage with industry professionals.",
-    "image": "images/testimonials/sucharitha.jpg"
+    "image": "images/testimonials/sadula-sucharitha.jpg"
   },
   {
     "name": "Thati Ashok Kumar",
     "role": "Student",
-    "image": "images/testimonials/ashok.jpg",
+    "image": "images/testimonials/thati-ashok-kumar.jpg",
     "message": "Through MFUGH, I’ve enhanced my technical skills and connected with a supportive community."
   },
   {
     "name": "Thallapelli Shirisha",
     "role": "Student",
-    "image": "images/testimonials/shirisha.jpg",
+    "image": "images/testimonials/thallapelli-shirisha.jpg",
     "message": "MFUGH is a space to collaborate, explore ideas, and stay updated with Microsoft Fabric."
   },
   {
     "name": "Muppid Sri Kumar",
     "role": "Student",
-    "image": "images/testimonials/srikumar.jpg",
+    "image": "images/testimonials/muppid-sri-kumar.jpg",
     "message": "From insightful talks to networking opportunities, MFUGH enriched my professional growth."
   },
   {
     "name": "Hemant Katta",
     "role": "Data Scientist - Cognizant",
-    "image": "images/testimonials/Hemant Katta.jpg",
+    "image": "images/testimonials/hemant-katta.jpg",
     "message": "The Getting Started with Fabric Data Agents session was clear and practical. The demos made Microsoft Fabric Data Agents easy to understand and apply."
   },
   {
     "name": "J Rahul",
     "role": "Student",
-    "image": "images/testimonials/Rahul.jpg",
+    "image": "images/testimonials/j-rahul.jpg",
     "message": "Community-driven learning makes complex concepts simple and practical."
   }
 ]
+
