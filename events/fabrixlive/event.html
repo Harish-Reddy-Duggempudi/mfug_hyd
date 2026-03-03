@@ -50,6 +50,14 @@
             background-color: var(--background-color);
             color: var(--primary-color);
         }
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
 
         /* Add margin to the main content to push it down from the fixed header */
         main {

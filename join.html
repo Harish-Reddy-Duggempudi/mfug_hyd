@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" style="scroll-behavior: smooth;">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3J70SB709"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z3J70SB709');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="index, follow" />
@@ -44,6 +51,14 @@
     body {
       background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
       -webkit-font-smoothing: antialiased;
+    }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
     }
     .glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); }
     
@@ -647,33 +662,54 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Counter animation
+    // Counter animation (JSON-driven)
     const counters = document.querySelectorAll('.counter');
     const observerOptions = { threshold: 0.5 };
-    
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !entry.target.dataset.animated) {
-          entry.target.dataset.animated = 'true';
-          const target = parseInt(entry.target.dataset.target);
-          let current = 0;
-          const increment = target / 50;
-          const duration = 50;
-          
-          const interval = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              entry.target.textContent = target;
-              clearInterval(interval);
-            } else {
-              entry.target.textContent = Math.floor(current);
-            }
-          }, duration);
-        }
+
+    function startCounterObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.dataset.animated) {
+            entry.target.dataset.animated = 'true';
+            const target = parseInt(entry.target.dataset.target || '0', 10);
+            let current = 0;
+            const increment = Math.max(target / 50, 1);
+            const duration = 50;
+
+            const interval = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                entry.target.textContent = target;
+                clearInterval(interval);
+              } else {
+                entry.target.textContent = Math.floor(current);
+              }
+            }, duration);
+          }
+        });
+      }, observerOptions);
+
+      counters.forEach(counter => observer.observe(counter));
+    }
+
+    Promise.all([
+      fetch('data/stats.json').then(r => r.json()),
+      fetch('data/events.json').then(r => r.json()),
+      fetch('data/speakers.json').then(r => r.json()),
+      fetch('data/team.json').then(r => r.json())
+    ])
+      .then(([stats, events, speakers, team]) => {
+        if (counters[0]) counters[0].dataset.target = Number(stats?.members || 0);
+        if (counters[1]) counters[1].dataset.target = Array.isArray(events) ? events.length : 0;
+        if (counters[2]) counters[2].dataset.target = Array.isArray(speakers) ? speakers.length : 0;
+        if (counters[3]) counters[3].dataset.target = Array.isArray(team) ? team.length : 0;
+      })
+      .catch(() => {
+        // Keep fallback values already present in HTML
+      })
+      .finally(() => {
+        startCounterObserver();
       });
-    }, observerOptions);
-    
-    counters.forEach(counter => observer.observe(counter));
 
     // Contact form submission
     const contactForm = document.getElementById('contact-form');

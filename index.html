@@ -88,6 +88,14 @@
       background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
       -webkit-font-smoothing: antialiased;
     }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
     .glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); }
   
     .aos-init { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
@@ -3105,7 +3113,30 @@ adminTrigger.addEventListener("click", () => {
 
 </script>
 
+<script>
+document.querySelectorAll('a[href]').forEach((anchor) => {
+  const href = (anchor.getAttribute('href') || '').trim();
+  if (!href) return;
 
+  if (
+    href.startsWith('#') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.startsWith('javascript:')
+  ) {
+    return;
+  }
+
+  const isHtmlPageLink = /\.html([?#].*)?$/i.test(href);
+  if (!isHtmlPageLink) return;
+
+  anchor.setAttribute('target', '_blank');
+  const existingRel = anchor.getAttribute('rel') || '';
+  const relParts = new Set(existingRel.split(/\s+/).filter(Boolean));
+  relParts.add('noopener');
+  anchor.setAttribute('rel', Array.from(relParts).join(' '));
+});
+</script>
 
 </body>
 </html>

@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" style="scroll-behavior:smooth;">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3J70SB709"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z3J70SB709');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="index, follow" />
@@ -22,6 +29,14 @@
     body {
       background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
       -webkit-font-smoothing: antialiased;
+    }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
     }
     .glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); }
   </style>
