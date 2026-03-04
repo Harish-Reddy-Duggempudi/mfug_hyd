@@ -66,6 +66,34 @@ function normalizeEventKey(eventName) {
     .trim();
 }
 
+function normalizeRoleKey(roleName) {
+  return String(roleName || "")
+    .toLowerCase()
+    .replace(/[“”"']/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getCertificateTemplate(eventName, roleName) {
+  const eventKey = normalizeEventKey(eventName);
+  const roleKey = normalizeRoleKey(roleName);
+
+  const compositeKey = eventKey && roleKey ? `${eventKey}|${roleKey}` : "";
+  if (compositeKey && CERTIFICATE_TEMPLATES[compositeKey]) {
+    return CERTIFICATE_TEMPLATES[compositeKey];
+  }
+
+  if (eventKey && CERTIFICATE_TEMPLATES[eventKey]) {
+    return CERTIFICATE_TEMPLATES[eventKey];
+  }
+
+  if (roleKey && CERTIFICATE_TEMPLATES[`role:${roleKey}`]) {
+    return CERTIFICATE_TEMPLATES[`role:${roleKey}`];
+  }
+
+  return null;
+}
+
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
@@ -218,14 +246,14 @@ async function loadEvents() {
   }
 }
 
-async function generateCertificatePdf({ name, eventName, certificateId }) {
+async function generateCertificatePdf({ name, eventName, role, certificateId }) {
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
 
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
 
-  const template = CERTIFICATE_TEMPLATES[normalizeEventKey(eventName)];
+  const template = getCertificateTemplate(eventName, role);
 
   if (template) {
     try {
@@ -506,7 +534,8 @@ if (verifyForm && certificateIdInput) {
         return;
       }
 
-      setVerifyMessage(`🎉 Boom! This certificate is 100% valid.\n👤 Name: ${result.name}\n📌 Event: ${result.event}\n🆔 Certificate ID: ${result.certificateId}`, "success");
+      const roleLine = result?.role ? `\n🏷️ Role: ${result.role}` : "";
+      setVerifyMessage(`🎉 Boom! This certificate is 100% valid.\n👤 Name: ${result.name}${roleLine}\n📌 Event: ${result.event}\n🆔 Certificate ID: ${result.certificateId}`, "success");
     } catch {
       setVerifyMessage("Unable to verify certificate right now. Please try again.", "error");
     } finally {
@@ -527,7 +556,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   if (!CERTIFICATE_API_URL) {
-    setMessage("Please configure CERTIFICATE_API_URL in js/certificate.js to verify attendees and download certificates.", "error");
+    setMessage("Please configure CERTIFICATE_API_URL in js/certificate.js to verify participants/speakers/team and download certificates.", "error");
     return;
   }
 
@@ -544,7 +573,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     if (!serverCertificate?.allowed) {
-      setMessage("Oops! Looks like you missed this event 😅 Please use your registered email and the correct event, then try again.", "error");
+      setMessage("Oops! No matching record found for this event 😅 Please use your registered email and correct event (Attendee/Speaker/Team), then try again.", "error");
       return;
     }
 
@@ -552,20 +581,23 @@ form.addEventListener("submit", async (event) => {
       const downloadedFileName = serverCertificate.fileName
         || `${sanitizeFileName(serverCertificate.name)}-${sanitizeFileName(serverCertificate.event || eventName)}-certificate.pdf`;
       downloadBase64Pdf(serverCertificate.pdfBase64, downloadedFileName);
+      const roleText = serverCertificate?.role ? ` | Role: ${serverCertificate.role}` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
       const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
-      setMessage(`Boom! ${serverCertificate.name}, your certificate landed at rocket speed 🚀😎${idText}${iosHint}`, "success");
+      setMessage(`Boom! ${serverCertificate.name}, your certificate landed at rocket speed 🚀😎${roleText}${idText}${iosHint}`, "success");
     } else {
       await generateCertificatePdf({
         name: serverCertificate.name,
         eventName: serverCertificate.event || eventName,
+        role: serverCertificate.role,
         certificateId: serverCertificate.certificateId
       });
 
       const extraMessage = serverCertificate?.message ? ` (${serverCertificate.message})` : "";
+      const roleText = serverCertificate?.role ? ` | Role: ${serverCertificate.role}` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
       const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
-      setMessage(`Yay ${serverCertificate.name}! Your certificate is ready 🎉${idText}${extraMessage}${iosHint}`, "success");
+      setMessage(`Yay ${serverCertificate.name}! Your certificate is ready 🎉${roleText}${idText}${extraMessage}${iosHint}`, "success");
     }
 
     if (typeof window.gtag === "function") {

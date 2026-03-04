@@ -1,9 +1,11 @@
 const VERIFY_CONFIG = {
   SHEET_NAME: 'Participants',
+  SHEET_NAMES: ['Participants', 'Speakers', 'Team'],
   HEADERS: {
     event: ['Event', 'Event Name'],
     name: ['Name', 'Participant Name'],
     email: ['Email', 'Email Address'],
+    role: ['Role', 'Person Type', 'PersonType', 'Participant Type', 'Type', 'Category'],
     certificateId: ['Certificate ID', 'CertificateId', 'Cert ID', 'Certificate Number']
   }
 };
@@ -13,6 +15,7 @@ const TEMPLATE_CONFIG = {
   MAPPING_SHEET_NAME: 'Template Mapping',
   MAPPING_HEADERS: {
     event: 'Event Name',
+    role: 'Person Type',
     templateId: 'Template ID'
   },
   NAME_PLACEHOLDER: '{{NAME}}',
@@ -28,7 +31,7 @@ const PERFORMANCE_CONFIG = {
   DATA_CACHE_TTL_SECONDS: 300,
   ENABLE_TEMPLATE_MAPPING_CACHE: true,
   TEMPLATE_MAPPING_CACHE_TTL_SECONDS: 600,
-  PREFER_CLIENT_PDF_GENERATION: true
+  PREFER_CLIENT_PDF_GENERATION: false
 };
 
 function doGet(e) {
@@ -82,7 +85,7 @@ function verifyAttendee_(email, eventName) {
   });
 
   if (!match) {
-    return { ok: true, allowed: false, message: 'Attendee not found for selected event.' };
+    return { ok: true, allowed: false, message: 'Record not found for selected event. (Attendee/Speaker/Team)' };
   }
 
   let certificateId = String(match.certificateId || '').trim();
@@ -96,6 +99,8 @@ function verifyAttendee_(email, eventName) {
     allowed: true,
     name: String(match.name || '').trim(),
     event: String(match.event || '').trim(),
+    role: String(match.role || '').trim(),
+    sourceSheet: String(match.sheetName || '').trim(),
     certificateId
   };
 }
@@ -112,13 +117,14 @@ function generateCertificatePdfBase64_(email, eventName) {
       allowed: true,
       name: verified.name,
       event: verified.event,
+      role: verified.role,
       certificateId: verified.certificateId,
       useClientFallback: true,
       message: 'Generated via fast mode for high-traffic stability.'
     };
   }
 
-  const templateId = getTemplateIdForEvent_(verified.event || eventName);
+  const templateId = getTemplateIdForRecord_(verified.event || eventName, verified.role);
 
   if (!templateId || String(templateId).startsWith('REPLACE_')) {
     return {
@@ -126,6 +132,7 @@ function generateCertificatePdfBase64_(email, eventName) {
       allowed: true,
       name: verified.name,
       event: verified.event,
+      role: verified.role,
       certificateId: verified.certificateId,
       useClientFallback: true,
       message: 'Server template not configured for this event.'
@@ -169,6 +176,7 @@ function generateCertificatePdfBase64_(email, eventName) {
       allowed: true,
       name: verified.name,
       event: verified.event,
+      role: verified.role,
       certificateId: verified.certificateId,
       fileName,
       pdfBase64
@@ -179,6 +187,7 @@ function generateCertificatePdfBase64_(email, eventName) {
       allowed: true,
       name: verified.name,
       event: verified.event,
+      role: verified.role,
       certificateId: verified.certificateId,
       useClientFallback: true,
       message: `Template generation failed: ${error.message}`
@@ -190,19 +199,34 @@ function generateCertificatePdfBase64_(email, eventName) {
   }
 }
 
-function getTemplateIdForEvent_(eventName) {
+function getTemplateIdForRecord_(eventName, roleName) {
   const normalizedEvent = normalizeEvent_(eventName);
+  const normalizedRole = normalizeRole_(roleName);
 
-  const fromSheet = readTemplateIdFromSheet_(normalizedEvent);
+  const fromSheet = readTemplateIdFromSheet_(normalizedEvent, normalizedRole);
   if (fromSheet) return fromSheet;
 
-  return TEMPLATE_CONFIG.TEMPLATE_IDS[normalizedEvent] || '';
+  const compositeKey = normalizedEvent && normalizedRole ? `${normalizedEvent}|${normalizedRole}` : '';
+  if (compositeKey && TEMPLATE_CONFIG.TEMPLATE_IDS[compositeKey]) {
+    return TEMPLATE_CONFIG.TEMPLATE_IDS[compositeKey];
+  }
+
+  if (normalizedEvent && TEMPLATE_CONFIG.TEMPLATE_IDS[normalizedEvent]) {
+    return TEMPLATE_CONFIG.TEMPLATE_IDS[normalizedEvent];
+  }
+
+  const roleKey = normalizedRole ? `role:${normalizedRole}` : '';
+  if (roleKey && TEMPLATE_CONFIG.TEMPLATE_IDS[roleKey]) {
+    return TEMPLATE_CONFIG.TEMPLATE_IDS[roleKey];
+  }
+
+  return '';
 }
 
-function readTemplateIdFromSheet_(normalizedEvent) {
+function readTemplateIdFromSheet_(normalizedEvent, normalizedRole) {
   if (PERFORMANCE_CONFIG.ENABLE_TEMPLATE_MAPPING_CACHE) {
     const cache = CacheService.getScriptCache();
-    const cacheKey = `template-map:${normalizedEvent}`;
+    const cacheKey = `template-map:${normalizedEvent}|${normalizedRole || ''}`;
     const cachedTemplateId = cache.get(cacheKey);
     if (cachedTemplateId) {
       return cachedTemplateId === '__EMPTY__' ? '' : cachedTemplateId;
@@ -221,13 +245,34 @@ function readTemplateIdFromSheet_(normalizedEvent) {
 
     const headers = values[0].map(h => String(h).trim().toLowerCase());
     const eventHeader = TEMPLATE_CONFIG.MAPPING_HEADERS.event.toLowerCase();
+    const roleHeader = String(TEMPLATE_CONFIG.MAPPING_HEADERS.role || '').toLowerCase();
     const templateHeader = TEMPLATE_CONFIG.MAPPING_HEADERS.templateId.toLowerCase();
 
     const eventIdx = headers.indexOf(eventHeader);
+    const roleIdx = roleHeader ? headers.indexOf(roleHeader) : -1;
     const templateIdx = headers.indexOf(templateHeader);
     if (eventIdx < 0 || templateIdx < 0) return '';
 
-    const row = values.slice(1).find(r => normalizeEvent_(r[eventIdx]) === normalizedEvent);
+    const rows = values.slice(1);
+
+    let row = rows.find(r => {
+      if (normalizeEvent_(r[eventIdx]) !== normalizedEvent) return false;
+      if (roleIdx < 0 || !normalizedRole) return false;
+      return normalizeRole_(r[roleIdx]) === normalizedRole;
+    });
+
+    if (!row) {
+      row = rows.find(r => normalizeEvent_(r[eventIdx]) === normalizedEvent);
+    }
+
+    if (!row && roleIdx >= 0 && normalizedRole) {
+      row = rows.find(r => {
+        const rowEvent = normalizeEvent_(r[eventIdx]);
+        const rowRole = normalizeRole_(r[roleIdx]);
+        return !rowEvent && rowRole === normalizedRole;
+      });
+    }
+
     if (!row) return '';
 
     templateId = String(row[templateIdx] || '').trim();
@@ -237,7 +282,7 @@ function readTemplateIdFromSheet_(normalizedEvent) {
 
   if (PERFORMANCE_CONFIG.ENABLE_TEMPLATE_MAPPING_CACHE) {
     const cache = CacheService.getScriptCache();
-    const cacheKey = `template-map:${normalizedEvent}`;
+    const cacheKey = `template-map:${normalizedEvent}|${normalizedRole || ''}`;
     cache.put(cacheKey, templateId || '__EMPTY__', PERFORMANCE_CONFIG.TEMPLATE_MAPPING_CACHE_TTL_SECONDS);
   }
 
@@ -245,37 +290,11 @@ function readTemplateIdFromSheet_(normalizedEvent) {
 }
 
 function readSheetRows_() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(VERIFY_CONFIG.SHEET_NAME);
-  if (!sheet) {
-    throw new Error('Sheet not found: ' + VERIFY_CONFIG.SHEET_NAME);
-  }
-
-  const data = sheet.getDataRange().getValues();
-  if (data.length < 2) {
-    return { rows: [], idx: { event: -1, name: -1, email: -1, certificateId: -1 } };
-  }
-
-  const headers = data[0].map(h => String(h).trim());
-
-  const idx = {
-    event: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event),
-    name: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.name),
-    email: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email),
-    certificateId: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId)
-  };
-
-  if (idx.event < 0 || idx.name < 0 || idx.email < 0) {
-    throw new Error('Required headers missing. Expected Event, Name, Email.');
-  }
-
-  return {
-    rows: data.slice(1),
-    idx
-  };
+  return { rows: readAllParticipantRows_() };
 }
 
 function getParticipants_() {
-  const cacheKey = 'participants:v1';
+  const cacheKey = 'participants:v2';
   if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
     const cached = CacheService.getScriptCache().get(cacheKey);
     if (cached) {
@@ -288,15 +307,7 @@ function getParticipants_() {
     }
   }
 
-  const { rows, idx } = readSheetRows_();
-  const participants = rows
-    .map(row => ({
-      event: String(row[idx.event] || '').trim(),
-      name: String(row[idx.name] || '').trim(),
-      email: String(row[idx.email] || '').trim().toLowerCase(),
-      certificateId: idx.certificateId >= 0 ? String(row[idx.certificateId] || '').trim() : ''
-    }))
-    .filter(p => p.event && p.email);
+  const participants = readAllParticipantRows_();
 
   if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
     try {
@@ -320,8 +331,127 @@ function findHeaderIndex_(headers, candidates) {
   return -1;
 }
 
+function getCandidateSheetNames_() {
+  const names = [];
+
+  if (Array.isArray(VERIFY_CONFIG.SHEET_NAMES)) {
+    VERIFY_CONFIG.SHEET_NAMES.forEach(name => {
+      const value = String(name || '').trim();
+      if (value) names.push(value);
+    });
+  }
+
+  const legacyName = String(VERIFY_CONFIG.SHEET_NAME || '').trim();
+  if (legacyName) names.push(legacyName);
+
+  return [...new Set(names)];
+}
+
+function isManagedCertificateSheet_(sheetName) {
+  const normalized = String(sheetName || '').trim().toLowerCase();
+  if (!normalized) return false;
+  const managed = getCandidateSheetNames_().map(name => String(name).toLowerCase());
+  return managed.indexOf(normalized) >= 0;
+}
+
+function getManagedSheets_() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const names = getCandidateSheetNames_();
+
+  return names
+    .map(name => spreadsheet.getSheetByName(name))
+    .filter(Boolean);
+}
+
+function readAllParticipantRows_() {
+  const sheets = getManagedSheets_();
+  if (!sheets.length) {
+    throw new Error('None of the configured sheets were found: ' + getCandidateSheetNames_().join(', '));
+  }
+
+  const rows = [];
+
+  sheets.forEach(sheet => {
+    const data = sheet.getDataRange().getValues();
+    if (!data || data.length < 2) return;
+
+    const headers = data[0].map(h => String(h).trim());
+    const idx = {
+      event: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event),
+      name: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.name),
+      email: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email),
+      role: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.role),
+      certificateId: findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId)
+    };
+
+    if (idx.event < 0 || idx.name < 0 || idx.email < 0) return;
+
+    for (let rowIndex = 1; rowIndex < data.length; rowIndex++) {
+      const row = data[rowIndex];
+      const event = String(row[idx.event] || '').trim();
+      const name = String(row[idx.name] || '').trim();
+      const email = String(row[idx.email] || '').trim().toLowerCase();
+
+      if (!event || !email) continue;
+
+      const rawRole = idx.role >= 0 ? String(row[idx.role] || '').trim() : '';
+      const fallbackRole = normalizeRoleFromSheetName_(sheet.getName());
+      const resolvedRole = canonicalizeRoleLabel_(rawRole || fallbackRole);
+
+      rows.push({
+        event,
+        name,
+        email,
+        role: resolvedRole,
+        certificateId: idx.certificateId >= 0 ? String(row[idx.certificateId] || '').trim() : '',
+        sheetName: sheet.getName(),
+        rowNumber: rowIndex + 1
+      });
+    }
+  });
+
+  return rows;
+}
+
+function normalizeRoleFromSheetName_(sheetName) {
+  const value = String(sheetName || '').trim().toLowerCase();
+  if (value === 'participants') return 'Attendee';
+  if (value === 'speakers') return 'Speaker';
+  if (value === 'team') return 'Team';
+  return '';
+}
+
+function canonicalizeRoleLabel_(roleName) {
+  const normalized = normalizeRole_(roleName);
+  if (!normalized) return '';
+
+  if (['speaker', 'speakers', 'mentor', 'panelist', 'keynote speaker'].indexOf(normalized) >= 0) {
+    return 'Speaker';
+  }
+
+  if (['attendee', 'attendees', 'participant', 'participants', 'student'].indexOf(normalized) >= 0) {
+    return 'Attendee';
+  }
+
+  if (
+    ['team', 'team member', 'organizer', 'organiser', 'core team', 'volunteer', 'staff'].indexOf(normalized) >= 0
+  ) {
+    return 'Team';
+  }
+
+  return String(roleName || '').trim();
+}
+
 function normalizeEvent_(eventName) {
   return String(eventName || '')
+    .toLowerCase()
+    .replace(/[“”"']/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeRole_(roleName) {
+  return String(roleName || '')
     .toLowerCase()
     .replace(/[“”"']/g, '')
     .replace(/\s+/g, ' ')
@@ -356,40 +486,44 @@ function saveCertificateIdIfMissing_(email, eventName, certificateId) {
   if (!email || !eventName || !certificateId) return;
 
   try {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(VERIFY_CONFIG.SHEET_NAME);
-    if (!sheet) return;
-
-    const data = sheet.getDataRange().getValues();
-    if (!data || data.length < 2) return;
-
-    const headers = data[0].map(h => String(h).trim());
-    const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
-    const emailIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email);
-    let certificateIdIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId);
-
-    if (eventIdx < 0 || emailIdx < 0) return;
-
-    if (certificateIdIdx < 0) {
-      certificateIdIdx = headers.length;
-      sheet.getRange(1, certificateIdIdx + 1).setValue(VERIFY_CONFIG.HEADERS.certificateId[0]);
-    }
+    const sheets = getManagedSheets_();
+    if (!sheets.length) return;
 
     const targetEmail = String(email || '').trim().toLowerCase();
     const targetEvent = String(eventName || '').trim().toLowerCase();
 
-    for (let rowIndex = 1; rowIndex < data.length; rowIndex++) {
-      const rowEvent = String(data[rowIndex][eventIdx] || '').trim().toLowerCase();
-      const rowEmail = String(data[rowIndex][emailIdx] || '').trim().toLowerCase();
+    for (let sheetIndex = 0; sheetIndex < sheets.length; sheetIndex++) {
+      const sheet = sheets[sheetIndex];
+      const data = sheet.getDataRange().getValues();
+      if (!data || data.length < 2) continue;
 
-      if (rowEvent === targetEvent && rowEmail === targetEmail) {
-        const existingCertificateId = String(data[rowIndex][certificateIdIdx] || '').trim();
-        if (!existingCertificateId) {
-          sheet.getRange(rowIndex + 1, certificateIdIdx + 1).setValue(certificateId);
-          if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
-            CacheService.getScriptCache().remove('participants:v1');
+      const headers = data[0].map(h => String(h).trim());
+      const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
+      const emailIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email);
+      let certificateIdIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId);
+
+      if (eventIdx < 0 || emailIdx < 0) continue;
+
+      if (certificateIdIdx < 0) {
+        certificateIdIdx = headers.length;
+        sheet.getRange(1, certificateIdIdx + 1).setValue(VERIFY_CONFIG.HEADERS.certificateId[0]);
+      }
+
+      for (let rowIndex = 1; rowIndex < data.length; rowIndex++) {
+        const rowEvent = String(data[rowIndex][eventIdx] || '').trim().toLowerCase();
+        const rowEmail = String(data[rowIndex][emailIdx] || '').trim().toLowerCase();
+
+        if (rowEvent === targetEvent && rowEmail === targetEmail) {
+          const existingCertificateId = String(data[rowIndex][certificateIdIdx] || '').trim();
+          if (!existingCertificateId) {
+            sheet.getRange(rowIndex + 1, certificateIdIdx + 1).setValue(certificateId);
+            if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
+              CacheService.getScriptCache().remove('participants:v1');
+              CacheService.getScriptCache().remove('participants:v2');
+            }
           }
+          return;
         }
-        return;
       }
     }
   } catch (_) {}
@@ -406,7 +540,7 @@ function upsertCertificateIdForEditedRow_(e) {
   if (!range) return;
 
   const sheet = range.getSheet();
-  if (!sheet || sheet.getName() !== VERIFY_CONFIG.SHEET_NAME) return;
+  if (!sheet || !isManagedCertificateSheet_(sheet.getName())) return;
 
   const startRow = range.getRow();
   const rowCount = range.getNumRows();
@@ -446,44 +580,48 @@ function upsertCertificateIdForEditedRow_(e) {
 
   if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
     CacheService.getScriptCache().remove('participants:v1');
+    CacheService.getScriptCache().remove('participants:v2');
   }
 }
 
 function backfillCertificateIds() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(VERIFY_CONFIG.SHEET_NAME);
-  if (!sheet) return;
+  const sheets = getManagedSheets_();
+  if (!sheets.length) return;
 
-  const data = sheet.getDataRange().getValues();
-  if (!data || data.length < 2) return;
+  sheets.forEach(sheet => {
+    const data = sheet.getDataRange().getValues();
+    if (!data || data.length < 2) return;
 
-  const headers = data[0].map(h => String(h).trim());
-  const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
-  const nameIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.name);
-  const emailIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email);
-  let certificateIdIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId);
+    const headers = data[0].map(h => String(h).trim());
+    const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
+    const nameIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.name);
+    const emailIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email);
+    let certificateIdIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId);
 
-  if (eventIdx < 0 || nameIdx < 0) return;
+    if (eventIdx < 0 || nameIdx < 0) return;
 
-  if (certificateIdIdx < 0) {
-    certificateIdIdx = headers.length;
-    sheet.getRange(1, certificateIdIdx + 1).setValue(VERIFY_CONFIG.HEADERS.certificateId[0]);
-  }
+    if (certificateIdIdx < 0) {
+      certificateIdIdx = headers.length;
+      sheet.getRange(1, certificateIdIdx + 1).setValue(VERIFY_CONFIG.HEADERS.certificateId[0]);
+    }
 
-  for (let rowIndex = 2; rowIndex <= data.length; rowIndex++) {
-    const row = data[rowIndex - 1];
-    const eventName = String(row[eventIdx] || '').trim();
-    const participantName = String(row[nameIdx] || '').trim();
-    const email = emailIdx >= 0 ? String(row[emailIdx] || '').trim().toLowerCase() : '';
-    const existingCertificateId = String(row[certificateIdIdx] || '').trim();
+    for (let rowIndex = 2; rowIndex <= data.length; rowIndex++) {
+      const row = data[rowIndex - 1];
+      const eventName = String(row[eventIdx] || '').trim();
+      const participantName = String(row[nameIdx] || '').trim();
+      const email = emailIdx >= 0 ? String(row[emailIdx] || '').trim().toLowerCase() : '';
+      const existingCertificateId = String(row[certificateIdIdx] || '').trim();
 
-    if (!eventName || !participantName || existingCertificateId) continue;
+      if (!eventName || !participantName || existingCertificateId) continue;
 
-    const certificateId = generateCertificateIdForRow_(eventName, participantName, email, rowIndex);
-    sheet.getRange(rowIndex, certificateIdIdx + 1).setValue(certificateId);
-  }
+      const certificateId = generateCertificateIdForRow_(eventName, participantName, email, rowIndex);
+      sheet.getRange(rowIndex, certificateIdIdx + 1).setValue(certificateId);
+    }
+  });
 
   if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
     CacheService.getScriptCache().remove('participants:v1');
+    CacheService.getScriptCache().remove('participants:v2');
   }
 }
 
@@ -511,17 +649,9 @@ function validateCertificateById_(certificateId) {
     return { ok: false, valid: false, message: 'Certificate ID is required.' };
   }
 
-  const { rows, idx } = readSheetRows_();
-  if (idx.certificateId < 0) {
-    return {
-      ok: true,
-      valid: false,
-      message: 'Certificate ID column not found in sheet.'
-    };
-  }
-
-  const match = rows.find(row => {
-    const rowCertificateId = normalizeCertificateId_(row[idx.certificateId]);
+  const participants = getParticipants_();
+  const match = participants.find(participant => {
+    const rowCertificateId = normalizeCertificateId_(participant.certificateId);
     return rowCertificateId && rowCertificateId === normalizedCertificateId;
   });
 
@@ -537,8 +667,10 @@ function validateCertificateById_(certificateId) {
     ok: true,
     valid: true,
     certificateId: normalizedCertificateId,
-    name: String(match[idx.name] || '').trim(),
-    event: String(match[idx.event] || '').trim(),
+    name: String(match.name || '').trim(),
+    event: String(match.event || '').trim(),
+    role: String(match.role || '').trim(),
+    sourceSheet: String(match.sheetName || '').trim(),
     verifiedAt: new Date().toISOString()
   };
 }
@@ -551,25 +683,7 @@ function normalizeCertificateId_(value) {
 }
 
 function formatEventDate_(eventName) {
-  const { rows, idx } = readSheetRows_();
-  const targetEvent = String(eventName || '').trim().toLowerCase();
-  const row = rows.find(r => String(r[idx.event] || '').trim().toLowerCase() === targetEvent);
-  if (!row) return '';
-
-  const headerRow = SpreadsheetApp.getActiveSpreadsheet()
-    .getSheetByName(VERIFY_CONFIG.SHEET_NAME)
-    .getDataRange()
-    .getValues()[0]
-    .map(h => String(h).trim().toLowerCase());
-  const eventDateIdx = headerRow.indexOf('event date');
-  if (eventDateIdx < 0) return '';
-
-  const rawDate = row[eventDateIdx];
-  if (!rawDate) return '';
-  if (Object.prototype.toString.call(rawDate) === '[object Date]' && !isNaN(rawDate.getTime())) {
-    return Utilities.formatDate(rawDate, Session.getScriptTimeZone(), 'dd MMMM yyyy');
-  }
-  return String(rawDate).trim();
+  return '';
 }
 
 function escapeForRegex_(text) {

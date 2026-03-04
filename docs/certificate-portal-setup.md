@@ -4,7 +4,7 @@ This sets up a public certificate page at `certificate.html` with this flow:
 
 1. User enters email
 2. User selects event
-3. Google Apps Script verifies attendance from Sheet
+3. Google Apps Script verifies record from Sheet (Attendee / Speaker / Team)
 4. Browser generates and downloads certificate PDF
 
 ## Files added
@@ -13,12 +13,24 @@ This sets up a public certificate page at `certificate.html` with this flow:
 - `tools/certificates/verify-attendee-api.gs`
 
 ## 1) Prepare Google Sheet
-Create a sheet named `Participants` with columns:
+Create these sheets (recommended):
+
+- `Participants`
+- `Speakers`
+- `Team`
+
+Each sheet should contain columns:
 
 | Event | Name | Email |
 | ----- | ---- | ----- |
 
+Optional columns:
+
+| Person Type | Certificate ID |
+| ----------- | -------------- |
+
 You can also use `Event Name` and `Email Address`; script supports both.
+For role/type, use any of: `Person Type`, `Role`, `Participant Type`, `Type`, `Category`.
 
 ## 2) Deploy verify API (Apps Script)
 1. Open your Google Sheet
@@ -46,8 +58,26 @@ Certificate page URL becomes:
 
 ## Notes
 - Verification is case-insensitive for email/event matching.
-- If attendee not found, download is blocked.
+- Script checks `Participants`, `Speakers`, and `Team` sheets (configurable in `VERIFY_CONFIG.SHEET_NAMES`).
+- If record is not found in any configured sheet, download is blocked.
+- Different certificate templates for `Attendee` / `Speaker` / `Team` are supported via role-aware mapping.
 - If you update Apps Script code later, redeploy new version.
+
+## Role-based templates (Attendee/Speaker/Team)
+In Apps Script `Template Mapping` sheet, keep columns like:
+
+| Event Name | Person Type | Template ID |
+| ---------- | ----------- | ----------- |
+
+Priority used by API:
+1. Exact match: `Event Name + Person Type`
+2. Event-only fallback: `Event Name`
+3. Role-only fallback: empty `Event Name` + `Person Type`
+
+Client-side templates in `js/certificate.js` also support keys:
+- `event-name`
+- `event-name|speaker` (event + role)
+- `role:team` (role fallback)
 
 ## High traffic mode (1000+ users)
 The latest `verify-attendee-api.gs` includes `PERFORMANCE_CONFIG`:
