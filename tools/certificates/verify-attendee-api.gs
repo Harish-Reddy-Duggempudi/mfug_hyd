@@ -62,11 +62,35 @@ function doGet(e) {
 }
 
 function getUniqueEvents_() {
-  const participants = getParticipants_();
-  const events = [...new Set(participants.map(p => String(p.event || '').trim()).filter(Boolean))]
+  const events = readAllEventNames_()
     .sort((a, b) => b.localeCompare(a));
 
   return { ok: true, events };
+}
+
+function readAllEventNames_() {
+  const sheets = getManagedSheets_();
+  if (!sheets.length) {
+    throw new Error('None of the configured sheets were found: ' + getCandidateSheetNames_().join(', '));
+  }
+
+  const events = [];
+
+  sheets.forEach(sheet => {
+    const data = sheet.getDataRange().getValues();
+    if (!data || data.length < 2) return;
+
+    const headers = data[0].map(h => String(h).trim());
+    const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
+    if (eventIdx < 0) return;
+
+    for (let rowIndex = 1; rowIndex < data.length; rowIndex++) {
+      const eventName = String(data[rowIndex][eventIdx] || '').trim();
+      if (eventName) events.push(eventName);
+    }
+  });
+
+  return [...new Set(events)];
 }
 
 function verifyAttendee_(email, eventName) {
