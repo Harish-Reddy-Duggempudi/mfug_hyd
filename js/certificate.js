@@ -14,6 +14,7 @@ const TEMPLATE_IMAGE_CACHE = new Map();
 const CERTIFICATE_API_TIMEOUT_MS = 15000;
 const CERTIFICATE_API_MAX_RETRIES = 2;
 const RETRIABLE_STATUS_CODES = new Set([429, 502, 503, 504]);
+let pendingPdfWindow = null;
 
 const CERTIFICATE_TEMPLATES = {
   "getting started with fabric data agents": {
@@ -322,6 +323,19 @@ function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+function isIOSDevice() {
+  const userAgent = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function preparePdfWindowForIOS() {
+  if (!isIOSDevice()) return;
+  if (pendingPdfWindow && !pendingPdfWindow.closed) return;
+
+  pendingPdfWindow = window.open("about:blank", "_blank");
+}
+
 function downloadPdfBlob(blob, fileName) {
   if (!blob) {
     throw new Error("Missing PDF blob");
@@ -335,9 +349,7 @@ function downloadPdfBlob(blob, fileName) {
   }
 
   const blobUrl = URL.createObjectURL(blob);
-  const userAgent = navigator.userAgent || "";
-  const isIOS = /iPad|iPhone|iPod/.test(userAgent)
-    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isIOS = isIOSDevice();
   const supportsDownloadAttribute = typeof HTMLAnchorElement !== "undefined"
     && "download" in HTMLAnchorElement.prototype;
 
@@ -352,9 +364,14 @@ function downloadPdfBlob(blob, fileName) {
     return;
   }
 
-  const opened = window.open(blobUrl, "_blank");
-  if (!opened) {
-    window.location.href = blobUrl;
+  if (pendingPdfWindow && !pendingPdfWindow.closed) {
+    pendingPdfWindow.location.href = blobUrl;
+    pendingPdfWindow = null;
+  } else {
+    const opened = window.open(blobUrl, "_blank");
+    if (!opened) {
+      window.location.href = blobUrl;
+    }
   }
   setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
 }
@@ -515,6 +532,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   try {
+    preparePdfWindowForIOS();
     submitBtn.disabled = true;
     setMessage("Generating your certificate...", "info");
 
@@ -535,7 +553,8 @@ form.addEventListener("submit", async (event) => {
         || `${sanitizeFileName(serverCertificate.name)}-${sanitizeFileName(serverCertificate.event || eventName)}-certificate.pdf`;
       downloadBase64Pdf(serverCertificate.pdfBase64, downloadedFileName);
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
-      setMessage(`Boom! ${serverCertificate.name}, your certificate landed at rocket speed 🚀😎${idText}`, "success");
+      const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
+      setMessage(`Boom! ${serverCertificate.name}, your certificate landed at rocket speed 🚀😎${idText}${iosHint}`, "success");
     } else {
       await generateCertificatePdf({
         name: serverCertificate.name,
@@ -545,7 +564,8 @@ form.addEventListener("submit", async (event) => {
 
       const extraMessage = serverCertificate?.message ? ` (${serverCertificate.message})` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
-      setMessage(`Yay ${serverCertificate.name}! Your certificate is ready 🎉${idText}${extraMessage}`, "success");
+      const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
+      setMessage(`Yay ${serverCertificate.name}! Your certificate is ready 🎉${idText}${extraMessage}${iosHint}`, "success");
     }
 
     if (typeof window.gtag === "function") {
@@ -562,6 +582,9 @@ form.addEventListener("submit", async (event) => {
       setMessage("Something went wrong while verifying. Please try again.", "error");
     }
   } finally {
+    if (pendingPdfWindow && pendingPdfWindow.closed) {
+      pendingPdfWindow = null;
+    }
     submitBtn.disabled = false;
   }
 });
