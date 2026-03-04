@@ -48,3 +48,21 @@ Certificate page URL becomes:
 - Verification is case-insensitive for email/event matching.
 - If attendee not found, download is blocked.
 - If you update Apps Script code later, redeploy new version.
+
+## High traffic mode (1000+ users)
+The latest `verify-attendee-api.gs` includes `PERFORMANCE_CONFIG`:
+
+- `PREFER_CLIENT_PDF_GENERATION: true` (recommended)  
+   Skips heavy server-side PDF export and returns verified attendee details quickly. Browser generates the PDF.
+- `ENABLE_DATA_CACHE: true` and `DATA_CACHE_TTL_SECONDS: 300`  
+   Reduces Google Sheet reads during spikes.
+- `ENABLE_TEMPLATE_MAPPING_CACHE: true`  
+   Reduces template mapping sheet lookups.
+
+After updating Apps Script code:
+
+1. `Deploy` → `Manage deployments`
+2. Edit existing web app deployment
+3. Select latest version and deploy
+
+Without redeploying, production URL will keep using old script code.
