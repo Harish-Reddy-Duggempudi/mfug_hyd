@@ -91,16 +91,18 @@ fetch('data/events.json')
             </div>
           </div>`;
       } else {
+        const instagramReelLink = e.instagramReel || e.reel || "";
         actions = `
           <div class="mt-2 flex gap-3 text-sm">
             <a href="${e.knowMore}" target="_blank" class="text-cyan-300">Know More</a>
-            ${e.photos ? `<a href="${e.photos}" target="_blank">Photos</a>` : ""}
-            ${e.recording ? `<a href="${e.recording}" target="_blank">Recording</a>` : ""}
+            ${e.photos ? `<a href="${e.photos}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-emerald-400/40 text-emerald-300 font-medium hover:bg-emerald-400 hover:text-black transition-all">Photos</a>` : ""}
+            ${e.recording ? `<a href="${e.recording}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-violet-400/40 text-violet-300 font-medium hover:bg-violet-400 hover:text-black transition-all">Recording</a>` : ""}
+            ${instagramReelLink ? `<a href="${instagramReelLink}" target="_blank" rel="noopener" class="px-3 py-1 rounded border border-pink-400/40 text-pink-300 font-medium hover:bg-pink-400 hover:text-black transition-all">Instagram Reel</a>` : ""}
           </div>`;
       }
 
       card.innerHTML = `
-        <img src="${e.image}" class="w-full h-44 object-cover rounded-md hover-zoom">
+        <img src="${e.image}" alt="${e.title}" loading="lazy" class="w-full h-44 object-cover rounded-md hover-zoom">
         <h4 class="mt-3 font-semibold text-white">${e.title}</h4>
         <p class="text-xs text-gray-400">${e.displayDate} • ${e.location}</p>
         ${actions}

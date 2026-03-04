@@ -221,7 +221,7 @@
         </div>
       </a>
 
-      <a href="/" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition">
+      <a href="/" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition">
         ← Back to Home
       </a>
     </div>
@@ -630,7 +630,7 @@
       <div class="bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-3xl p-8 md:p-12 text-center">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Ready to Join?</h2>
         <p class="text-gray-300 mb-8 max-w-2xl mx-auto">Start your journey with MFUGH today. Choose any platform above and become part of a thriving community of data & AI enthusiasts.</p>
-        <a href="/" class="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl transition transform hover:scale-105">
+        <a href="/" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }" class="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl transition transform hover:scale-105">
           ← Back to Home
         </a>
       </div>

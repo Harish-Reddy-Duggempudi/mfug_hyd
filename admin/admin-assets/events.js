@@ -48,6 +48,7 @@ const register = document.getElementById("register");
 const knowMore = document.getElementById("knowMore");
 const photos = document.getElementById("photos");
 const recording = document.getElementById("recording");
+const instagramReel = document.getElementById("instagramReel");
 
 let events = [];
 let editIndex = null;
@@ -230,6 +231,7 @@ function buildEvent(status){
     knowMore: knowMore.value || "",
     photos: photos.value || "",
     recording: recording.value || "",
+    instagramReel: instagramReel.value || "",
     year: start.getFullYear().toString(),
     image: imagePath.value || DEFAULT_IMAGE,
     status
@@ -368,6 +370,10 @@ function render(){
               <label class="text-xs text-gray-500">Recording</label>
               <input class="border p-2 rounded w-full text-xs" data-field="recording" value="${e.recording || ""}">
             </div>
+            <div>
+              <label class="text-xs text-gray-500">Instagram Reel</label>
+              <input class="border p-2 rounded w-full text-xs" data-field="instagramReel" value="${e.instagramReel || e.reel || ""}">
+            </div>
           </div>
         </div>
 
@@ -392,6 +398,7 @@ window.editEvent = i =>{
   knowMore.value = e.knowMore;
   photos.value = e.photos;
   recording.value = e.recording;
+  instagramReel.value = e.instagramReel || e.reel || "";
 
   imagePath.value = e.image;
   preview.src = "/"+e.image;
@@ -428,6 +435,7 @@ saveAllBtn.addEventListener("click", async () => {
     const knowMoreValue = row.querySelector("[data-field='knowMore']")?.value.trim() || "";
     const photosValue = row.querySelector("[data-field='photos']")?.value.trim() || "";
     const recordingValue = row.querySelector("[data-field='recording']")?.value.trim() || "";
+    const instagramReelValue = row.querySelector("[data-field='instagramReel']")?.value.trim() || "";
 
     const imageInput = row.querySelector("[data-field='image']");
     const fileInput = row.querySelector("[data-image-file]");
@@ -464,6 +472,7 @@ saveAllBtn.addEventListener("click", async () => {
       knowMore: knowMoreValue,
       photos: photosValue,
       recording: recordingValue,
+      instagramReel: instagramReelValue,
       year: yearValue,
       image: imagePathValue,
       status: statusValue

@@ -72,6 +72,7 @@
         "knowMore":  "https://www.commudle.com/communities/mfug-hyderabad/events/getting-started-with-fabric-data-agents",
         "photos":  "",
         "recording":  "",
+        "instagramReel":  "https://www.instagram.com/reel/DT7tdv3iVs-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         "status":  "published"
     },
     {
@@ -87,6 +88,7 @@
         "knowMore":  "https://www.commudle.com/communities/mfug-hyderabad/events/fabrix-on-tour-mrce",
         "photos":  "",
         "recording":  "",
+        "instagramReel":  "https://www.instagram.com/reel/DQy-hbliWJt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         "status":  "published"
     },
     {
@@ -102,6 +104,7 @@
         "photos":  "",
         "recording":  "",
         "register":  "",
+        "instagramReel":  "https://www.instagram.com/reel/DQRatjZiYq4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         "status":  "published"
     },
     {
@@ -115,7 +118,7 @@
         "type":  "Webinar",
         "knowMore":  "events/fabrixlive/event.html",
         "photos":  "",
-        "recording":  "",
+        "recording":  "https://youtu.be/3MUYrdqWTzc?si=MsD4BhJbW52ueYMN",
         "register":  "",
         "status":  "published"
     },
@@ -132,6 +135,7 @@
         "photos":  "",
         "recording":  "",
         "register":  "",
+        "instagramReel":  "https://www.instagram.com/reel/DN5LXJ-CY4Y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         "status":  "published"
     }
 ]

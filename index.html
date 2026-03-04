@@ -89,12 +89,22 @@
       -webkit-font-smoothing: antialiased;
     }
     html {
+      background: linear-gradient(180deg, #080a0f 0%, #0b1020 100%);
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
     html::-webkit-scrollbar {
       width: 0;
       height: 0;
+    }
+    html::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    html::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+    html::-webkit-scrollbar-corner {
+      background: transparent;
     }
     .glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); }
   
@@ -279,7 +289,7 @@
 <main>
     <!-- ========== HERO SECTION ========== -->
     <section id="home" class="relative min-h-screen md:min-h-[85vh] flex items-center" aria-label="hero">
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('images/gallery/1769683700433-IMG_2400-(1).jpg');"></div>
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('home page background image.jpg');"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/70"></div>
 
         <div class="relative z-10 max-w-6xl mx-auto px-4 text-center py-12 md:py-0">
@@ -603,6 +613,12 @@
           #teamModal .overflow-y-auto::-webkit-scrollbar {
             display: none;
           }
+          #teamModal .overflow-y-auto::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          #teamModal .overflow-y-auto::-webkit-scrollbar-thumb {
+            background: transparent;
+          }
           #teamModal .overflow-y-auto {
             scrollbar-width: none;
             -ms-overflow-style: none;
@@ -905,6 +921,18 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;  /* Chrome, Safari and Opera */
 }
+
+.scrollbar-hide::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar-corner {
+  background: transparent;
+}
 </style>
 
 <!-- ========== STUDENT NEXUS MODAL ========== -->
@@ -1158,7 +1186,7 @@
 
             <details class="bg-[var(--card-bg)] rounded-lg p-4 cursor-pointer">
                 <summary class="font-medium">Do you provide certificates?</summary>
-                <div class="mt-2 text-sm text-gray-300">Certificates may be provided for workshops or hackathons depending on the event.</div>
+              <div class="mt-2 text-sm text-gray-300">Yes, for eligible events. Use the Certificates portal to verify your email and download instantly.</div>
             </details>
         </div>
     </section>
@@ -1219,7 +1247,7 @@
 
           <a href="https://www.instagram.com/msftfabricughyd/"
              target="_blank" 
-             class="text-gray-400 social-link instagram text-gray-400 transition-colors">
+             class="social-link instagram text-gray-400 transition-colors">
             <i class="fab fa-instagram"></i>
           </a>
 
@@ -1455,6 +1483,7 @@ contactForm.addEventListener('submit', function(e){
         <nav class="flex items-center gap-4">
             <a href="#team" class="text-gray-400 hover:text-white">Team</a>
             <a href="#events" class="text-gray-400 hover:text-white">Events</a>
+          <a href="certificate.html" class="hidden md:inline-flex text-sm text-gray-400 hover:text-white">Certificates</a>
           <a href="#speakers" class="text-gray-400 hover:text-white">Speakers</a>
             <a href="#contact" class="text-gray-400 hover:text-white">Contact</a>
         </nav>
@@ -1671,10 +1700,14 @@ if(!isUpcoming){
           actionLinks.push(`<a href="${e.knowMore}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-cyan-400/40 text-cyan-300 font-medium hover:bg-cyan-400 hover:text-black transition-all">Know More</a>`);
         }
         if (e.photos) {
-          actionLinks.push(`<a href="${e.photos}" target="_blank" class="text-sm text-gray-300 hover:underline">Photos</a>`);
+          actionLinks.push(`<a href="${e.photos}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-emerald-400/40 text-emerald-300 font-medium hover:bg-emerald-400 hover:text-black transition-all">Photos</a>`);
         }
         if (e.recording) {
-          actionLinks.push(`<a href="${e.recording}" target="_blank" class="text-sm text-gray-300 hover:underline">Recording</a>`);
+          actionLinks.push(`<a href="${e.recording}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-violet-400/40 text-violet-300 font-medium hover:bg-violet-400 hover:text-black transition-all">Recording</a>`);
+        }
+        const instagramReelLink = e.instagramReel || e.reel || "";
+        if (instagramReelLink) {
+          actionLinks.push(`<a href="${instagramReelLink}" target="_blank" rel="noopener" class="text-sm px-3 py-1 rounded border border-pink-400/40 text-pink-300 font-medium hover:bg-pink-400 hover:text-black transition-all">Instagram Reel</a>`);
         }
 
         actions = actionLinks.length
@@ -1687,7 +1720,7 @@ if(!isUpcoming){
       }
 
 card.innerHTML = `
-  <img src="${e.image}" class="w-full h-44 object-cover rounded-md hover-zoom">
+  <img src="${e.image}" alt="${e.title}" loading="lazy" class="w-full h-44 object-cover rounded-md hover-zoom">
 
   <!-- EVENT TYPE BADGE -->
   <span class="inline-block mt-3 mb-1 px-2 py-0.5 text-[11px] rounded-full border ${typeClass}">

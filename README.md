@@ -68,6 +68,20 @@ Example using VS Code Live Server:
 ## Deployment
 Deploy to GitHub Pages (or any static hosting provider) with root as site source.
 
+## Certificate Automation (No Backend)
+For high-volume events, use Google Sheets + Apps Script to auto-generate and email participation certificates.
+
+- Setup guide: `docs/certificates-google-apps-script.md`
+- Script template: `tools/certificates/generate-certificates.gs`
+
+## Certificate Self-Service Portal
+Participants can verify attendance and download certificate from a public page.
+
+- Page: `certificate.html`
+- Frontend logic: `js/certificate.js`
+- Verify API script: `tools/certificates/verify-attendee-api.gs`
+- Setup guide: `docs/certificate-portal-setup.md`
+
 ## Notes
 - Keep `data/*.json` valid JSON at all times.
 - If admin updates fail, verify:

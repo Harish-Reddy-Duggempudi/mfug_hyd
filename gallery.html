@@ -114,7 +114,7 @@ html::-webkit-scrollbar{
       </div>
     </a>
 
-    <a href="index.html" class="text-cyan-300 text-sm hover:underline">
+    <a href="index.html#gallery" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }" class="text-cyan-300 text-sm hover:underline">
       ← Back to Home
     </a>
   </div>
