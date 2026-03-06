@@ -321,24 +321,32 @@
             </div>
 
             <div class="mt-8 flex items-center justify-center gap-2 text-gray-300 text-sm sm:text-base">
-                <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/"
-                    target="_blank" rel="noopener"
-                    class="flex items-center gap-1 social-link linkedin text-gray-300"
->
-                    <i class="fab fa-linkedin text-lg"></i> LinkedIn
-                </a>
-                <span class="text-white select-none">•</span>
-                <a href="https://www.instagram.com/msftfabricughyd/"
-                    target="_blank" rel="noopener"
-                    class="flex items-center gap-1 social-link instagram text-gray-300">
-                    <i class="fab fa-instagram text-lg"></i> Instagram
-                </a>
-                <span class="text-white select-none">•</span>
-                <a href="https://www.youtube.com/@msftfabricughyd"
-                    target="_blank" rel="noopener"
-                    class="flex items-center gap-1 social-link youtube text-gray-300">
-                    <i class="fab fa-youtube text-lg"></i> YouTube
-                </a>
+              <a href="https://www.linkedin.com/company/microsoft-fabric-user-group-hyderabad/"
+                target="_blank" rel="noopener"
+                class="flex items-center gap-1 social-link linkedin text-gray-300"
+      >
+                <i class="fab fa-linkedin text-lg"></i> LinkedIn
+              </a>
+              <span class="text-white select-none">•</span>
+              <a href="https://www.instagram.com/msftfabricughyd/"
+                target="_blank" rel="noopener"
+                class="flex items-center gap-1 social-link instagram text-gray-300">
+                <i class="fab fa-instagram text-lg"></i> Instagram
+              </a>
+              <span class="text-white select-none">•</span>
+              <a href="https://www.youtube.com/@msftfabricughyd"
+                target="_blank" rel="noopener"
+                class="flex items-center gap-1 social-link youtube text-gray-300">
+                <i class="fab fa-youtube text-lg"></i> YouTube
+              </a>
+            </div>
+            <!-- Next Event in Hero Section (after social accounts) -->
+            <div id="hero-next-event" class="mt-4 mb-2 flex flex-col items-center justify-center">
+              <div class="relative max-w-[280px] w-full text-center rounded-md shadow-sm p-0 bg-white/30 border border-cyan-200" style="min-height:22px;">
+                <div class="text-[10px] text-cyan-400 mb-1">Our Next Event Starts In</div>
+                <div class="text-sm font-bold text-cyan-400 font-mono mb-1" id="hero-next-event-countdown"></div>
+                <div class="text-[11px] font-semibold text-white mt-1" id="hero-next-event-title">Loading next event...</div>
+              </div>
             </div>
         </div>
     </section>
@@ -403,9 +411,9 @@
 
 
 
+<!-- Next Event section removed as per user request -->
 <!-- ========== STATS SECTION ========== -->
 <section id="stats" class="max-w-6xl mx-auto px-4 py-12">
-
   <div class="text-center mb-6">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
       Our Community in Numbers
@@ -1381,6 +1389,30 @@ contactForm.addEventListener('submit', function(e){
     formFeedback.className = "text-sm text-red-400 mt-2";
   });
 });
+
+// Dynamically inject structured data for all events
+fetch('data/events.json')
+  .then(res => res.json())
+  .then(events => {
+    const eventData = events.map(e => ({
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      'name': e.title,
+      'startDate': e.date,
+      'endDate': e.endDate || e.date,
+      'location': {
+        '@type': 'Place',
+        'name': e.location || 'Hyderabad'
+      },
+      'image': 'https://www.mfughyd.in/' + (e.image || ''),
+      'eventStatus': 'EventScheduled',
+      'url': e.knowMore || 'https://www.mfughyd.in/'
+    }));
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(eventData);
+    document.head.appendChild(script);
+  });
 </script>
 
 </section>
@@ -1411,7 +1443,7 @@ contactForm.addEventListener('submit', function(e){
             Stay updated with the latest news, events, and announcements from MFUGH.
         </p>
 
-        <form action="https://formspree.io/f/xblkpbql" method="POST" id="newsletter-form" class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+        <form id="newsletter-form" class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
             <input
                 type="email"
                 name="email"
@@ -1434,39 +1466,67 @@ contactForm.addEventListener('submit', function(e){
     </section>
 
     <script>
+      const NEWSLETTER_API_URL = 'https://script.google.com/macros/s/AKfycbwJZ4hNj06p02ykAxHyVs93fjqpO78XcXou99Xiz2CRMqcPwTTW6bbzutoLExS3dmT6/exec';
         const newsletterForm = document.getElementById('newsletter-form');
         const newsletterFeedback = document.getElementById('newsletter-feedback');
 
-        newsletterForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const formData = new FormData(newsletterForm);
-            newsletterFeedback.classList.add('hidden');
-            newsletterFeedback.classList.remove('text-green-400', 'text-red-400');
+      newsletterForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const emailInput = newsletterForm.querySelector('input[name="email"]');
+        const email = String(emailInput?.value || '').trim().toLowerCase();
 
-            fetch(newsletterForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' },
+        // Show loading message immediately
+            newsletterFeedback.textContent = 'We are adding your details into our data...';
+        newsletterFeedback.classList.remove('text-green-400', 'text-red-400');
+        newsletterFeedback.classList.add('text-gray-300');
+        newsletterFeedback.classList.remove('hidden');
+
+        if (!email) {
+          newsletterFeedback.textContent = 'Please enter your email address.';
+          newsletterFeedback.classList.add('text-red-400');
+          newsletterFeedback.classList.remove('text-gray-300');
+          return;
+        }
+
+        if (!NEWSLETTER_API_URL) {
+          newsletterFeedback.textContent = 'Newsletter API is not configured.';
+          newsletterFeedback.classList.add('text-red-400');
+          newsletterFeedback.classList.remove('text-gray-300');
+          return;
+        }
+
+        try {
+          const response = await fetch(`${NEWSLETTER_API_URL}?action=newsletter`, {
+            method: 'POST',
+            body: new URLSearchParams({
+              email,
+              source: 'website-home'
             })
-            .then(response => {
-                if (response.ok) {
-                    newsletterForm.reset();
-                    newsletterFeedback.textContent = 'Thank you for subscribing!';
-                    newsletterFeedback.classList.add('text-green-400');
-                    newsletterFeedback.classList.remove('hidden');
-                    setTimeout(() => newsletterFeedback.classList.add('hidden'), 5000); // hide after 5s
-                } else {
-                    newsletterFeedback.textContent = 'Oops! Something went wrong. Please try again.';
-                    newsletterFeedback.classList.add('text-red-400');
-                    newsletterFeedback.classList.remove('hidden');
-                }
-            })
-            .catch(() => {
-                newsletterFeedback.textContent = 'Oops! A network error occurred. Please try again.';
-                newsletterFeedback.classList.add('text-red-400');
-                newsletterFeedback.classList.remove('hidden');
-            });
-        });
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result?.ok) {
+            newsletterForm.reset();
+            newsletterFeedback.textContent = result.message || 'Thank you for subscribing!';
+            newsletterFeedback.classList.add('text-green-400');
+            newsletterFeedback.classList.remove('text-gray-300');
+            newsletterFeedback.classList.remove('hidden');
+            setTimeout(() => newsletterFeedback.classList.add('hidden'), 5000);
+            return;
+          }
+
+          newsletterFeedback.textContent = result?.message || 'Unable to subscribe right now. Please try again.';
+          newsletterFeedback.classList.add('text-red-400');
+          newsletterFeedback.classList.remove('text-gray-300');
+          newsletterFeedback.classList.remove('hidden');
+        } catch {
+          newsletterFeedback.textContent = 'Oops! A network error occurred. Please try again.';
+          newsletterFeedback.classList.add('text-red-400');
+          newsletterFeedback.classList.remove('text-gray-300');
+          newsletterFeedback.classList.remove('hidden');
+        }
+      });
     </script>
 </main>
 
@@ -3182,5 +3242,83 @@ document.querySelectorAll('a[href]').forEach((anchor) => {
 });
 </script>
 
+<script>
+// Next Event Countdown Section
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('data/events.json')
+    .then(res => res.json())
+    .then(events => {
+      const now = new Date();
+      // Find next upcoming event
+      const upcoming = events
+        .filter(e => new Date(e.date) > now)
+        .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+      const titleEl = document.getElementById('next-event-title');
+      const dateEl = document.getElementById('next-event-date');
+      const timerEl = document.getElementById('next-event-countdown');
+      if (!titleEl || !dateEl || !timerEl) return;
+      if (!upcoming) {
+        titleEl.textContent = 'No upcoming events';
+        dateEl.textContent = '';
+        timerEl.textContent = '';
+        return;
+      }
+      titleEl.textContent = upcoming.title;
+      dateEl.textContent = upcoming.displayDate;
+      function updateCountdown() {
+        const eventDate = new Date(upcoming.date);
+        const diff = eventDate - new Date();
+        if (diff <= 0) {
+          timerEl.textContent = 'Event Started!';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        timerEl.textContent = `${days} Days ${hours} Hours ${mins} Min ${secs} Sec`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+});
+</script>
+<script>
+// Next Event in Hero Section (only name and time)
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('data/events.json')
+    .then(res => res.json())
+    .then(events => {
+      const now = new Date();
+      const upcoming = events
+        .filter(e => new Date(e.date) > now)
+        .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+      const titleEl = document.getElementById('hero-next-event-title');
+      const timerEl = document.getElementById('hero-next-event-countdown');
+      if (!titleEl || !timerEl) return;
+      if (!upcoming) {
+        titleEl.textContent = 'No upcoming events';
+        timerEl.textContent = '';
+        return;
+      }
+      titleEl.textContent = upcoming.title;
+      function updateCountdown() {
+        const eventDate = new Date(upcoming.date);
+        const diff = eventDate - new Date();
+        if (diff <= 0) {
+          timerEl.textContent = 'Event Started!';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        timerEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+});
+</script>
 </body>
 </html>

@@ -35,20 +35,34 @@ const CERTIFICATE_TEMPLATES = {
 };
 
 function setMessage(text, type = "info") {
-  messageEl.textContent = text;
-  messageEl.className = "text-sm";
-  if (type === "error") messageEl.classList.add("text-red-400");
-  if (type === "success") messageEl.classList.add("text-green-400");
-  if (type === "info") messageEl.classList.add("text-gray-300");
+  const value = String(text || "").trim();
+  messageEl.textContent = value;
+
+  if (!value) {
+    messageEl.className = "hidden";
+    return;
+  }
+
+  messageEl.className = "text-sm min-h-[44px] rounded-xl border px-3 py-2 whitespace-pre-line";
+  if (type === "error") messageEl.classList.add("border-red-400/40", "bg-red-500/10", "text-red-200");
+  if (type === "success") messageEl.classList.add("border-green-400/40", "bg-green-500/10", "text-green-200");
+  if (type === "info") messageEl.classList.add("border-slate-600/50", "bg-slate-800/40", "text-gray-200");
 }
 
 function setVerifyMessage(text, type = "info") {
   if (!verifyMessageEl) return;
-  verifyMessageEl.textContent = text;
-  verifyMessageEl.className = "text-sm min-h-[20px]";
-  if (type === "error") verifyMessageEl.classList.add("text-red-400");
-  if (type === "success") verifyMessageEl.classList.add("text-green-400");
-  if (type === "info") verifyMessageEl.classList.add("text-gray-300");
+  const value = String(text || "").trim();
+  verifyMessageEl.textContent = value;
+
+  if (!value) {
+    verifyMessageEl.className = "hidden";
+    return;
+  }
+
+  verifyMessageEl.className = "text-sm min-h-[44px] rounded-xl border px-3 py-2 whitespace-pre-line";
+  if (type === "error") verifyMessageEl.classList.add("border-red-400/40", "bg-red-500/10", "text-red-200");
+  if (type === "success") verifyMessageEl.classList.add("border-green-400/40", "bg-green-500/10", "text-green-200");
+  if (type === "info") verifyMessageEl.classList.add("border-slate-600/50", "bg-slate-800/40", "text-gray-200");
 }
 
 function sanitizeFileName(value) {
@@ -287,7 +301,7 @@ async function generateCertificatePdf({ name, eventName, role, certificateId }) 
 
       const fileName = `${sanitizeFileName(name)}-${sanitizeFileName(eventName)}-certificate.pdf`;
       const pdfBlob = pdf.output("blob");
-      downloadPdfBlob(pdfBlob, fileName);
+      await downloadPdfBlob(pdfBlob, fileName);
       return;
     } catch {
       setMessage("Template not found for this event. Downloading with default certificate design.", "info");
@@ -338,7 +352,7 @@ async function generateCertificatePdf({ name, eventName, role, certificateId }) 
 
   const fileName = `${sanitizeFileName(name)}-${sanitizeFileName(eventName)}-certificate.pdf`;
   const pdfBlob = pdf.output("blob");
-  downloadPdfBlob(pdfBlob, fileName);
+  await downloadPdfBlob(pdfBlob, fileName);
 }
 
 async function verifyAttendee(email, eventName) {
@@ -364,7 +378,31 @@ function preparePdfWindowForIOS() {
   pendingPdfWindow = window.open("about:blank", "_blank");
 }
 
-function downloadPdfBlob(blob, fileName) {
+function openPdfDataUrl(blob, targetWindow = null) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:application/pdf")) {
+        reject(new Error("Unable to prepare PDF data URL"));
+        return;
+      }
+
+      if (targetWindow && !targetWindow.closed) {
+        targetWindow.location.href = dataUrl;
+      } else {
+        window.location.href = dataUrl;
+      }
+      resolve();
+    };
+
+    reader.onerror = () => reject(new Error("Unable to read PDF blob"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function downloadPdfBlob(blob, fileName) {
   if (!blob) {
     throw new Error("Missing PDF blob");
   }
@@ -392,15 +430,32 @@ function downloadPdfBlob(blob, fileName) {
     return;
   }
 
-  if (pendingPdfWindow && !pendingPdfWindow.closed) {
-    pendingPdfWindow.location.href = blobUrl;
-    pendingPdfWindow = null;
-  } else {
-    const opened = window.open(blobUrl, "_blank");
-    if (!opened) {
-      window.location.href = blobUrl;
+  try {
+    if (isIOS) {
+      const activeWindow = pendingPdfWindow && !pendingPdfWindow.closed ? pendingPdfWindow : null;
+      await openPdfDataUrl(blob, activeWindow);
+      pendingPdfWindow = null;
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
+      return;
     }
+
+    if (pendingPdfWindow && !pendingPdfWindow.closed) {
+      pendingPdfWindow.location.href = blobUrl;
+      pendingPdfWindow = null;
+    } else {
+      const opened = window.open(blobUrl, "_blank");
+      if (!opened) {
+        window.location.href = blobUrl;
+      }
+    }
+  } catch {
+    if (pendingPdfWindow && !pendingPdfWindow.closed) {
+      pendingPdfWindow.location.href = "about:blank";
+      pendingPdfWindow = null;
+    }
+    window.location.href = blobUrl;
   }
+
   setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
 }
 
@@ -461,7 +516,7 @@ async function validateCertificateById(certificateId) {
   return fetchJsonWithTimeoutAndRetry(`${CERTIFICATE_API_URL}?${params.toString()}`);
 }
 
-function downloadBase64Pdf(pdfBase64, fileName) {
+async function downloadBase64Pdf(pdfBase64, fileName) {
   const bytes = atob(pdfBase64);
   const array = new Uint8Array(bytes.length);
 
@@ -470,7 +525,7 @@ function downloadBase64Pdf(pdfBase64, fileName) {
   }
 
   const blob = new Blob([array], { type: "application/pdf" });
-  downloadPdfBlob(blob, fileName);
+  await downloadPdfBlob(blob, fileName);
 }
 
 async function copyHashtags() {
@@ -580,7 +635,7 @@ form.addEventListener("submit", async (event) => {
     if (serverCertificate?.pdfBase64) {
       const downloadedFileName = serverCertificate.fileName
         || `${sanitizeFileName(serverCertificate.name)}-${sanitizeFileName(serverCertificate.event || eventName)}-certificate.pdf`;
-      downloadBase64Pdf(serverCertificate.pdfBase64, downloadedFileName);
+      await downloadBase64Pdf(serverCertificate.pdfBase64, downloadedFileName);
       const roleText = serverCertificate?.role ? ` | Role: ${serverCertificate.role}` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
       const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";

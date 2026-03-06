@@ -13,6 +13,10 @@
   <title>MFUGH Certificate Download</title>
   <meta name="description" content="Verify attendance and download your MFUGH participation certificate." />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -68,6 +72,7 @@
 <body class="min-h-screen text-gray-200">
 
   <main class="max-w-2xl mx-auto px-4 py-12 md:py-16">
+    
     <a href="index.html" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }" class="inline-flex items-center gap-2 text-cyan-300 hover:underline text-sm">← Back to Home</a>
 
     <section class="cert-card mt-5 rounded-3xl p-6 md:p-9">
@@ -138,7 +143,7 @@
           Verify & Download
         </button>
 
-        <p id="cert-message" class="text-sm min-h-[20px]"></p>
+        <p id="cert-message" class="hidden"></p>
         <p class="text-xs text-gray-400">Need help? Contact us at <a href="mailto:MFUG.HYD@msftcommunity.com" class="text-cyan-300 hover:underline">MFUG.HYD@msftcommunity.com</a></p>
       </form>
 
@@ -166,7 +171,7 @@
             Verify Certificate
           </button>
 
-          <p id="cert-verify-message" class="text-sm min-h-[20px]"></p>
+          <p id="cert-verify-message" class="hidden"></p>
         </form>
       </div>
     </section>

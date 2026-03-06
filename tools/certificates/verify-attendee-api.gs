@@ -34,6 +34,18 @@ const PERFORMANCE_CONFIG = {
   PREFER_CLIENT_PDF_GENERATION: false
 };
 
+const NEWSLETTER_CONFIG = {
+  SHEET_NAME: 'Newsletter',
+  HEADERS: {
+    email: 'Email',
+    source: 'Source',
+    subscribedAt: 'Subscribed At',
+    updatedAt: 'Updated At',
+    status: 'Status'
+  },
+  ACTIVE_STATUS: 'active'
+};
+
 function doGet(e) {
   const action = (e?.parameter?.action || '').toLowerCase();
 
@@ -59,6 +71,101 @@ function doGet(e) {
   }
 
   return jsonResponse_({ ok: true, message: 'Certificate API is running' });
+}
+
+function doPost(e) {
+  const action = String(e?.parameter?.action || '').toLowerCase();
+
+  if (action === 'newsletter') {
+    const email = String(e?.parameter?.email || '').trim();
+    const source = String(e?.parameter?.source || 'website').trim();
+    return jsonResponse_(saveNewsletterSubscription_(email, source));
+  }
+
+  return jsonResponse_({ ok: false, message: 'Unsupported POST action.' });
+}
+
+function saveNewsletterSubscription_(email, source) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const sourceValue = String(source || 'website').trim() || 'website';
+
+  if (!normalizedEmail) {
+    return { ok: false, message: 'Email is required.' };
+  }
+
+  if (!isValidEmail_(normalizedEmail)) {
+    return { ok: false, message: 'Please enter a valid email address.' };
+  }
+
+  try {
+    const sheet = getOrCreateNewsletterSheet_();
+    const lastRow = sheet.getLastRow();
+    const now = new Date();
+
+    if (lastRow >= 2) {
+      const values = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+
+      for (let index = 0; index < values.length; index++) {
+        const existingEmail = String(values[index][0] || '').trim().toLowerCase();
+        if (existingEmail === normalizedEmail) {
+          const rowNumber = index + 2;
+          sheet.getRange(rowNumber, 2).setValue(sourceValue);
+          sheet.getRange(rowNumber, 4).setValue(now);
+          sheet.getRange(rowNumber, 5).setValue(NEWSLETTER_CONFIG.ACTIVE_STATUS);
+
+          return {
+            ok: true,
+            added: false,
+            message: 'You are already subscribed.'
+          };
+        }
+      }
+    }
+
+    sheet.appendRow([
+      normalizedEmail,
+      sourceValue,
+      now,
+      now,
+      NEWSLETTER_CONFIG.ACTIVE_STATUS
+    ]);
+
+    return {
+      ok: true,
+      added: true,
+      message: 'Thank you for subscribing!'
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      message: `Unable to save subscription: ${error.message}`
+    };
+  }
+}
+
+function getOrCreateNewsletterSheet_() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = spreadsheet.getSheetByName(NEWSLETTER_CONFIG.SHEET_NAME);
+
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(NEWSLETTER_CONFIG.SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      NEWSLETTER_CONFIG.HEADERS.email,
+      NEWSLETTER_CONFIG.HEADERS.source,
+      NEWSLETTER_CONFIG.HEADERS.subscribedAt,
+      NEWSLETTER_CONFIG.HEADERS.updatedAt,
+      NEWSLETTER_CONFIG.HEADERS.status
+    ]);
+  }
+
+  return sheet;
+}
+
+function isValidEmail_(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
 }
 
 function getUniqueEvents_() {
