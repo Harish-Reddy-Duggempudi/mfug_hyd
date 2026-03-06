@@ -416,9 +416,10 @@ async function downloadPdfBlob(blob, fileName) {
 
   const blobUrl = URL.createObjectURL(blob);
   const isIOS = isIOSDevice();
-  const supportsDownloadAttribute = typeof HTMLAnchorElement !== "undefined"
-    && "download" in HTMLAnchorElement.prototype;
+  const supportsDownloadAttribute = typeof HTMLAnchorElement !== "undefined" && "download" in HTMLAnchorElement.prototype;
+  const isAndroid = /Android/i.test(navigator.userAgent);
 
+  // Use anchor download for Android, Windows, desktop, and all except iOS
   if (supportsDownloadAttribute && !isIOS) {
     const link = document.createElement("a");
     link.href = blobUrl;
@@ -430,15 +431,19 @@ async function downloadPdfBlob(blob, fileName) {
     return;
   }
 
+  // On iOS: open new page/tab to view and save certificate after download
   try {
     if (isIOS) {
-      const activeWindow = pendingPdfWindow && !pendingPdfWindow.closed ? pendingPdfWindow : null;
-      await openPdfDataUrl(blob, activeWindow);
-      pendingPdfWindow = null;
+      // Open the PDF in a new tab for viewing/saving
+      const pdfWindow = window.open(blobUrl, "_blank");
+      if (!pdfWindow) {
+        window.location.href = blobUrl;
+      }
       setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
       return;
     }
 
+    // Fallback for other devices
     if (pendingPdfWindow && !pendingPdfWindow.closed) {
       pendingPdfWindow.location.href = blobUrl;
       pendingPdfWindow = null;
@@ -449,8 +454,7 @@ async function downloadPdfBlob(blob, fileName) {
       }
     }
   } catch {
-    if (pendingPdfWindow && !pendingPdfWindow.closed) {
-      pendingPdfWindow.location.href = "about:blank";
+    if (pendingPdfWindow && pendingPdfWindow.closed) {
       pendingPdfWindow = null;
     }
     window.location.href = blobUrl;
