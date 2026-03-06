@@ -687,6 +687,7 @@ function upsertCertificateIdForEditedRow_(e) {
   const eventIdx = findHeaderIndex_(headerValues, VERIFY_CONFIG.HEADERS.event);
   const nameIdx = findHeaderIndex_(headerValues, VERIFY_CONFIG.HEADERS.name);
   const emailIdx = findHeaderIndex_(headerValues, VERIFY_CONFIG.HEADERS.email);
+  const roleIdx = findHeaderIndex_(headerValues, VERIFY_CONFIG.HEADERS.role);
   let certificateIdIdx = findHeaderIndex_(headerValues, VERIFY_CONFIG.HEADERS.certificateId);
 
   if (eventIdx < 0 || nameIdx < 0) return;
@@ -706,15 +707,14 @@ function upsertCertificateIdForEditedRow_(e) {
     const participantName = String(rowValues[nameIdx] || '').trim();
     const email = emailIdx >= 0 ? String(rowValues[emailIdx] || '').trim().toLowerCase() : '';
     const existingCertificateId = String(rowValues[certificateIdIdx] || '').trim();
-
-    if (!eventName || !participantName || existingCertificateId) continue;
-
-    const certificateId = generateCertificateIdForRow_(eventName, participantName, email, rowIndex);
+    const role = roleIdx >= 0 ? String(rowValues[roleIdx] || '').trim() : '';
+    if (!eventName || !participantName || !email || !role || existingCertificateId) continue;
+    const certificateId = generateCertificateIdForRow_(eventName, participantName, email, role);
     sheet.getRange(rowIndex, certificateIdIdx + 1).setValue(certificateId);
   }
 
   if (PERFORMANCE_CONFIG.ENABLE_DATA_CACHE) {
-    CacheService.getScriptCache().remove('participants:v1');
+   
     CacheService.getScriptCache().remove('participants:v2');
   }
 }
@@ -731,6 +731,7 @@ function backfillCertificateIds() {
     const eventIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.event);
     const nameIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.name);
     const emailIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.email);
+    const roleIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.role);
     let certificateIdIdx = findHeaderIndex_(headers, VERIFY_CONFIG.HEADERS.certificateId);
 
     if (eventIdx < 0 || nameIdx < 0) return;
@@ -746,10 +747,9 @@ function backfillCertificateIds() {
       const participantName = String(row[nameIdx] || '').trim();
       const email = emailIdx >= 0 ? String(row[emailIdx] || '').trim().toLowerCase() : '';
       const existingCertificateId = String(row[certificateIdIdx] || '').trim();
-
-      if (!eventName || !participantName || existingCertificateId) continue;
-
-      const certificateId = generateCertificateIdForRow_(eventName, participantName, email, rowIndex);
+      const role = roleIdx >= 0 ? String(row[roleIdx] || '').trim() : '';
+      if (!eventName || !participantName || !email || !role || existingCertificateId) continue;
+      const certificateId = generateCertificateIdForRow_(eventName, participantName, email, role);
       sheet.getRange(rowIndex, certificateIdIdx + 1).setValue(certificateId);
     }
   });
@@ -760,11 +760,12 @@ function backfillCertificateIds() {
   }
 }
 
-function generateCertificateIdForRow_(eventName, participantName, email, rowIndex) {
+function generateCertificateIdForRow_(eventName, participantName, email, role) {
   const normalizedEvent = normalizeEvent_(eventName);
   const normalizedName = String(participantName || '').trim().toLowerCase();
   const normalizedEmail = String(email || '').trim().toLowerCase();
-  const source = `${normalizedEvent}|${normalizedName}|${normalizedEmail}|${rowIndex}`;
+  const normalizedRole = String(role || '').trim().toLowerCase();
+  const source = `${normalizedEvent}|${normalizedName}|${normalizedEmail}|${normalizedRole}`;
   const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, source);
   const shortHash = digest
     .slice(0, 6)
