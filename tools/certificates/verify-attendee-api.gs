@@ -285,6 +285,8 @@ function generateCertificatePdfBase64_(email, eventName) {
         presentation.replaceAllText(TEMPLATE_CONFIG.EVENT_PLACEHOLDER, verified.event || 'MFUGH Event');
         presentation.replaceAllText(TEMPLATE_CONFIG.DATE_PLACEHOLDER, formatEventDate_(verified.event));
       }
+        // Add Certificate ID replacement
+        presentation.replaceAllText('{{CERTIFICATE_ID}}', verified.certificateId);
       presentation.saveAndClose();
     } else if (mimeType === MimeType.GOOGLE_DOCS) {
       const doc = DocumentApp.openById(copyFile.getId());
@@ -294,6 +296,8 @@ function generateCertificatePdfBase64_(email, eventName) {
         body.replaceText(escapeForRegex_(TEMPLATE_CONFIG.EVENT_PLACEHOLDER), verified.event || 'MFUGH Event');
         body.replaceText(escapeForRegex_(TEMPLATE_CONFIG.DATE_PLACEHOLDER), formatEventDate_(verified.event));
       }
+        // Add Certificate ID replacement
+        body.replaceText(escapeForRegex_('{{CERTIFICATE_ID}}'), verified.certificateId);
       doc.saveAndClose();
     } else {
       throw new Error('Template must be Google Slides or Google Docs');
