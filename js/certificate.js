@@ -408,16 +408,9 @@ async function downloadPdfBlob(blob, fileName) {
   }
 
   const safeFileName = fileName || "certificate.pdf";
-
-  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === "function") {
-    window.navigator.msSaveOrOpenBlob(blob, safeFileName);
-    return;
-  }
-
   const blobUrl = URL.createObjectURL(blob);
   const isIOS = isIOSDevice();
   const supportsDownloadAttribute = typeof HTMLAnchorElement !== "undefined" && "download" in HTMLAnchorElement.prototype;
-  const isAndroid = /Android/i.test(navigator.userAgent);
 
   // Use anchor download for Android, Windows, desktop, and all except iOS
   if (supportsDownloadAttribute && !isIOS) {
@@ -431,19 +424,16 @@ async function downloadPdfBlob(blob, fileName) {
     return;
   }
 
-  // On iOS: open new page/tab to view and save certificate after download
-  try {
-    if (isIOS) {
-      // Open the PDF in a new tab for viewing/saving
-      const pdfWindow = window.open(blobUrl, "_blank");
-      if (!pdfWindow) {
-        window.location.href = blobUrl;
-      }
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
-      return;
-    }
+  // On iOS: defer button creation until after success message
+  if (isIOS) {
+    // Store blobUrl and fileName for later button creation
+    window._iosCertificateBlobUrl = blobUrl;
+    window._iosCertificateFileName = safeFileName;
+    return;
+  }
 
-    // Fallback for other devices
+  // Fallback for other devices
+  try {
     if (pendingPdfWindow && !pendingPdfWindow.closed) {
       pendingPdfWindow.location.href = blobUrl;
       pendingPdfWindow = null;
@@ -636,14 +626,64 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
+    let isIOS = isIOSDevice();
+    let iosBtnCreated = false;
     if (serverCertificate?.pdfBase64) {
       const downloadedFileName = serverCertificate.fileName
         || `${sanitizeFileName(serverCertificate.name)}-${sanitizeFileName(serverCertificate.event || eventName)}-certificate.pdf`;
       await downloadBase64Pdf(serverCertificate.pdfBase64, downloadedFileName);
       const roleText = serverCertificate?.role ? ` | Role: ${serverCertificate.role}` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
-      const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
+      const iosHint = isIOS ? " | iPhone: Share → Save to Files" : "";
       setMessage(`Boom! ${serverCertificate.name}, your certificate landed at rocket speed 🚀😎${roleText}${idText}${iosHint}`, "success");
+      // After message, show iOS button if needed
+      if (isIOS && window._iosCertificateBlobUrl) {
+        let iosBtn = document.getElementById("ios-view-certificate-btn");
+        if (iosBtn) iosBtn.remove();
+        iosBtn = document.createElement("button");
+        iosBtn.id = "ios-view-certificate-btn";
+        iosBtn.textContent = "View/Save Certificate ";
+        iosBtn.className = "ios-certificate-btn mt-3 px-4 py-2 rounded font-bold";
+        iosBtn.style.display = "block";
+        iosBtn.onclick = () => {
+          const pdfWindow = window.open(window._iosCertificateBlobUrl, "_blank");
+          if (!pdfWindow) {
+            window.location.href = window._iosCertificateBlobUrl;
+          }
+          setTimeout(() => URL.revokeObjectURL(window._iosCertificateBlobUrl), 120000);
+          iosBtn.disabled = true;
+          iosBtn.textContent = "Opened";
+        };
+        messageEl.parentNode.insertBefore(iosBtn, messageEl.nextSibling);
+        iosBtnCreated = true;
+      // Add custom CSS for iOS certificate button
+      const iosBtnStyle = document.createElement("style");
+      iosBtnStyle.textContent = `
+      .ios-certificate-btn {
+        background: linear-gradient(90deg, #007aff 0%, #34c759 100%);
+        color: #fff;
+        border: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+        transition: background 0.2s;
+        position: relative;
+      }
+      .ios-certificate-btn:after {
+        content: " ";
+        font-size: 1.2em;
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+      }
+      .ios-certificate-btn:active {
+        background: #0051a8;
+      }
+      `;
+      document.head.appendChild(iosBtnStyle);
+      }
     } else {
       await generateCertificatePdf({
         name: serverCertificate.name,
@@ -655,8 +695,29 @@ form.addEventListener("submit", async (event) => {
       const extraMessage = serverCertificate?.message ? ` (${serverCertificate.message})` : "";
       const roleText = serverCertificate?.role ? ` | Role: ${serverCertificate.role}` : "";
       const idText = serverCertificate?.certificateId ? ` | ID: ${serverCertificate.certificateId}` : "";
-      const iosHint = isIOSDevice() ? " | iPhone: Share → Save to Files" : "";
+      const iosHint = isIOS ? " | iPhone: Share → Save to Files" : "";
       setMessage(`Yay ${serverCertificate.name}! Your certificate is ready 🎉${roleText}${idText}${extraMessage}${iosHint}`, "success");
+      // After message, show iOS button if needed
+      if (isIOS && window._iosCertificateBlobUrl) {
+        let iosBtn = document.getElementById("ios-view-certificate-btn");
+        if (iosBtn) iosBtn.remove();
+        iosBtn = document.createElement("button");
+        iosBtn.id = "ios-view-certificate-btn";
+        iosBtn.textContent = "View/Save Certificate";
+        iosBtn.className = "mt-3 px-4 py-2 rounded bg-blue-600 text-white font-bold";
+        iosBtn.style.display = "block";
+        iosBtn.onclick = () => {
+          const pdfWindow = window.open(window._iosCertificateBlobUrl, "_blank");
+          if (!pdfWindow) {
+            window.location.href = window._iosCertificateBlobUrl;
+          }
+          setTimeout(() => URL.revokeObjectURL(window._iosCertificateBlobUrl), 120000);
+          iosBtn.disabled = true;
+          iosBtn.textContent = "Opened";
+        };
+        messageEl.parentNode.insertBefore(iosBtn, messageEl.nextSibling);
+        iosBtnCreated = true;
+      }
     }
 
     if (typeof window.gtag === "function") {
