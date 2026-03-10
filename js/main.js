@@ -1,3 +1,109 @@
+/**
+ * NEWSLETTER SUBSCRIPTION LOGIC
+ */
+const NEWSLETTER_API_URL = 'https://script.google.com/macros/s/AKfycbwJZ4hNj06p02ykAxHyVs93fjqpO78XcXou99Xiz2CRMqcPwTTW6bbzutoLExS3dmT6/exec';
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const emailInput = newsletterForm.querySelector('input[name="email"]');
+    const email = String(emailInput?.value || '').trim().toLowerCase();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Show loading message immediately
+    if (newsletterFeedback) {
+      newsletterFeedback.textContent = '⏳ Submitting your email...';
+      newsletterFeedback.classList.remove('text-green-400', 'text-red-400');
+      newsletterFeedback.classList.add('text-gray-300');
+      newsletterFeedback.classList.remove('hidden');
+    }
+
+    if (!email) {
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent = 'Please enter your email address.';
+        newsletterFeedback.classList.add('text-red-400');
+        newsletterFeedback.classList.remove('text-gray-300');
+      }
+      return;
+    }
+
+    // Improved email validation
+    if (!emailPattern.test(email)) {
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent = 'Enter a valid email.';
+        newsletterFeedback.classList.add('text-red-400');
+        newsletterFeedback.classList.remove('text-gray-300');
+      }
+      return;
+    }
+
+    if (!NEWSLETTER_API_URL) {
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent = 'Newsletter API is not configured.';
+        newsletterFeedback.classList.add('text-red-400');
+        newsletterFeedback.classList.remove('text-gray-300');
+      }
+      return;
+    }
+
+    try {
+      // Add fetch timeout
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(), 10000);
+
+      const response = await fetch(NEWSLETTER_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+          action: 'newsletter',
+          email,
+          source: 'website-home'
+        }),
+        signal: controller.signal
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        newsletterForm.reset();
+        if (newsletterFeedback) {
+          if (result?.message === 'You are already subscribed.' || result?.message === "👍 You're already part of the MFUGH newsletter!") {
+            newsletterFeedback.textContent = "👍 You're already part of the MFUGH newsletter!";
+            newsletterFeedback.classList.add('text-green-400');
+            newsletterFeedback.classList.remove('text-gray-300');
+            newsletterFeedback.classList.remove('hidden');
+            setTimeout(() => newsletterFeedback.classList.add('hidden'), 5000);
+          } else {
+            newsletterFeedback.textContent = "✅ Welcome to MFUGH community 🚀 Check your email for the welcome message!";
+            newsletterFeedback.classList.add('text-green-400');
+            newsletterFeedback.classList.remove('text-gray-300');
+            newsletterFeedback.classList.remove('hidden');
+            setTimeout(() => newsletterFeedback.classList.add('hidden'), 5000);
+          }
+        }
+        return;
+      }
+
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent = result?.message || 'Unable to subscribe right now. Please try again.';
+        newsletterFeedback.classList.add('text-red-400');
+        newsletterFeedback.classList.remove('text-gray-300');
+        newsletterFeedback.classList.remove('hidden');
+      }
+    } catch {
+      if (newsletterFeedback) {
+        newsletterFeedback.textContent = 'Oops! A network error occurred. Please try again.';
+        newsletterFeedback.classList.add('text-red-400');
+        newsletterFeedback.classList.remove('text-gray-300');
+        newsletterFeedback.classList.remove('hidden');
+      }
+    }
+  });
+}
 /***********************
  HAMBURGER MENU
 ***********************/

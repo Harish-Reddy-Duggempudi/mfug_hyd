@@ -1451,7 +1451,8 @@ fetch('data/events.json')
     </section>
 
     <script>
-      const NEWSLETTER_API_URL = 'https://www.mfughyd.in/api/send-newsletter';
+      // Update to your Google Apps Script endpoint
+      const NEWSLETTER_API_URL = 'https://script.google.com/macros/s/AKfycbwJZ4hNj06p02ykAxHyVs93fjqpO78XcXou99Xiz2CRMqcPwTTW6bbzutoLExS3dmT6/exec';
         const newsletterForm = document.getElementById('newsletter-form');
         const newsletterFeedback = document.getElementById('newsletter-feedback');
 
@@ -1461,13 +1462,21 @@ fetch('data/events.json')
         const email = String(emailInput?.value || '').trim().toLowerCase();
 
         // Show loading message immediately
-            newsletterFeedback.textContent = 'We are adding your details into our data...';
+        newsletterFeedback.textContent = 'Submitting your email...';
         newsletterFeedback.classList.remove('text-green-400', 'text-red-400');
         newsletterFeedback.classList.add('text-gray-300');
         newsletterFeedback.classList.remove('hidden');
 
         if (!email) {
           newsletterFeedback.textContent = 'Please enter your email address.';
+          newsletterFeedback.classList.add('text-red-400');
+          newsletterFeedback.classList.remove('text-gray-300');
+          return;
+        }
+
+        // Simple email validation
+        if (!email.includes('@')) {
+          newsletterFeedback.textContent = 'Enter a valid email.';
           newsletterFeedback.classList.add('text-red-400');
           newsletterFeedback.classList.remove('text-gray-300');
           return;
@@ -1481,9 +1490,13 @@ fetch('data/events.json')
         }
 
         try {
-          const response = await fetch(`${NEWSLETTER_API_URL}?action=newsletter`, {
+          const response = await fetch(NEWSLETTER_API_URL, {
             method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: new URLSearchParams({
+              action: 'newsletter',
               email,
               source: 'website-home'
             })
@@ -1491,25 +1504,32 @@ fetch('data/events.json')
 
           const result = await response.json();
 
-          if (response.ok && result?.ok) {
-            newsletterForm.reset();
-            newsletterFeedback.textContent = result.message || 'Thank you for subscribing!';
-            newsletterFeedback.classList.add('text-green-400');
-            newsletterFeedback.classList.remove('text-gray-300');
-            newsletterFeedback.classList.remove('hidden');
-            setTimeout(() => newsletterFeedback.classList.add('hidden'), 5000);
-            return;
-          }
+            if (response.ok && result?.ok) {
+              newsletterForm.reset();
+              // Show friendly message for already subscribed
+              if (result.added === false) {
+                newsletterFeedback.textContent = "👍 You're already part of the MFUGH newsletter!";
+              } else {
+                newsletterFeedback.textContent = "✅ You're subscribed to MFUGH newsletter!";
+              }
+              newsletterFeedback.classList.add('text-green-400');
+              newsletterFeedback.classList.remove('text-gray-300');
+              newsletterFeedback.classList.remove('hidden');
+              setTimeout(() => newsletterFeedback.classList.add('hidden'), 20000);
+              return;
+            }
 
           newsletterFeedback.textContent = result?.message || 'Unable to subscribe right now. Please try again.';
           newsletterFeedback.classList.add('text-red-400');
           newsletterFeedback.classList.remove('text-gray-300');
           newsletterFeedback.classList.remove('hidden');
+          setTimeout(() => newsletterFeedback.classList.add('hidden'), 20000);
         } catch {
           newsletterFeedback.textContent = 'Oops! A network error occurred. Please try again.';
           newsletterFeedback.classList.add('text-red-400');
           newsletterFeedback.classList.remove('text-gray-300');
           newsletterFeedback.classList.remove('hidden');
+          setTimeout(() => newsletterFeedback.classList.add('hidden'), 20000);
         }
       });
     </script>

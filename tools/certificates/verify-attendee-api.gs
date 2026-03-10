@@ -1,3 +1,14 @@
+const NEWSLETTER_CONFIG = {
+  SHEET_NAME: 'Newsletter',
+  HEADERS: {
+    email: 'Email',
+    source: 'Source',
+    subscribedAt: 'Subscribed At',
+    updatedAt: 'Updated At',
+    status: 'Status'
+  },
+  ACTIVE_STATUS: 'active'
+};
 const VERIFY_CONFIG = {
   SHEET_NAME: 'Participants',
   SHEET_NAMES: ['Participants', 'Speakers', 'Team'],
@@ -21,9 +32,7 @@ const TEMPLATE_CONFIG = {
   NAME_PLACEHOLDER: '{{NAME}}',
   EVENT_PLACEHOLDER: '{{EVENT_NAME}}',
   DATE_PLACEHOLDER: '{{EVENT_DATE}}',
-  TEMPLATE_IDS: {
-    'getting started with fabric data agents': 'REPLACE_WITH_GOOGLE_SLIDES_OR_DOC_TEMPLATE_ID'
-  }
+  TEMPLATE_IDS: {}
 };
 
 const PERFORMANCE_CONFIG = {
@@ -34,17 +43,7 @@ const PERFORMANCE_CONFIG = {
   PREFER_CLIENT_PDF_GENERATION: false
 };
 
-const NEWSLETTER_CONFIG = {
-  SHEET_NAME: 'Newsletter',
-  HEADERS: {
-    email: 'Email',
-    source: 'Source',
-    subscribedAt: 'Subscribed At',
-    updatedAt: 'Updated At',
-    status: 'Status'
-  },
-  ACTIVE_STATUS: 'active'
-};
+// ...existing code...
 
 function doGet(e) {
   const action = (e?.parameter?.action || '').toLowerCase();
@@ -74,29 +73,14 @@ function doGet(e) {
 }
 
 function doPost(e) {
-  Logger.log('doPost called');
-  Logger.log('Parameters: %s', JSON.stringify(e?.parameter));
   const action = String(e?.parameter?.action || '').toLowerCase();
-  Logger.log('Action: %s', action);
 
   if (action === 'newsletter') {
     const email = String(e?.parameter?.email || '').trim();
     const source = String(e?.parameter?.source || 'website').trim();
-    Logger.log('Newsletter subscription: email=%s, source=%s', email, source);
     return jsonResponse_(saveNewsletterSubscription_(email, source));
   }
 
-  // New: Send newsletter to all subscribers
-  if (action === 'send_newsletter') {
-    const subject = String(e?.parameter?.subject || 'MFUGH Event Update').trim();
-    const message = String(e?.parameter?.message || 'A new event has been created! Check the website for details.').trim();
-    Logger.log('Send newsletter: subject=%s, message=%s', subject, message);
-    const result = sendNewsletterToAllSubscribers(subject, message);
-    Logger.log('Newsletter result: %s', result);
-    return jsonResponse_({ ok: true, result });
-  }
-
-  Logger.log('Unsupported POST action: %s', action);
   return jsonResponse_({ ok: false, message: 'Unsupported POST action.' });
 }
 
@@ -119,7 +103,6 @@ function saveNewsletterSubscription_(email, source) {
 
     if (lastRow >= 2) {
       const values = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-
       for (let index = 0; index < values.length; index++) {
         const existingEmail = String(values[index][0] || '').trim().toLowerCase();
         if (existingEmail === normalizedEmail) {
@@ -127,12 +110,11 @@ function saveNewsletterSubscription_(email, source) {
           sheet.getRange(rowNumber, 2).setValue(sourceValue);
           sheet.getRange(rowNumber, 4).setValue(now);
           sheet.getRange(rowNumber, 5).setValue(NEWSLETTER_CONFIG.ACTIVE_STATUS);
-
-          return {
-            ok: true,
-            added: false,
-            message: 'You are already subscribed.'
-          };
+            return {
+              ok: true,
+              added: false,
+              message: "👍 You're already part of the MFUGH newsletter!"
+            };
         }
       }
     }
@@ -178,6 +160,10 @@ function getOrCreateNewsletterSheet_() {
 
   return sheet;
 }
+
+// ...existing code...
+
+// ...existing code...
 
 function isValidEmail_(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
@@ -813,7 +799,6 @@ function validateCertificateById_(certificateId) {
       message: 'Certificate ID not found. Please check and try again.'
     };
   }
-
   return {
     ok: true,
     valid: true,
@@ -847,89 +832,6 @@ function jsonResponse_(payload) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Send a newsletter email to all active subscribers in the Newsletter sheet.
- * @param {string} subject - The subject of the email.
- * @param {string} message - The message body of the email.
- * @returns {string} - Result message.
- */
-function sendNewsletterToAllSubscribers(subject, message) {
-  const sheet = getOrCreateNewsletterSheet_();
-  const data = sheet.getDataRange().getValues();
-  const emailIdx = 0; // Email is the first column
-  const statusIdx = 4; // Status is the fifth column
-  let sentCount = 0;
-
-  // Try to parse message as JSON for event details, fallback to plain text
-  let event = null;
-  try {
-    event = JSON.parse(message);
-  } catch (e) {}
-
-  // Social media links (customize as needed)
-  const socials = [
-    { name: 'Instagram', url: 'https://instagram.com/mfugh', icon: 'https://cdn-icons-png.flaticon.com/512/2111/2111463.png' },
-    { name: 'Twitter', url: 'https://twitter.com/mfugh', icon: 'https://cdn-icons-png.flaticon.com/512/733/733579.png' },
-    { name: 'LinkedIn', url: 'https://linkedin.com/company/mfugh', icon: 'https://cdn-icons-png.flaticon.com/512/174/174857.png' }
-  ];
-
-  // Build HTML body
-  let htmlBody = '';
-  if (event && event.title) {
-    htmlBody = `
-      <div style="font-family:Arial,sans-serif;max-width:500px;margin:auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #eee;">
-        <img src="${event.image || 'https://mfugh.com/images/default-event.jpg'}" alt="Event Poster" style="width:100%;max-height:250px;object-fit:cover;">
-        <div style="padding:24px;">
-          <h2 style="margin:0 0 8px 0;color:#1a202c;">${event.title}</h2>
-          <p style="margin:0 0 8px 0;color:#444;font-size:15px;"><b>Date:</b> ${event.displayDate || event.date || ''}</p>
-          <p style="margin:0 0 8px 0;color:#444;font-size:15px;"><b>Location:</b> ${event.location || 'TBA'}</p>
-          <p style="margin:0 0 16px 0;color:#444;font-size:15px;"><b>Type:</b> ${event.type || ''}</p>
-          <div style="margin:16px 0;">
-            ${event.register ? `<a href="${event.register}" style="background:#10b981;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:8px;">Register Now</a>` : ''}
-            ${event.knowMore ? `<a href="${event.knowMore}" style="background:#2563eb;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold;">Know More</a>` : ''}
-          </div>
-          <hr style="margin:24px 0;">
-          <div style="text-align:center;">
-            <p style="margin:0 0 8px 0;color:#666;font-size:14px;">Follow us on social media:</p>
-            <div style="display:flex;justify-content:center;gap:16px;">
-              ${socials.map(s => `<a href="${s.url}" target="_blank" style="display:inline-block;"><img src="${s.icon}" alt="${s.name}" width="32" height="32" style="vertical-align:middle;"></a>`).join('')}
-            </div>
-          </div>
-          <p style="margin:24px 0 0 0;color:#888;font-size:13px;text-align:center;">Thank you for being a part of MFUGH!</p>
-        </div>
-      </div>
-    `;
-  } else {
-    // Fallback to plain text message in HTML
-    htmlBody = `<div style="font-family:Arial,sans-serif;max-width:500px;margin:auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #eee;padding:24px;">
-      <p style="font-size:16px;color:#222;">${message.replace(/\n/g, '<br>')}</p>
-      <hr style="margin:24px 0;">
-      <div style="text-align:center;">
-        <p style="margin:0 0 8px 0;color:#666;font-size:14px;">Follow us on social media:</p>
-        <div style="display:flex;justify-content:center;gap:16px;">
-          ${socials.map(s => `<a href="${s.url}" target="_blank" style="display:inline-block;"><img src="${s.icon}" alt="${s.name}" width="32" height="32" style="vertical-align:middle;"></a>`).join('')}
-        </div>
-      </div>
-      <p style="margin:24px 0 0 0;color:#888;font-size:13px;text-align:center;">Thank you for being a part of MFUGH!</p>
-    </div>`;
-  }
-
-  // Skip header row, only send to active subscribers
-  for (let i = 1; i < data.length; i++) {
-    const email = String(data[i][emailIdx] || '').trim();
-    const status = String(data[i][statusIdx] || '').trim().toLowerCase();
-    if (email && status === NEWSLETTER_CONFIG.ACTIVE_STATUS) {
-      MailApp.sendEmail({
-        to: email,
-        subject: subject,
-        htmlBody: htmlBody,
-        body: message // fallback plain text
-      });
-      sentCount++;
-    }
-  }
-  return `Newsletter sent to ${sentCount} active subscribers.`;
-}
 
 /**
  * Add a custom menu to the Google Sheets UI for sending newsletters.
@@ -937,23 +839,10 @@ function sendNewsletterToAllSubscribers(subject, message) {
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Newsletter Tools')
-    .addItem('Send Newsletter', 'showNewsletterPrompt')
     .addToUi();
+  // debugSheetHeaders_(); // Log headers for troubleshooting (function not defined, so commented out)
 }
 
 /**
  * Show a prompt to enter subject and message, then send the newsletter.
  */
-function showNewsletterPrompt() {
-  const ui = SpreadsheetApp.getUi();
-  const subjectPrompt = ui.prompt('Newsletter Subject', 'Enter the subject for your newsletter:', ui.ButtonSet.OK_CANCEL);
-  if (subjectPrompt.getSelectedButton() !== ui.Button.OK) return;
-  const subject = subjectPrompt.getResponseText();
-
-  const messagePrompt = ui.prompt('Newsletter Message', 'Enter the message to send:', ui.ButtonSet.OK_CANCEL);
-  if (messagePrompt.getSelectedButton() !== ui.Button.OK) return;
-  const message = messagePrompt.getResponseText();
-
-  const result = sendNewsletterToAllSubscribers(subject, message);
-  ui.alert(result);
-}
