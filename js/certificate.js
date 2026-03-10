@@ -1,4 +1,4 @@
-const CERTIFICATE_API_URL = "https://script.google.com/macros/s/AKfycbwJZ4hNj06p02ykAxHyVs93fjqpO78XcXou99Xiz2CRMqcPwTTW6bbzutoLExS3dmT6/exec";
+const CERTIFICATE_API_URL = "https://www.mfughyd.in/api/send-newsletter";
 
 const form = document.getElementById("certificate-form");
 const emailInput = document.getElementById("cert-email");

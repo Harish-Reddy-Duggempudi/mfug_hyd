@@ -377,8 +377,16 @@ function render(){
           </div>
         </div>
 
-        <div class="mt-4 flex justify-end">
+        <div class="mt-4 flex flex-wrap gap-2 justify-end items-center">
           <button onclick="deleteEvent(${i})" class="text-red-600">Delete</button>
+          ${(() => {
+            const now = new Date();
+            const eventDate = new Date(e.date);
+            if (!isNaN(eventDate.getTime()) && eventDate > now) {
+              return `<button class='bg-emerald-700 text-white px-3 py-1 rounded notify-event-btn' data-event-index='${i}'>Notify Subscribers</button>`;
+            }
+            return '';
+          })()}
         </div>
       </div>`;
   });
@@ -498,3 +506,54 @@ saveAllBtn.addEventListener("click", async () => {
 });
 
 loadEvents();
+
+// NOTIFY SUBSCRIBERS BUTTON HANDLER
+document.addEventListener("click", async (e) => {
+  if (e.target.classList.contains("notify-event-btn")) {
+    const idx = e.target.getAttribute("data-event-index");
+    const event = events[idx];
+    if (!event) return alert("Event not found");
+    e.target.disabled = true;
+    e.target.textContent = "Notifying...";
+    try {
+      // Actual deployed Google Apps Script Web App URL
+      const WEB_APP_URL = "https://www.mfughyd.in/api/send-newsletter";
+      const subject = `MFUGH: New Event - ${event.title} (${event.type}) on ${event.displayDate}`;
+      // Send the event object as JSON string for rich HTML email
+      const message = JSON.stringify({
+        title: event.title,
+        date: event.date,
+        endDate: event.endDate,
+        displayDate: event.displayDate,
+        location: event.location,
+        type: event.type,
+        register: event.register,
+        knowMore: event.knowMore,
+        image: event.image,
+        photos: event.photos,
+        recording: event.recording,
+        instagramReel: event.instagramReel
+      });
+      const params = new URLSearchParams({
+        action: "send_newsletter",
+        subject,
+        message
+      });
+      const response = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: params
+      });
+      const data = await response.json();
+      if (data.ok) {
+        alert("Notification sent to all subscribers!");
+      } else {
+        alert("Failed to send notification: " + data.message);
+      }
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      e.target.disabled = false;
+      e.target.textContent = "Notify Subscribers";
+    }
+  }
+});
