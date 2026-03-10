@@ -69,8 +69,13 @@ function doGet(e) {
     return jsonResponse_(validateCertificateById_(certificateId));
   }
 
+  if (action === 'unsubscribe') {
+    const email = String(e?.parameter?.email || '').trim().toLowerCase();
+    return jsonResponse_(handleUnsubscribe_(email));
+  }
   return jsonResponse_({ ok: true, message: 'Certificate API is running' });
 }
+// ...existing code...
 
 function doPost(e) {
   const action = String(e?.parameter?.action || '').toLowerCase();
@@ -82,10 +87,14 @@ function doPost(e) {
   }
 
   return jsonResponse_({ ok: false, message: 'Unsupported POST action.' });
-}
+// ...existing code...
 
 function saveNewsletterSubscription_(email, source) {
   const normalizedEmail = String(email || '').trim().toLowerCase();
+  // Prevent spam bots with overly long emails
+  if (normalizedEmail.length > 100) {
+    return { ok: false, message: "Invalid email." };
+  }
   const sourceValue = String(source || 'website').trim() || 'website';
 
   if (!normalizedEmail) {
@@ -98,7 +107,7 @@ function saveNewsletterSubscription_(email, source) {
 
   try {
     const sheet = getOrCreateNewsletterSheet_();
-    const lastRow = sheet.getLastRow();
+    const lastRow = Math.max(sheet.getLastRow(), 1);
     const now = new Date();
 
     if (lastRow >= 2) {
@@ -127,17 +136,48 @@ function saveNewsletterSubscription_(email, source) {
       NEWSLETTER_CONFIG.ACTIVE_STATUS
     ]);
 
-    return {
-      ok: true,
-      added: true,
-      message: 'Thank you for subscribing!'
-    };
+      // Send welcome email only for new subscriptions
+      sendWelcomeEmail_(normalizedEmail);
+
+      return {
+        ok: true,
+        added: true,
+        message: 'Thank you for subscribing!'
+      };
   } catch (error) {
     return {
       ok: false,
       message: `Unable to save subscription: ${error.message}`
     };
   }
+
+}
+
+function handleUnsubscribe_(email) {
+  if (!email) {
+    return { ok: false, message: 'Email is required for unsubscribe.' };
+  }
+  try {
+    const sheet = getOrCreateNewsletterSheet_();
+    const lastRow = Math.max(sheet.getLastRow(), 1);
+    if (lastRow < 2) {
+      return { ok: false, message: 'No subscriptions found.' };
+    }
+    const values = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let index = 0; index < values.length; index++) {
+      const existingEmail = String(values[index][0] || '').trim().toLowerCase();
+      if (existingEmail === email) {
+        const rowNumber = index + 2;
+        sheet.getRange(rowNumber, 5).setValue('inactive');
+        sheet.getRange(rowNumber, 4).setValue(new Date());
+        return { ok: true, message: 'You have been unsubscribed.' };
+      }
+    }
+    return { ok: false, message: 'Email not found in newsletter.' };
+  } catch (error) {
+    return { ok: false, message: `Unable to unsubscribe: ${error.message}` };
+  }
+}
 }
 
 function getOrCreateNewsletterSheet_() {
@@ -162,6 +202,67 @@ function getOrCreateNewsletterSheet_() {
 }
 
 // ...existing code...
+
+// Sends a welcome email to new newsletter subscribers
+function sendWelcomeEmail_(email) {
+  const subject = "Welcome to MFUGH Community";
+  const logoUrl = "https://www.mfughyd.in/images/mfugh-logo.png";
+  const whatsappUrl = "https://chat.whatsapp.com/CBnBl1Dc3SGFvL6ZAxBx5T";
+  const websiteUrl = "https://www.mfughyd.in";
+  const linkedinUrl = "https://linkedin.com/company/microsoft-fabric-user-group-hyderabad";
+  const instagramUrl = "https://instagram.com/msftfabricughyd";
+  // ...existing code...
+  const unsubscribeUrl = `${websiteUrl}/?action=unsubscribe&email=${encodeURIComponent(email)}`;
+  const htmlBody = `
+    <div style="max-width:480px;margin:auto;background:#fff;padding:40px 24px;font-family:Segoe UI,Arial,sans-serif;color:#222">
+      <div style="text-align:center;margin-bottom:32px">
+        <img src="${logoUrl}" alt="MFUGH Logo" style="width:80px;height:auto;margin-bottom:20px">
+        <h1 style="color:#0078d4;margin:0;font-size:2.2em;font-weight:700">Welcome to MFUGH</h1>
+        <p style="margin:10px 0 0;font-size:1.1em;color:#555">Microsoft Fabric User Group Hyderabad</p>
+      </div>
+      <p style="font-size:1.1em;margin-bottom:24px;text-align:center">Thank you for joining our community.<br>Get ready for exclusive updates, events, and learning opportunities!</p>
+      <div style="text-align:center;margin-bottom:24px">
+        <a href="${linkedinUrl}" style="display:inline-block;margin:0 8px;width:40px;height:40px;background:#0078d4;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.12);text-align:center;vertical-align:middle;transition:box-shadow .2s;" target="_blank">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" style="width:28px;height:28px;margin-top:6px;filter:invert(1) drop-shadow(0 0 2px #fff);">
+        </a>
+        <a href="${instagramUrl}" style="display:inline-block;margin:0 8px;width:40px;height:40px;background:#e1306c;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.12);text-align:center;vertical-align:middle;transition:box-shadow .2s;" target="_blank">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="width:28px;height:28px;margin-top:6px;filter:invert(1) drop-shadow(0 0 2px #fff);">
+        </a>
+      </div>
+      <p style="text-align:center;font-size:1em;color:#444;margin-bottom:24px">See you at the next MFUGH event!</p>
+      <div style="margin-bottom:32px">
+        <a href="${whatsappUrl}" style="display:block;background:#25d366;color:#fff;font-weight:600;padding:12px 0;border-radius:8px;text-decoration:none;font-size:1em;transition:background .2s;text-align:center;margin-bottom:12px;">Join WhatsApp</a>
+        <a href="${websiteUrl}" style="display:block;background:#0078d4;color:#fff;font-weight:600;padding:12px 0;border-radius:8px;text-decoration:none;font-size:1em;transition:background .2s;text-align:center;">Visit Website</a>
+      </div>
+      <p style="text-align:center;font-weight:600;color:#0078d4">— MFUGH Team</p>
+      <p style="font-size:0.9em;color:#888;text-align:center;margin-top:24px">To unsubscribe, reply to this email.</p>
+    </div>
+  `;
+  try {
+    GmailApp.sendEmail(
+      email,
+      subject,
+      "Welcome to MFUGH",
+      { htmlBody: htmlBody }
+    );
+  } catch (err) {
+    Logger.log("Email sending failed: " + err.message);
+  }
+
+  // Log email send (console and Sheet)
+  try {
+    Logger.log(`Welcome email sent to: ${email}`);
+    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    let logSheet = spreadsheet.getSheetByName('Newsletter Logs');
+    if (!logSheet) {
+      logSheet = spreadsheet.insertSheet('Newsletter Logs');
+      logSheet.appendRow(['Email', 'Sent At', 'Status']);
+    }
+    logSheet.appendRow([email, new Date(), 'Welcome Email Sent']);
+  } catch (logErr) {
+    Logger.log(`Log error for ${email}: ${logErr.message}`);
+  }
+}
 
 // ...existing code...
 

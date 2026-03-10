@@ -1,7 +1,7 @@
 /**
  * NEWSLETTER SUBSCRIPTION LOGIC
  */
-const NEWSLETTER_API_URL = 'https://script.google.com/macros/s/AKfycbwJZ4hNj06p02ykAxHyVs93fjqpO78XcXou99Xiz2CRMqcPwTTW6bbzutoLExS3dmT6/exec';
+const NEWSLETTER_API_URL = 'https://script.google.com/macros/s/AKfycbzQRW0FueRHadR6ATdT5crTnSgNGwlmMEP2mNJ_0a5g85i1cvPpMvfIYsBkDLi9bN5R/exec';
 const newsletterForm = document.getElementById('newsletter-form');
 const newsletterFeedback = document.getElementById('newsletter-feedback');
 
