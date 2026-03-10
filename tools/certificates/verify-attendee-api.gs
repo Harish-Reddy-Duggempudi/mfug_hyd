@@ -74,11 +74,15 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  Logger.log('doPost called');
+  Logger.log('Parameters: %s', JSON.stringify(e?.parameter));
   const action = String(e?.parameter?.action || '').toLowerCase();
+  Logger.log('Action: %s', action);
 
   if (action === 'newsletter') {
     const email = String(e?.parameter?.email || '').trim();
     const source = String(e?.parameter?.source || 'website').trim();
+    Logger.log('Newsletter subscription: email=%s, source=%s', email, source);
     return jsonResponse_(saveNewsletterSubscription_(email, source));
   }
 
@@ -86,10 +90,13 @@ function doPost(e) {
   if (action === 'send_newsletter') {
     const subject = String(e?.parameter?.subject || 'MFUGH Event Update').trim();
     const message = String(e?.parameter?.message || 'A new event has been created! Check the website for details.').trim();
+    Logger.log('Send newsletter: subject=%s, message=%s', subject, message);
     const result = sendNewsletterToAllSubscribers(subject, message);
+    Logger.log('Newsletter result: %s', result);
     return jsonResponse_({ ok: true, result });
   }
 
+  Logger.log('Unsupported POST action: %s', action);
   return jsonResponse_({ ok: false, message: 'Unsupported POST action.' });
 }
 
