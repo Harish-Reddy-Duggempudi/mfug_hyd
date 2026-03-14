@@ -1,244 +1,244 @@
 [
-    {
-        "name":  "Satya Addala",
-        "role":  "Senior Consultant Azure Data \u0026 AI",
-        "company":  "Microsoft",
-        "bio":  "Consults on Azure data platforms and AI adoption, focused on modern analytics and Fabric.",
-        "linkedin":  "https://www.linkedin.com/in/satya-addala/",
-        "type":  [
-                     "speaker",
-                     "mentor"
-                 ],
-        "spokeAt":  [
-                        "The Power of Her - Celebrating Women in Technology 2026",
-                        "Getting Started with Fabric Data Agents",
-                        "Fabrix On Tour - MRCE",
-                        "Fabrix Inside 2.0",
-                        "Fabrix Inside"
-                    ],
-        "image":  "images/speakers/satya-addala.jpg",
-        "featured":  true
-    },
-    {
-        "name":  "Purushotham Chanda (PC)",
-        "role":  "Sr Staff Data Architect",
-        "company":  "Warner Bros. Discovery",
-        "bio":  "Data architect designing scalable analytics stacks for media and streaming workloads.",
-        "linkedin":  "https://www.linkedin.com/in/purushothamchanda/",
-        "type":  [
-                     "speaker",
-                     "mentor"
-                 ],
-        "spokeAt":  [
-                        "Fabrix Inside"
-                    ],
-        "image":  "images/speakers/purushotham-chanda-pc.jpeg",
-        "featured":  true
-    },
-    {
-        "name":  "Manish K.",
-        "role":  "Lead Data Engineer",
-        "company":  "Chubb",
-        "bio":  "Builds data platforms and pipelines for enterprise risk and analytics.",
-        "linkedin":  "https://www.linkedin.com/in/manish-k-91026833/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Fabrix Inside"
-                    ],
-        "image":  "images/speakers/manish-k.jpg",
-        "featured":  false
-    },
-    {
-        "name":  "Harish Reddy Duggempudi",
-        "role":  "Microsoft Student Ambassador",
-        "company":  "Microsoft",
-        "bio":  "Gold Microsoft Learn Student Ambassador and community speaker focused on AI, Cloud, and Data. Delivers practical sessions through Microsoft Fabric and student tech programs, helping learners connect concepts with real-world use cases.",
-        "linkedin":  "https://www.linkedin.com/in/harish-reddy-duggempudi/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "GitHub Copilot Dev Days | Hyd | MFUGH",
-                        "Fabric Futures - Data \u0026 AI Career Launchpad",
-                        "Fabrix On Tour - MRCE",
-                        "Fabrix Inside 2.0"
-                    ],
-        "image":  "images/speakers/harish-reddy-duggempudi.jpeg",
-        "featured":  false
-    },
-    {
-        "name":  "Inturi Suparna Babu",
-        "role":  "Super User",
-        "company":  "Microsoft Fabric Community",
-        "bio":  "Fabric community super user sharing practical tips and real-world demos.",
-        "linkedin":  "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Microsoft Fabric: Replacement or Revolution?"
-                    ],
-        "image":  "images/speakers/inturi-suparna-babu.jpeg",
-        "featured":  false
-    },
-    {
-        "name":  "Sumana Pandranki",
-        "role":  "Consultant Data \u0026 AI",
-        "company":  "Microsoft",
-        "bio":  "Data and AI consultant delivering analytics solutions and mentoring teams.",
-        "linkedin":  "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Fabrix Inside 2.0"
-                    ],
-        "image":  "images/speakers/sumana-pandranki.jpg",
-        "featured":  false
-    },
-    {
-        "name":  "Surya Teja Josyula",
-        "role":  "Senior Product Manager",
-        "company":  "Microsoft",
-        "bio":  "Product manager shaping data experiences and roadmap strategy.",
-        "linkedin":  "https://www.linkedin.com/in/surya-teja-josyula/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Fabrix Inside 2.0"
-                    ],
-        "image":  "images/speakers/surya-teja-josyula.jpeg",
-        "featured":  false
-    },
-    {
-        "name":  "Nethra K",
-        "role":  "Senior Consultant",
-        "company":  "Microsoft",
-        "bio":  "Senior consultant and expert in GHCP and App Innovation.",
-        "linkedin":  "https://www.linkedin.com/in/nethrak/",
-        "type":  [
-                     "speaker",
-                     "mentor"
-                 ],
-        "spokeAt":  [
-                        "GitHub Copilot Dev Days | Hyd | MFUGH",
-                        "The Power of Her - Celebrating Women in Technology 2026"
-                    ],
-        "image":  "images/speakers/nethra-k.jpeg",
-        "featured":  true
-    },
-    {
-        "name":  "Srikanth Rai",
-        "role":  "Senior Consultant Azure Data \u0026 AI",
-        "company":  "Microsoft",
-        "bio":  "Azure data and AI consultant focused on enterprise migrations and performance.",
-        "linkedin":  "https://www.linkedin.com/in/raisrikanth/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Fabrix On Tour - MRCE"
-                    ],
-        "image":  "images/speakers/srikanth-rai.jpg",
-        "featured":  false
-    },
-    {
-        "name":  "Krishna Veni",
-        "role":  "Azure Cloud and AI Senior Consultant",
-        "company":  "Microsoft",
-        "bio":  "Cloud and AI consultant helping teams operationalize analytics.",
-        "linkedin":  "https://www.linkedin.com/in/krishna-veni-972a4b99/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Getting Started with Fabric Data Agents"
-                    ],
-        "image":  "images/speakers/krishna-veni.jpg",
-        "featured":  false
-    },
-    {
-        "name":  "Tarun Kanikicharla",
-        "role":  "Data and AI Engineer",
-        "company":  "Microsoft",
-        "bio":  "Data and AI engineer building scalable data platforms and automation.",
-        "linkedin":  "https://www.linkedin.com/in/tarun-kanikicharla/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Fabric Futures - Data \u0026 AI Career Launchpad",
-                        "Getting Started with Fabric Data Agents"
-                    ],
-        "image":  "images/speakers/tarun-kanikicharla.jpg",
-        "featured":  false
-    },
-    {
-        "name":  "M V Aditya Kumar Akella",
-        "role":  "Lead Azure SQL DBA",
-        "company":  "CGI",
-        "bio":  "Lead SQL DBA focused on reliability, performance, and governance.",
-        "linkedin":  "https://www.linkedin.com/in/adityakumarakella/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Getting Started with Fabric Data Agents"
-                    ],
-        "image":  "images/speakers/m-v-aditya-kumar-akella.jpeg",
-        "featured":  false
-    },
-    {
-        "name":  "Rajendra Ongole",
-        "role":  "BI Lead",
-        "company":  "Bosch",
-        "bio":  "BI lead driving insights, reporting modernization, and self-service analytics.",
-        "linkedin":  "https://www.linkedin.com/in/rajendra-ongole/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "Getting Started with Fabric Data Agents",
-                        "Fabrix Inside 2.0"
-                    ],
-        "image":  "images/speakers/rajendra-ongole.jpg",
-        "featured":  true
-    },
-    {
-        "name":  "Monica Annapurna Nutulapati",
-        "role":  "Senior Consultant",
-        "company":  "Microsoft",
-        "bio":  "Senior consultant guiding data engineering and analytics adoption.",
-        "linkedin":  "https://www.linkedin.com/in/monica-annapurna-nutulapati-b3493597/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "The Power of Her - Celebrating Women in Technology 2026",
-                        "Fabrix On Tour - JBREC",
-                        "Fabric Futures - Data \u0026 AI Career Launchpad"
-                    ],
-        "image":  "images/speakers/monica-annapurna-nutulapati.jpeg",
-        "featured":  true
-    },
-    {
-        "name":  "Aparna Yerremsetty",
-        "role":  "Project Manager II",
-        "company":  "EPAM Systems",
-        "bio":  "Project manager focused on delivering data and AI solutions.",
-        "linkedin":  "https://www.linkedin.com/in/aparna-yerremsetty-74204016/",
-        "type":  [
-                     "speaker"
-                 ],
-        "spokeAt":  [
-                        "The Power of Her - Celebrating Women in Technology 2026"
-                    ],
-        "image":  "images/speakers/aparna-yerremsetty.jpg",
-        "featured":  false
-    }
+  {
+    "name": "Satya Addala",
+    "role": "Senior Consultant Azure Data & AI",
+    "company": "Microsoft",
+    "bio": "Consults on Azure data platforms and AI adoption, focused on modern analytics and Fabric.",
+    "linkedin": "https://www.linkedin.com/in/satya-addala/",
+    "type": [
+      "speaker",
+      "mentor"
+    ],
+    "spokeAt": [
+      "The Power of Her - Celebrating Women in Technology 2026",
+      "GitHub Copilot Dev Days | Hyd | MFUGH",
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE",
+      "Fabrix Inside 2.0",
+      "Fabrix Inside"
+    ],
+    "image": "images/speakers/satya-addala.jpg",
+    "featured": true
+  },
+  {
+    "name": "Purushotham Chanda (PC)",
+    "role": "Sr Staff Data Architect",
+    "company": "Warner Bros. Discovery",
+    "bio": "Data architect designing scalable analytics stacks for media and streaming workloads.",
+    "linkedin": "https://www.linkedin.com/in/purushothamchanda/",
+    "type": [
+      "speaker",
+      "mentor"
+    ],
+    "spokeAt": [
+      "Fabrix Inside"
+    ],
+    "image": "images/speakers/purushotham-chanda-pc.jpeg",
+    "featured": true
+  },
+  {
+    "name": "Manish K.",
+    "role": "Lead Data Engineer",
+    "company": "Chubb",
+    "bio": "Builds data platforms and pipelines for enterprise risk and analytics.",
+    "linkedin": "https://www.linkedin.com/in/manish-k-91026833/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Fabrix Inside"
+    ],
+    "image": "images/speakers/manish-k.jpg",
+    "featured": false
+  },
+  {
+    "name": "Harish Reddy Duggempudi",
+    "role": "Microsoft Student Ambassador",
+    "company": "Microsoft",
+    "bio": "Gold Microsoft Learn Student Ambassador and community speaker focused on AI, Cloud, and Data. Delivers practical sessions through Microsoft Fabric and student tech programs, helping learners connect concepts with real-world use cases.",
+    "linkedin": "https://www.linkedin.com/in/harish-reddy-duggempudi/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "GitHub Copilot Dev Days | Hyd | MFUGH",
+      "Fabric Futures - Data & AI Career Launchpad",
+      "Getting Started with Fabric Data Agents",
+      "Fabrix On Tour - MRCE",
+      "Fabrix Inside 2.0"
+    ],
+    "image": "images/speakers/harish-reddy-duggempudi.jpeg",
+    "featured": false
+  },
+  {
+    "name": "Inturi Suparna Babu",
+    "role": "Super User",
+    "company": "Microsoft Fabric Community",
+    "bio": "Fabric community super user sharing practical tips and real-world demos.",
+    "linkedin": "https://www.linkedin.com/in/inturi-suparna-babu-312b59270/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Microsoft Fabric: Replacement or Revolution?"
+    ],
+    "image": "images/speakers/inturi-suparna-babu.jpeg",
+    "featured": false
+  },
+  {
+    "name": "Sumana Pandranki",
+    "role": "Consultant Data & AI",
+    "company": "Microsoft",
+    "bio": "Data and AI consultant delivering analytics solutions and mentoring teams.",
+    "linkedin": "https://www.linkedin.com/in/sumana-pandranki-a3968a146/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Fabrix Inside 2.0"
+    ],
+    "image": "images/speakers/sumana-pandranki.jpg",
+    "featured": false
+  },
+  {
+    "name": "Surya Teja Josyula",
+    "role": "Senior Product Manager",
+    "company": "Microsoft",
+    "bio": "Product manager shaping data experiences and roadmap strategy.",
+    "linkedin": "https://www.linkedin.com/in/surya-teja-josyula/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Fabrix Inside 2.0"
+    ],
+    "image": "images/speakers/surya-teja-josyula.jpeg",
+    "featured": false
+  },
+  {
+    "name": "Nethra K",
+    "role": "Senior Consultant",
+    "company": "Microsoft",
+    "bio": "Senior consultant and expert in GHCP and App Innovation.",
+    "linkedin": "https://www.linkedin.com/in/nethrak/",
+    "type": [
+      "speaker",
+      "mentor"
+    ],
+    "spokeAt": [
+      "The Power of Her - Celebrating Women in Technology 2026",
+      "GitHub Copilot Dev Days | Hyd | MFUGH"
+    ],
+    "image": "images/speakers/nethra-k.jpeg",
+    "featured": true
+  },
+  {
+    "name": "Srikanth Rai",
+    "role": "Senior Consultant Azure Data & AI",
+    "company": "Microsoft",
+    "bio": "Azure data and AI consultant focused on enterprise migrations and performance.",
+    "linkedin": "https://www.linkedin.com/in/raisrikanth/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Fabrix On Tour - MRCE"
+    ],
+    "image": "images/speakers/srikanth-rai.jpg",
+    "featured": false
+  },
+  {
+    "name": "Krishna Veni",
+    "role": "Azure Cloud and AI Senior Consultant",
+    "company": "Microsoft",
+    "bio": "Cloud and AI consultant helping teams operationalize analytics.",
+    "linkedin": "https://www.linkedin.com/in/krishna-veni-972a4b99/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Getting Started with Fabric Data Agents"
+    ],
+    "image": "images/speakers/krishna-veni.jpg",
+    "featured": false
+  },
+  {
+    "name": "Tarun Kanikicharla",
+    "role": "Data and AI Engineer",
+    "company": "Microsoft",
+    "bio": "Data and AI engineer building scalable data platforms and automation.",
+    "linkedin": "https://www.linkedin.com/in/tarun-kanikicharla/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Fabric Futures - Data & AI Career Launchpad",
+      "Getting Started with Fabric Data Agents"
+    ],
+    "image": "images/speakers/tarun-kanikicharla.jpg",
+    "featured": false
+  },
+  {
+    "name": "M V Aditya Kumar Akella",
+    "role": "Lead Azure SQL DBA",
+    "company": "CGI",
+    "bio": "Lead SQL DBA focused on reliability, performance, and governance.",
+    "linkedin": "https://www.linkedin.com/in/adityakumarakella/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Getting Started with Fabric Data Agents"
+    ],
+    "image": "images/speakers/m-v-aditya-kumar-akella.jpeg",
+    "featured": false
+  },
+  {
+    "name": "Rajendra Ongole",
+    "role": "BI Lead",
+    "company": "Bosch",
+    "bio": "BI lead driving insights, reporting modernization, and self-service analytics.",
+    "linkedin": "https://www.linkedin.com/in/rajendra-ongole/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "Getting Started with Fabric Data Agents",
+      "Fabrix Inside 2.0"
+    ],
+    "image": "images/speakers/rajendra-ongole.jpg",
+    "featured": true
+  },
+  {
+    "name": "Monica Annapurna Nutulapati",
+    "role": "Senior Consultant",
+    "company": "Microsoft",
+    "bio": "Senior consultant guiding data engineering and analytics adoption.",
+    "linkedin": "https://www.linkedin.com/in/monica-annapurna-nutulapati-b3493597/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "The Power of Her - Celebrating Women in Technology 2026",
+      "Fabrix On Tour - JBREC",
+      "Fabric Futures - Data & AI Career Launchpad"
+    ],
+    "image": "images/speakers/monica-annapurna-nutulapati.jpeg",
+    "featured": true
+  },
+  {
+    "name": "Aparna Yerremsetty",
+    "role": "Project Manager II",
+    "company": "EPAM Systems",
+    "bio": "Project manager focused on delivering data and AI solutions.",
+    "linkedin": "https://www.linkedin.com/in/aparna-yerremsetty-74204016/",
+    "type": [
+      "speaker"
+    ],
+    "spokeAt": [
+      "The Power of Her - Celebrating Women in Technology 2026"
+    ],
+    "image": "images/speakers/aparna-yerremsetty.jpg",
+    "featured": false
+  }
 ]
-
-
