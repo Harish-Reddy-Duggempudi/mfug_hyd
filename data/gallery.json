@@ -1,5 +1,12 @@
 [
   {
+    "image": "images/gallery/github-copilot-dev-days-hyd-mfugh.png.jpg",
+    "event": "GitHub Copilot Dev Days | Hyd | MFUGH",
+    "type": "Workshop",
+    "year": "2026",
+    "featured": true
+  },
+  {
     "image": "images/gallery/power-of-her-2026-1.JPG",
     "event": "The Power of Her - Celebrating Women in Technology 2026",
     "type": "Meetup",
